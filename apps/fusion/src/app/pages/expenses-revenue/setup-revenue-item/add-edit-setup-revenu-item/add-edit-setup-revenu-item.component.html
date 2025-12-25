@@ -1,0 +1,154 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="revenueSetupForm" class="mt-3">
+    <p-accordion styleClass="p-accordion-custom" expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary" [activeIndex]="0" appRtl>
+      <p-accordionTab [header]="messageTranslationPrefix + 'REVENUE-SETUP-DATA-TAB' | translate" [selected]="true">
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameAr">{{
+              messageTranslationPrefix + 'ARABIC-NAME-TEXT' | translate
+              }}</label>
+            <input pInputText id="nameAr" type="text" placeholder="{{
+                  messageTranslationPrefix + 'ARABIC-NAME-TEXT' | translate
+                }}" formControlName="nameAr" />
+            <lib-form-validation-error [formInstance]="revenueSetupForm" [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'notArabic']"></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameEn">{{
+              messageTranslationPrefix + 'ENGLISH-NAME-TEXT' | translate
+              }}</label>
+            <input pInputText id="nameEn" type="text" placeholder="{{
+                  messageTranslationPrefix + 'ENGLISH-NAME-TEXT' | translate
+                }}" formControlName="nameEn" />
+            <lib-form-validation-error [formInstance]="revenueSetupForm" [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'notEnglish']"></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="glno">{{
+              messageTranslationPrefix + 'GL-NUMBER-TEXT' | translate
+              }}</label>
+            <p-dropdown id="glno" [options]="glNoList" formControlName="glno"
+              placeholder="{{ messageTranslationPrefix + 'GL-NUMBER-TEXT' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="glNo" [showClear]="false"
+              [filter]="true" appendTo="body" styleClass="p-dropdown-custom" appRtl></p-dropdown>
+            <lib-form-validation-error [formInstance]="revenueSetupForm" [controlName]="'glno'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="subGl">{{
+              messageTranslationPrefix + 'SUB-GL-NUMBER-TEXT' | translate
+              }}</label>
+            <p-dropdown id="subGl" [options]="subGlList" formControlName="subGl" placeholder="{{
+                  messageTranslationPrefix + 'SUB-GL-NUMBER-TEXT' | translate
+                }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="subGl"
+              [showClear]="false" [filter]="true" appendTo="body" styleClass="p-dropdown-custom" appRtl></p-dropdown>
+            <lib-form-validation-error [formInstance]="revenueSetupForm" [controlName]="'subGl'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="activeFlag">{{
+              messageTranslationPrefix + 'ACTIVE-REVENUE-FLAG-TEXT' | translate
+              }}</label>
+            <p-dropdown id="activeFlag" [options]="activeFlagList" formControlName="activeFlag" placeholder="{{
+                  messageTranslationPrefix + 'ACTIVE-REVENUE-FLAG-TEXT' | translate
+                }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="codeId"
+              [showClear]="false" [filter]="true" appendTo="body" styleClass="p-dropdown-custom" appRtl></p-dropdown>
+            <lib-form-validation-error [formInstance]="revenueSetupForm" [controlName]="'activeFlag'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="defaultValueForAllBranchesMonth">{{
+              messageTranslationPrefix + 'DEFAULT-BR-VALUE-REVENUE-MONTH-TEXT' | translate
+              }}</label>
+            <input pInputText id="defaultValueForAllBranchesMonth" type="number" placeholder="{{
+                  messageTranslationPrefix + 'DEFAULT-BR-VALUE-REVENUE-MONTH-TEXT' | translate
+                }}" formControlName="defaultValueForAllBranchesMonth" (change)="dis($event)" />
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="defaultValueForAllBranchesYear">{{
+              messageTranslationPrefix + 'DEFAULT-BR-VALUE-REVENUE-YEAR-TEXT' | translate
+              }}</label>
+            <input pInputText id="defaultValueForAllBranchesYear" type="number" placeholder="{{
+                  messageTranslationPrefix + 'DEFAULT-BR-VALUE-REVENUE-YEAR-TEXT' | translate
+                }}" formControlName="defaultValueForAllBranchesYear" (change)="dis($event)" />
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab [header]="
+            messageTranslationPrefix + 'BRANCHES-MAX-EXPENSES-LIMIT-TAB' | translate
+          " [disabled]="isEditMode === 'INSERT'" [selected]="true">
+        <div class="main-content p-fluid grid">
+
+          <div class="header-side flex-1 mx-1">
+            <span class="p-input-icon-left" [ngClass]="{
+                  'p-input-icon-right': currentLanguage === 'en',
+                  'p-input-icon-left': currentLanguage === 'ar'
+                }">
+              <i class="pi pi-search"></i>
+              <input type="text" pInputText #sh (input)="dt.filterGlobal(sh.value, 'contains')"
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}" class="p-input-text-custom" />
+            </span>
+          </div>
+          <div class="col-12">
+            <p-table #dt [globalFilterFields]="['brcode','nameAr', 'nameEn']" [value]="tableData" [rows]="pageSize"
+              class="p-datatable-striped p-datatable-custom sm:col-12 md:col-12 lg:col-12" [paginator]="true"
+              [totalRecords]="rowTotalCount" responsiveLayout="scroll" [rowsPerPageOptions]="rowsPerPage" appRtl>
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>{{ messageTranslationPrefix + 'BR-CODE-TEXT' | translate }}</th>
+                  <th>{{ messageTranslationPrefix + 'BRANCH-NAME-TEXT' | translate }}</th>
+                  <th>
+                    {{
+                    messageTranslationPrefix + 'MAX-LIMIT-PER-MONTH-TEXT' | translate
+                    }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'MAX-LIMIT-PER-YEAR-TEXT' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data let-index="rowIndex">
+                <ng-container formArrayName="branches">
+                  <ng-container [formGroupName]="data.index">
+                    <tr>
+                      <td>
+                        {{data.brcode}}
+                      </td>
+                      <td>
+                        {{currentLanguage === 'ar'?data.nameAr:data.nameEn}}
+                      </td>
+                      <td>
+                        <input pInputText id="maxLimitPerMonth" type="number" placeholder="{{
+                              messageTranslationPrefix + 'MAX-LIMIT-PER-MONTH-TEXT'
+                                | translate
+                            }}" formControlName="maxLimitPerMonth" />
+                      </td>
+                      <td>
+                        <input pInputText id="maxLimitPerYear" type="number" placeholder="{{
+                              messageTranslationPrefix + 'MAX-LIMIT-PER-YEAR-TEXT'
+                                | translate
+                            }}" formControlName="maxLimitPerYear" />
+                      </td>
+                    </tr>
+                  </ng-container>
+                </ng-container>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center">
+      <button [disabled]="this.revenueSetupForm.invalid" pButton pRipple type="button" [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          " class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="isEditMode === 'INSERT' ? save() : update()"></button>
+      <button pButton pRipple type="button" [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom" (click)="closeDialog()"></button>
+    </div>
+  </form>
+</section>

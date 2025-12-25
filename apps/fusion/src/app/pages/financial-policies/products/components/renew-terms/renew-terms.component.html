@@ -1,0 +1,134 @@
+<form [formGroup]="formInstance">
+  <div class="renewal-terms-wrapper relative grid p-fluid">
+    <div class="reneal-header col-12"></div>
+    <div class="reneal-content col-12 grid p-fluid" formGroupName="renewalTerms">
+      <p-card styleClass="bg-gray-100 my-2">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4">
+            <label for="monthNumLastId">{{
+              messageTranslationPrefix + 'MONTH-NUM-LAST-LOAN' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="monthNumLastId"
+              class="p-input-number-custom"
+              formControlName="lastExpdateInMm"
+              [min]="0"
+              [max]="999"
+              [maxlength]="3"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'renewalTerms.lastExpdateInMm'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4">
+            <label for="riskRatioOf">{{
+              messageTranslationPrefix + 'RISK-RATIO-OF' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="riskRatioOf"
+              class="p-input-number-custom"
+              formControlName="riskRateFrom"
+              [min]="0"
+              [max]="100"
+              [maxlength]="3"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'renewalTerms.riskRateFrom'"
+              [validationErrorList]="[
+                'required',
+                'fromGreaterThanTo',
+                'riskFromGreaterThanTo'
+              ]"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4">
+            <label for="riskRatioTo">{{
+              messageTranslationPrefix + 'RISK-RATIO-TO' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="riskRatioTo"
+              class="p-input-number-custom"
+              formControlName="riskRateTo"
+              [min]="0"
+              [max]="100"
+              [maxlength]="3"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'renewalTerms.riskRateTo'"
+              [validationErrorList]="[
+                'required',
+                'fromGreaterThanTo',
+                'riskFromGreaterThanTo'
+              ]"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4">
+            <label for="percentIncAmtId">{{
+              messageTranslationPrefix + 'PERCENT-INC-AMT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="percentIncAmtId"
+              class="p-input-number-custom"
+              [min]="0"
+              [max]="100"
+              [maxlength]="3"
+              formControlName="requiredAmtRate"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'renewalTerms.requiredAmtRate'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4">
+            <label for="exceedDaysNumId">{{
+              messageTranslationPrefix + 'EXCEED-DAYS-NUM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="exceedDaysNumId"
+              class="p-input-number-custom"
+              formControlName="noofdaysLatePerKst"
+              [min]="0"
+              [max]="999"
+              [maxlength]="3"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'renewalTerms.requiredAmtRate'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-card>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/financial-policies/products']"
+      ></button>
+    </div>
+  </div>
+</form>

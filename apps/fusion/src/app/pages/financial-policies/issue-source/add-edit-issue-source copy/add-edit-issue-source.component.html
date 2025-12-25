@@ -1,0 +1,251 @@
+<section class="issue-source-add-edit-wrapper">
+  <form [formGroup]="issueSourceForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="prodType">{{
+              messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="prodType"
+              [options]="productTypeList"
+              formControlName="prodType"
+              placeholder="{{
+                messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="prodType"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'prodType'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameAr">{{
+              messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+              }}"
+              formControlName="nameAr"
+            />
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'notArabic', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameEn">{{
+              messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+              }}"
+              formControlName="nameEn"
+            />
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="codeId">{{
+              messageTranslationPrefix + 'CODE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="codeId"
+              type="number"
+              placeholder="{{ messageTranslationPrefix + 'CODE-ITEM' | translate }}"
+              formControlName="codeId"
+            />
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'codeId'"
+              [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="glno">{{
+              messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="glno"
+              [options]="glNumberList"
+              formControlName="glno"
+              placeholder="{{ messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+              (onChange)="onChageGlNumber($event.value)"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'glno'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="glsub">{{
+              messageTranslationPrefix + 'GL-SUB-NUMBER-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="glsub"
+              [options]="glSubNumberList"
+              formControlName="glsub"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-SUB-NUMBER-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="subgl"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'glsub'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'ISSUE-SOURCE-COMMISSION-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="commAmount">{{
+              messageTranslationPrefix + 'COMMISSION-AMOUNT-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="commAmount"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'COMMISSION-AMOUNT-ITEM' | translate
+              }}"
+              formControlName="commAmount"
+            />
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'commAmount'"
+              [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="commGlNo">{{
+              messageTranslationPrefix + 'COMMISSION-GL-NUMBER-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="commGlNo"
+              [options]="glCommissionNumberList"
+              formControlName="commGlNo"
+              placeholder="{{
+                messageTranslationPrefix + 'COMMISSION-GL-NUMBER-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+              (onChange)="onChageCommissionGlNumber($event.value)"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'commGlNo'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="commGlSub">{{
+              messageTranslationPrefix + 'COMMISSION-GL-SUB-NUMBER-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="commGlSub"
+              [options]="glCommissionSubNumberList"
+              formControlName="commGlSub"
+              placeholder="{{
+                messageTranslationPrefix + 'COMMISSION-GL-SUB-NUMBER-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="subgl"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="issueSourceForm"
+              [controlName]="'commGlSub'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

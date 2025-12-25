@@ -1,0 +1,86 @@
+<div class="subsidiary-economic-sector-wrapper">
+  <div class="economic-sector-page-content my-1">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-content-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-xl font-bold">
+              {{
+                messageTranslationPrefix + 'ECONOMIC-ACTIVITY-SUB-TAB'
+                  | translate
+              }}
+            </p>
+          </div>
+          <div class="action-side">
+            <p-splitButton
+            appRtl
+            [label]="commonMessages + 'ADD-TEXT' | translate"
+            icon="pi pi-plus mx-1"
+            [model]="headerItems"
+            (onClick)="addEconomicSector()"
+            class="p-splitbutton-custom "
+          ></p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div class="table-content-wrapper my-2 p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-ID-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-NAME-TEXT' | translate }}
+                </th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data.codeId_3 }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.nameAr : data.nameEn }}
+                </td>
+                <td>
+                  <div>
+                    <button
+                      pButton
+                      icon="pi pi-pencil"
+                      (click)="editEconomicSector(data)"
+                      class="p-button mx-1"
+                    ></button>
+                    <button
+                      pButton
+                      icon="pi pi-trash"
+                      (click)="deleteEconomicSubsidary($event,data)"
+                      class="p-button p-button-danger"
+                    ></button>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>
+
+<p-confirmPopup></p-confirmPopup>

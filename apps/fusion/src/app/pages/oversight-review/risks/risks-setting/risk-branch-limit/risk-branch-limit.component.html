@@ -1,0 +1,188 @@
+<section class="risk-add-edit-wrapper">
+  <form [formGroup]="riskBranchLimitForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <!-- <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+      >
+        <ng-container formArrayName="data">
+          <ng-container *ngFor="let item of getDataArray.controls; let idx = index">
+            <ng-container [formGroupName]="idx">
+              <div class="p-fluid grid">
+                <ng-container *ngIf="currentLanguage == 'ar'">
+                  <div class="sm:col-12 md:col-6 field">
+                    <label for="nameAr">{{
+                      messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      id="nameAr"
+                      pInputText
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate
+                      }}"
+                      class="p-input-text-custom"
+                      formControlName="nameAr"
+                    />
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="currentLanguage == 'en'">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="nameEn">{{
+                      messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      id="nameEn"
+                      pInputText
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate
+                      }}"
+                      class="p-input-text-custom"
+                      formControlName="nameEn"
+                    />
+                  </div>
+                </ng-container>
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="limitAmt">{{
+                    messageTranslationPrefix + 'BRANCH-LIMIT-AMOUNT-ITEM' | translate
+                  }}</label>
+                  <input
+                    id="limitAmt"
+                    pInputText
+                    type="number"
+                    min="0"
+                    placeholder="{{
+                      messageTranslationPrefix + 'BRANCH-LIMIT-AMOUNT-ITEM' | translate
+                    }}"
+                    class="p-input-text-custom"
+                    formControlName="limitAmt"
+                  />
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+        <div class="p-2 flex flex-row justify-content-end align-items-center">
+          <button
+            pButton
+            type="button"
+            [label]="commonMessages + 'SAVE-TEXT' | translate"
+            class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+            (click)="update()"
+          ></button>
+          <button
+            pButton
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+            (click)="closeDialog()"
+          ></button>
+        </div>
+      </p-accordionTab> -->
+
+      <p-accordionTab
+      [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+    >
+          <ng-container>
+            <div class="main-content p-fluid grid">
+              <div class="header-side flex-1 mx-1">
+                <span
+                  class="p-input-icon-left"
+                  [ngClass]="{
+                    'p-input-icon-right': currentLanguage === 'en',
+                    'p-input-icon-left': currentLanguage === 'ar'
+                  }"
+                >
+                  <i class="pi pi-search"></i>
+                  <input
+                    #sh
+                    (input)="dt.filterGlobal(sh.value, 'contains')"
+                    type="text"
+                    pInputText
+                    placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                    class="p-input-text-custom"
+                  />
+                </span>
+              </div>
+              <div class="col-12">
+                <p-table
+                  #dt
+                  [globalFilterFields]="['brCode','nameAr', 'nameEn']"
+                  [value]="tableData"
+                  [rows]="pageSize"
+                  class="p-datatable-striped p-datatable-custom sm:col-12 md:col-12 lg:col-12"
+                  [paginator]="true"
+                  [totalRecords]="rowTotalCount"
+                  responsiveLayout="scroll"
+                  [rowsPerPageOptions]="rowsPerPage"
+                  appRtl
+                >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th>{{ messageTranslationPrefix + 'BRANCH-CODE-ITEM' | translate }}</th>
+
+                      <th>{{ messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate }}</th>
+                      <th>
+                        {{
+                          messageTranslationPrefix + 'BRANCH-LIMIT-AMOUNT-ITEM' | translate
+                        }}
+                      </th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-data let-index="rowIndex">
+                    <ng-container formArrayName="data">
+                      <ng-container [formGroupName]="index">
+                        <tr>
+                          <td>
+                            {{getBrCode(index)}}
+                           </td>
+                           <td>
+                            {{getName(index)}}
+                           </td>
+                          <td>
+                            <input
+                            id="limitAmt"
+                            pInputText
+                            type="number"
+                            min="0"
+                            placeholder="{{
+                              messageTranslationPrefix + 'BRANCH-LIMIT-AMOUNT-ITEM' | translate
+                            }}"
+                            class="p-input-text-custom"
+                            formControlName="limitAmt"
+                          />
+                          </td>
+                        </tr>
+                      </ng-container>
+                    </ng-container>
+                  </ng-template>
+                </p-table>
+              </div>
+            </div>
+      </ng-container>
+      <div class="p-2 flex flex-row justify-content-end align-items-center">
+        <button
+          pButton
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+          (click)="update()"
+        ></button>
+        <button
+          pButton
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+          (click)="closeDialog()"
+        ></button>
+      </div>
+    </p-accordionTab>
+    </p-accordion>
+  </form>
+</section>

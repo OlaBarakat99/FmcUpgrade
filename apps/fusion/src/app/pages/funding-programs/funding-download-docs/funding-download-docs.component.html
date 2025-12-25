@@ -1,0 +1,71 @@
+<div class="prepare-write-off-wrapper relative">
+  <div class="grid p-fluid">
+    <div class="col-12">
+      <div class="my-3">
+        <p-header>
+          <div
+            class="flex flex-row justify-content-start align-items-center bg-primary-50 px-2 py-2"
+          >
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+      </div>
+      <p-card>
+        <div class="grid">
+          <div class="sm:col-12 md:col-3 field">
+            <label for="services">{{
+              messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+            }}</label>
+            <div
+              class="border-dashed border-2 bg-blue-50 border-blue-600 border-round w-full relative h-50"
+            >
+              <div
+                class="file-icon-item flex flex-row justify-content-center align-items-center mt-1"
+              >
+                <span class="mx-2 text-md font-bold">{{
+                  messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                }}</span>
+                <i class="pi pi-upload text-md text-primary font-bold"></i>
+
+                <input
+                  type="file"
+                  pInputText
+                  class="opacity-0 w-full h-full absolute z-2"
+                  (change)="onUploadFile($event)"
+                  accept=".xlsx"
+                  #uploadFileItem
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="expenses-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <!-- <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'SAVE-TEXT' | translate"
+            class="p-button-raised p-button mx-1 w-2"
+            (click)="save()"
+          ></button> -->
+        </div>
+      </p-card>
+      <div
+        class="col-12 role-add-edit-footer p-2 mt-4 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'BACK-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+          (click)="back()"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>

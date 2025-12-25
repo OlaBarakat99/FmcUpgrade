@@ -1,0 +1,416 @@
+<section class="expenses-add-edit-wrapper">
+  <form [formGroup]="fundingInsuranceForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BASIC-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameAr">{{
+              messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+              }}"
+              formControlName="nameAr"
+            />
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabicAlpha']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameEn">{{
+              messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+              }}"
+              formControlName="nameEn"
+            />
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'startWithSpace', 'notEnglishAlpha']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="insCompany">{{
+              messageTranslationPrefix + 'INSURANCE-COMPANY-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="insCompany"
+              [options]="insuranceCompaniesList"
+              formControlName="insCompany"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-COMPANY-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="coCode"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'insCompany'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="custGender">{{
+              messageTranslationPrefix + 'CUSTOMER-GENDER-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="custGender"
+              [options]="genderList"
+              formControlName="custGender"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-GENDER-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="true"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'custGender'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="custAgeFrom">{{
+              messageTranslationPrefix + 'CUSTMOER-AGE-FROM-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              [min]="0"
+              [max]="99"
+              formControlName="custAgeFrom"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTMOER-AGE-FROM-ITEM' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'custAgeFrom'"
+              [validationErrorList]="[
+                'required',
+                'startWithSpace',
+                'notArabic',
+                'fromGreaterThanTo'
+              ]"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="custAgeTo">{{
+              messageTranslationPrefix + 'CUSTMOER-AGE-TO-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              [min]="0"
+              [max]="99"
+              formControlName="custAgeTo"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTMOER-AGE-TO-ITEM' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'custAgeTo'"
+              [validationErrorList]="[
+                'required',
+                'startWithSpace',
+                'notArabic',
+                'fromGreaterThanTo'
+              ]"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="noOfDocs">{{
+              messageTranslationPrefix + 'NO-OF-DOCS-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              [min]="0"
+              [max]="99"
+              formControlName="noOfDocs"
+              placeholder="{{ messageTranslationPrefix + 'NO-OF-DOCS-ITEM' | translate }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'noOfDocs'"
+              [validationErrorList]="['required', 'isdecimal']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="startDate">{{
+              messageTranslationPrefix + 'START-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{ messageTranslationPrefix + 'START-DATE-ITEM' | translate }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              formControlName="startDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'startDate'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="endDate">{{
+              messageTranslationPrefix + 'END-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{ messageTranslationPrefix + 'END-DATE-ITEM' | translate }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              formControlName="endDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'endDate'"
+              [validationErrorList]="[
+                'required',
+                'endDateGreaterThanOpenDate'
+              ]"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="orgFlag">{{
+              messageTranslationPrefix + 'ORG-FLAG' | translate
+            }}</label>
+            <p-inputSwitch
+              id="orgFlag"
+              formControlName="orgFlag"
+              [trueValue]="'Y'"
+              [falseValue]="'N'"
+              styleClass="p-inputswitch-custom"
+            ></p-inputSwitch>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BENIFITS-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="insAmount">{{
+              messageTranslationPrefix + 'INSURANCE-AMOUNT-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="true"
+              [min]="0"
+              [max]="999999999999999"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+              formControlName="insAmount"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-AMOUNT-ITEM' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'insAmount'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="insRev">{{
+              messageTranslationPrefix + 'INSURANCE-REVISION-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="true"
+              [min]="0"
+              [max]="999999999999999"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+              formControlName="insRev"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-REVISION-ITEM' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'insRev'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="totalIncDocAmt">{{
+              messageTranslationPrefix + 'TOTAL-INSURANCE-AMOUNT-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="totalIncDocAmt"
+              type="number"
+              [value]="totalIncDocAmt"
+              [disabled]="true"
+              placeholder="{{
+                messageTranslationPrefix + 'TOTAL-INSURANCE-AMOUNT-ITEM' | translate
+              }}"
+            />
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="insMonths">{{
+              messageTranslationPrefix + 'INSURANCE-MONTHS-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              [min]="0"
+              [max]="9999"
+              formControlName="insMonths"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-MONTHS-ITEM' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'insMonths'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'FINANCIAL-CALCULATION-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="insGlno">{{
+              messageTranslationPrefix + 'INSURANCE-GL-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="insGlno"
+              [options]="glKindList"
+              formControlName="insGlno"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-GL-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'insGlno'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="revGlno">{{
+              messageTranslationPrefix + 'REVISION-GL-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="revGlno"
+              [options]="glKindList"
+              formControlName="revGlno"
+              placeholder="{{
+                messageTranslationPrefix + 'REVISION-GL-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'revGlno'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="incGlno">{{
+              messageTranslationPrefix + 'INCENTIVE-GL-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="incGlno"
+              [options]="glKindList"
+              formControlName="incGlno"
+              placeholder="{{
+                messageTranslationPrefix + 'INCENTIVE-GL-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingInsuranceForm"
+              [controlName]="'incGlno'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+  </form>
+  <div
+    class="expenses-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+  >
+    <ng-container *ngIf="isEditMode !== 'VIEW'">
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="isEditMode === 'INSERT' ? save() : update()"
+      ></button>
+    </ng-container>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</section>

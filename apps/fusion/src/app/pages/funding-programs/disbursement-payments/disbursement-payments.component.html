@@ -1,0 +1,225 @@
+<section class="insurance-companies-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="disbursmentPaymentsForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custId">{{
+              messageTranslationPrefix + 'IDCODE-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              id="custId"
+              [min]="0"
+              [maxlength]="14"
+              (onBlur)="getAllServiceQueryByCustId()"
+              placeholder="{{ messageTranslationPrefix + 'IDCODE-ITEM' | translate }}"
+              formControlName="custId"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="disbursmentPaymentsForm"
+              [controlName]="'custId'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custName">{{
+              messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+              }}"
+              formControlName="custName"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="serviceId">{{
+              messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="serviceId"
+              [options]="servicesList"
+              formControlName="serviceId"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+              }}"
+              [optionLabel]="'serviceId'"
+              optionValue="serviceId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              (onChange)="getIssueSource($event)"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="disbursmentPaymentsForm"
+              [controlName]="'serviceId'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="issueSrcCode">{{
+              messageTranslationPrefix + 'ISSUE-SOURCE-CODE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="issueSrcCode"
+              [options]="issueSourceList"
+              formControlName="issueSrcCode"
+              placeholder="{{
+                messageTranslationPrefix + 'ISSUE-SOURCE-CODE-ITEM' | translate
+              }}"
+              [optionLabel]="
+                currentLanguage === 'ar' ? 'sourceCodeNameAr' : 'sourceCodeNameEn'
+              "
+              optionValue="sourceCode"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="disbursmentPaymentsForm"
+              [controlName]="'issueSrcCode'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refDate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              formControlName="refDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="disbursmentPaymentsForm"
+              [controlName]="'refDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="notes"
+              type="text"
+              formControlName="notes"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}"
+            />
+          </div>
+          <div class="sm:col-6 md:col-4 flex align-items-start">
+            <p-checkbox
+              trueValue="Y"
+              falseValue="N"
+              [binary]="true"
+              inputId="lastSegment"
+              formControlName="lastSegment"
+            ></p-checkbox>
+            <span class="ml-2 mr-2">{{
+              messageTranslationPrefix + 'LAST-SEGEMENT-ITEM' | translate
+            }}</span>
+          </div>
+          <lib-form-validation-error
+            [formInstance]="disbursmentPaymentsForm"
+            [controlName]="'notes'"
+            [validationErrorList]="['required', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+      </form>
+    </p-card>
+    <p-card styleClass="shadow-2 mt-2" *ngIf="tableData.length > 0">
+      <p-table
+        #dt
+        [value]="tableData"
+        [rows]="pageSize"
+        class="p-datatable-striped p-datatable-custom"
+        [paginator]="true"
+        responsiveLayout="scroll"
+        [totalRecords]="rowTotalCount"
+        [rowsPerPageOptions]="rowsPerPage"
+        appRtl
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>#</th>
+            <th>
+              {{ messageTranslationPrefix + 'DUE-DATE-ITEM' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'AMOUNT-ITEM' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'RELEASE-DATE-ITEM' | translate }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data let-index="rowIndex">
+          <tr>
+            <td>{{ index + 1 }}</td>
+            <td>
+              {{ data?.dueDate }}
+            </td>
+            <td>
+              {{ data?.amount }}
+            </td>
+            <td>
+              {{ data?.releaseDate }}
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%" class="text-center">
+              <ng-container *ngIf="tableData && tableData.length <= 0">
+                <app-table-not-data-found></app-table-not-data-found>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+    <div class="p-2 flex flex-row justify-content-end align-items-center">
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="messageTranslationPrefix + 'SAVE-DISBURSEMENT-PAYMENT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </div>
+</section>

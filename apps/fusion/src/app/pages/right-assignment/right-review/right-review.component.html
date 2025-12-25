@@ -1,0 +1,180 @@
+<section class="review-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                #sh
+                (input)="dt.filterGlobal(sh.value, 'contains')"
+                type="text"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+          <div class="action-side">
+            <button
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-refresh"
+              class="p-button-raised p-button"
+              (click)="getPullData()"
+            ></button>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            #dt
+            [globalFilterFields]="[
+            'createdDate',
+            'custName',
+            'bankNameAr',
+            'bankNameEn',
+            'serviceId',
+            'custId']"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="brcode">
+                  <p-sortIcon field="brcode"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'PREPARE-DATE' | translate }}
+                </th>
+                <th [pSortableColumn]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'">
+                  <p-sortIcon
+                    [field]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  ></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'BANK-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'FUND-NUMBER' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'FUND-PRODUCT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'IDNO-CODE' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'OFFLOADING-TYPES' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'DUE-AMOUNT' | translate }}
+                </th>
+
+                <th>
+                  {{ messageTranslationPrefix + 'SETTING-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'REVIEW-TEXT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-i="rowIndex">
+              <tr>
+                <td>
+                  {{ data?.createdDate }}
+                </td>
+                <td>
+                  {{ data?.custName }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data?.bankNameAr : data?.bankNameEn }}
+                </td>
+                <td>
+                  {{ data?.serviceId }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data?.loanNameAr : data?.loanNameEn }}
+                </td>
+                <td>
+                  {{ data?.custId }}
+                </td>
+                <td>
+                  {{ data?.offloadingTypeDescr }}
+                </td>
+                <td>
+                  {{ data?.currentServiceBal }}
+                </td>
+
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data, i)"
+                  ></button>
+                  <p-menu
+                    #tableActionMenu
+                    [popup]="true"
+                    [model]="data.buttons"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td>
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleSettings($event, data, i)"
+                  ></button>
+                  <p-menu
+                    #tableSettingMenu
+                    [popup]="true"
+                    [model]="data.tabs"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="11" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+<p-confirmDialog></p-confirmDialog>

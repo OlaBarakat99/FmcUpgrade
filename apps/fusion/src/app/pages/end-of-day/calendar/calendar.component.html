@@ -1,0 +1,176 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="calendarForm" class="mt-3">
+    <p-card styleClass="shadow-2">
+      <div class="p-fluid grid">
+        <div class="sm:col-12 md:col-4 field">
+          <label for="year">{{
+            messageTranslationPrefix + 'YEAR-ITEM' | translate
+          }}</label>
+          <p-calendar
+            [showIcon]="true"
+            [view]="'year'"
+            dateFormat="yy"
+            class="p-input-calendar-custom"
+            appendTo="body"
+            formControlName="year"
+            appRtl
+          ></p-calendar>
+          <lib-form-validation-error
+            [formInstance]="calendarForm"
+            [controlName]="'year'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-4 field">
+          <label for="month">{{
+            messageTranslationPrefix + 'MONTH-ITEM' | translate
+          }}</label>
+          <p-calendar
+            [showIcon]="true"
+            [view]="'month'"
+            dateFormat="mm"
+            class="p-input-calendar-custom"
+            appendTo="body"
+            formControlName="month"
+            appRtl
+          ></p-calendar>
+          <lib-form-validation-error
+            [formInstance]="calendarForm"
+            [controlName]="'month'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-4 align-self-center my-5">
+          <button
+            pButton
+            pRipple
+            type="button"
+            (click)="search()"
+            [label]="commonMessages + 'SEARCH-TEXT' | translate"
+            class="p-button w-4"
+            icon="pi pi-search"
+          ></button>
+        </div>
+      </div>
+    </p-card>
+
+    <p-card styleClass="shadow-2 my-2" *ngIf="tableData && tableData.length > 0">
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            #dt
+            [globalFilterFields]="['dayNameAr', 'dayNameEn', 'appDate']"
+            [value]="tableData"
+            [rows]="40"
+            class="p-datatable-striped p-datatable-custom"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            responsiveLayout="scroll"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="appDate">
+                  <p-sortIcon field="appDate"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'TABLE-DATE-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-DAY-TEXT' | translate }}
+                </th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data?.appDate }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data?.dayNameAr : data.dayNameEn }}
+                </td>
+                <td>
+                  <div class="row">
+                    <div
+                      class="flex flex-row justify-content-around align-items-center sm:col-6 md:col-6"
+                    >
+                      <div class="field-checkbox">
+                        <label for="dayOff" class="mx-2">{{
+                          messageTranslationPrefix + 'TABLE-DAY-OFF-TEXT' | translate
+                        }}</label>
+                        <p-checkbox
+                          trueValue="Y"
+                          falseValue="N"
+                          inputId="dayOff"
+                          [binary]="true"
+                          [(ngModel)]="data.dayOff"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></p-checkbox>
+                      </div>
+
+                      <div class="field-checkbox">
+                        <label for="endOfMonth" class="mx-2">{{
+                          messageTranslationPrefix + 'TABLE-END-OF-MONTH-TEXT' | translate
+                        }}</label>
+                        <p-checkbox
+                          trueValue="Y"
+                          falseValue="N"
+                          inputId="endOfMonth"
+                          [binary]="true"
+                          [(ngModel)]="data.endOfMonth"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></p-checkbox>
+                      </div>
+
+                      <div class="field-checkbox">
+                        <label for="endOfYear" class="mx-2">{{
+                          messageTranslationPrefix + 'TABLE-END-OF-YEAR-TEXT' | translate
+                        }}</label>
+                        <p-checkbox
+                          trueValue="Y"
+                          falseValue="N"
+                          inputId="dayOff"
+                          [binary]="true"
+                          [(ngModel)]="data.endOfYear"
+                          [ngModelOptions]="{ standalone: true }"
+                        ></p-checkbox>
+                      </div>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <!-- <ng-template pTemplate="emptymessage">
+              <tr>
+               <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template> -->
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </form>
+  <div
+    class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      type="button"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      class="p-button-raised p-button mx-1 sm:w-2 w-2 p-button-raised-custom"
+      (click)="save()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 sm:w-2 w-2 p-button-raised-custom"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</section>

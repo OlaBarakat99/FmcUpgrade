@@ -1,0 +1,372 @@
+<form [formGroup]="formInstance">
+  <div class="fund-sme-warranties-wrapper grid p-fluid relative">
+    <div class="col-12">
+      <p-accordion
+        [activeIndex]="activeIndex"
+        styleClass="p-accordion-custom"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'WARRANTIES-BANK-CHECK-TAB' | translate"
+          [selected]="true"
+          [disabled]="buttonTabRoles | checkTabRole : 'RT_CHEQUE'"
+        >
+          <div class="grid p-fluid" [formGroupName]="'guarantors'">
+            <div class="col-12 flex flex-row justify-content-start align-items-center">
+              <button
+                pButton
+                class="p-button"
+                icon="pi pi-plus"
+                (click)="addBankCheckItem()"
+                *ngIf="buttonTabRoles | checkTabRole : 'RT_CHEQUE'"
+              ></button>
+            </div>
+            <!-- array start here-->
+            <div class="col-12">
+              <div class="card">
+                <div class="grid p-fluid">
+                  <div class="sm:col-12 md:col-12">
+                    <label for="bankNameId">{{
+                      messageTranslationPrefix + 'WARR-BANK-NAME-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      inputId="bankNameId"
+                      [options]="banksList"
+                      placeholder="{{
+                        messageTranslationPrefix + 'WARR-BANK-NAME-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      class="p-dropdown-custom"
+                      appRtl
+                      formControlName="bankno"
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="formInstance"
+                      [controlName]="'guarantors.bankno'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                </div>
+                <ng-container formArrayName="data">
+                  <ng-container
+                    *ngFor="let item of getBankCheckArray.controls; let idx = index"
+                  >
+                    <ng-container [formGroupName]="idx">
+                      <div class="col-12 grid">
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="checkNumberId">{{
+                            messageTranslationPrefix + 'WARR-CHECK-NO-TEXT' | translate
+                          }}</label>
+                          <input
+                            pInputText
+                            inputId="checkNumberId"
+                            formControlName="chequeNo"
+                          />
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'guarantors.data'"
+                            [formControlIndex]="idx"
+                            [controlName]="'chequeNo'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-4 field">
+                          <label for="checkDateId">{{
+                            messageTranslationPrefix + 'WARR-CHECK-DATE-TEXT' | translate
+                          }}</label>
+                          <p-calendar
+                            inputId="checkDateId"
+                            appendTo="body"
+                            [showIcon]="true"
+                            class="p-input-calendar-custom"
+                            appRtl
+                            formControlName="chequeDate"
+                          ></p-calendar>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'guarantors.data'"
+                            [formControlIndex]="idx"
+                            [controlName]="'chequeDate'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-4 field">
+                          <label for="checkValueId">{{
+                            messageTranslationPrefix + 'WARR-CHECK-VALUE-TEXT' | translate
+                          }}</label>
+                          <p-inputNumber
+                            inputId="checkValueId"
+                            [useGrouping]="false"
+                            [min]="0"
+                            [max]="999999999"
+                            [minFractionDigits]="0"
+                            [maxFractionDigits]="2"
+                            [maxlength]="10"
+                            formControlName="chequeAmt"
+                          ></p-inputNumber>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'guarantors.data'"
+                            [formControlIndex]="idx"
+                            [controlName]="'chequeAmt'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div
+                          class="sm:col-12 md:col-1 field flex flex-row justify-content-center align-items-center"
+                        >
+                          <ng-container
+                            *ngIf="
+                              !(
+                                buttonTabRoles
+                                | checkTabRole : 'RT_CHEQUE' : 'enabledTabs'
+                              )
+                            "
+                          >
+                            <button
+                              pButton
+                              pRipple
+                              type="button"
+                              icon="pi pi-times"
+                              class="p-button-rounded p-button-danger p-button-text mt-2"
+                              (click)="removeBankCheckItem(idx)"
+                              *ngIf="getBankCheckArray.length > 1"
+                            ></button>
+                          </ng-container>
+                        </div>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </div>
+            </div>
+            <div
+              class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="
+                  isEditMode === 'INSERT'
+                    ? (commonMessages + 'SAVE-TEXT' | translate)
+                    : (commonMessages + 'EDIT-TEXT' | translate)
+                "
+                class="p-button-raised p-button mx-1 w-2"
+                (click)="saveBankCheck()"
+                [disabled]="buttonTabRoles | checkTabRole : 'RT_CHEQUE' : 'enabledTabs'"
+              ></button>
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                class="p-button p-button-outlined mx-1 w-2"
+                [routerLink]="['/funding-requests']"
+              ></button>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'WARRANTIES-INKIND-GUARANTEES' | translate"
+          [disabled]="buttonTabRoles | checkTabRole : 'RT_GUARANTEES'"
+        >
+          <div class="grid">
+            <div class="col-12 flex flex-row justify-content-start align-items-center">
+              <button
+                pButton
+                class="p-button"
+                icon="pi pi-plus"
+                (click)="addInkindGuaranteesItem()"
+                *ngIf="buttonTabRoles | checkTabRole : 'RT_GUARANTEES' : 'enabledTabs'"
+              ></button>
+            </div>
+            <!-- array start here-->
+            <!-- array start here-->
+            <ng-container formArrayName="inkindGuarantees">
+              <ng-container
+                *ngFor="let item of getInkindGuaranteesArray.controls; let idx = index"
+              >
+                <ng-container [formGroupName]="idx">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="grid p-fluid">
+                        <div class="sm:col-12 md:col-4 field">
+                          <label for="collTypeId">{{
+                            messageTranslationPrefix + 'WARR-COLL-TYPE' | translate
+                          }}</label>
+                          <p-dropdown
+                            inputId="collTypeId"
+                            [options]="guarantatorTypeLists"
+                            placeholder="{{
+                              messageTranslationPrefix + 'WARR-COLL-TYPE' | translate
+                            }}"
+                            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                            optionValue="codeId"
+                            [showClear]="false"
+                            [filter]="true"
+                            appendTo="body"
+                            class="p-dropdown-custom"
+                            appRtl
+                            formControlName="grantCode"
+                          ></p-dropdown>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'inkindGuarantees'"
+                            [formControlIndex]="idx"
+                            [controlName]="'grantCode'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-4 field">
+                          <label for="grantpercentId">{{
+                            messageTranslationPrefix + 'WARR-GRANT-PERCENT' | translate
+                          }}</label>
+                          <p-inputNumber
+                            inputId="grantpercentId"
+                            [useGrouping]="false"
+                            [min]="0"
+                            [max]="100"
+                            [maxlength]="3"
+                            formControlName="acceptRete"
+                            (onBlur)="onPercentAmtChage($event, idx)"
+                          ></p-inputNumber>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'inkindGuarantees'"
+                            [formControlIndex]="idx"
+                            [controlName]="'acceptRete'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-4 field">
+                          <label for="garanteeAmountId">{{
+                            messageTranslationPrefix + 'WARR-GUARANTEE-VALUE' | translate
+                          }}</label>
+                          <p-inputNumber
+                            inputId="garanteeAmountId"
+                            [useGrouping]="false"
+                            [min]="0"
+                            formControlName="grantAmt"
+                            (onBlur)="onPercentAmtChage($event, idx)"
+                          ></p-inputNumber>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'inkindGuarantees'"
+                            [formControlIndex]="idx"
+                            [controlName]="'grantAmt'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="garanteeAmountTotalId">{{
+                            messageTranslationPrefix + 'WARR-GUARANTEE-VALUE-NET'
+                              | translate
+                          }}</label>
+                          <p-inputNumber
+                            inputId="garanteeAmountTotalId"
+                            [useGrouping]="false"
+                            [min]="0"
+                            formControlName="totalGrantAmt"
+                          ></p-inputNumber>
+                        </div>
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="startdateId">{{
+                            messageTranslationPrefix + 'WARR-ACTIVE-DATE' | translate
+                          }}</label>
+                          <p-calendar
+                            inputId="startdateId"
+                            [showIcon]="true"
+                            class="p-input-calendar-custom"
+                            appRtl
+                            appendTo="body"
+                            formControlName="openDate"
+                            dateFormat="dd/mm/yy"
+                          ></p-calendar>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'inkindGuarantees'"
+                            [formControlIndex]="idx"
+                            [controlName]="'openDate'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="endDateId">{{
+                            messageTranslationPrefix + 'WARR-EXPIRY-DATE' | translate
+                          }}</label>
+                          <p-calendar
+                            inputId="endDateId"
+                            [showIcon]="true"
+                            class="p-input-calendar-custom"
+                            appRtl
+                            appendTo="body"
+                            formControlName="endDate"
+                            dateFormat="dd/mm/yy"
+                          ></p-calendar>
+                          <lib-form-validation-error
+                            [formInstance]="formInstance"
+                            [formArrayInstance]="'inkindGuarantees'"
+                            [formControlIndex]="idx"
+                            [controlName]="'endDate'"
+                            [validationErrorList]="['required']"
+                          ></lib-form-validation-error>
+                        </div>
+
+                        <div
+                          class="sm:col-12 md:col-3 field flex flex-row justify-content-center align-items-center"
+                        >
+                          <button
+                            pButton
+                            pRipple
+                            type="button"
+                            icon="pi pi-times"
+                            class="p-button-rounded p-button-danger p-button-text"
+                            (click)="removeInkindGuaranteesItem(idx)"
+                            *ngIf="getInkindGuaranteesArray.length > 1"
+                          ></button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <div
+              class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="
+                  isEditMode === 'INSERT'
+                    ? (commonMessages + 'SAVE-TEXT' | translate)
+                    : (commonMessages + 'EDIT-TEXT' | translate)
+                "
+                class="p-button-raised p-button mx-1 w-2"
+                (click)="saveInKingGarantator()"
+                [disabled]="
+                  buttonTabRoles | checkTabRole : 'RT_GUARANTEES' : 'enabledTabs'
+                "
+              ></button>
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                class="p-button p-button-outlined mx-1 w-2"
+                [routerLink]="['/funding-requests']"
+              ></button>
+            </div>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+  </div>
+</form>

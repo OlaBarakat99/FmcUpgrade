@@ -1,0 +1,267 @@
+<section class="pay-order-commissions-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="payOrderCommissionsForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custId">{{
+              messageTranslationPrefix + 'IDCODE-ITEM' | translate
+            }}</label>
+            <micro-finance-id-number-component
+              [placeholder]="messageTranslationPrefix + 'IDCODE-ITEM'"
+              [formInstance]="payOrderCommissionsForm"
+              [controlName]="'custId'"
+              [controlNameFullPath]="'custId'"
+              (ngModelChange)="getCustomerId()"
+              [validationErrorList]="['required', 'notValidNationalId']"
+            ></micro-finance-id-number-component>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custName">{{
+              messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+              }}"
+              formControlName="custName"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="serviceId">{{
+              messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="serviceId"
+              [options]="list"
+              formControlName="serviceId"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+              }}"
+              [optionLabel]="'serviceId'"
+              optionValue="serviceId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              (onChange)="getservice()"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="payOrderCommissionsForm"
+              [controlName]="'serviceId'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="serviceId">{{
+              messageTranslationPrefix + 'HOW-COLLECT-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="collectedBy"
+              [options]="listcollectedBy"
+              formControlName="collectedBy"
+              placeholder="{{
+                messageTranslationPrefix + 'HOW-COLLECT-ITEM' | translate
+              }}"
+              [optionLabel]="'name'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="payOrderCommissionsForm"
+              [controlName]="'collectedBy'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="payName">{{
+              messageTranslationPrefix + 'NAME-PAYER-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="payName"
+              type="text"
+              formControlName="payName"
+              placeholder="{{ messageTranslationPrefix + 'NAME-PAYER-ITEM' | translate }}"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refNo">{{
+              messageTranslationPrefix + 'REFERENCE-CODE-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              id="refNo"
+              [min]="0"
+              (onBlur)="getCustomerId()"
+              [max]="200"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-CODE-ITEM' | translate
+              }}"
+              formControlName="refNo"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="payOrderCommissionsForm"
+              [controlName]="'refNo'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refDate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              formControlName="refDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="payOrderCommissionsForm"
+              [controlName]="'refDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="totalAmt">{{
+              messageTranslationPrefix + 'TOTAL-AMOUNT-PAID-ITEM' | translate
+            }}</label>
+            <input
+              input
+              pInputText
+              disabled
+              id="totalAmt"
+              [value]="totalAmt"
+              [min]="0"
+              [max]="999999999999999"
+              placeholder="{{
+                messageTranslationPrefix + 'TOTAL-AMOUNT-PAID-ITEM' | translate
+              }}"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="currBalance">{{
+              messageTranslationPrefix + 'BOX-CURRENT-BALANACE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              disabled
+              id="currBalance"
+              [value]="currBalance"
+              [min]="0"
+              [max]="999999999999999"
+              placeholder="{{
+                messageTranslationPrefix + 'BOX-CURRENT-BALANACE-ITEM' | translate
+              }}"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="newBalance">{{
+              messageTranslationPrefix + 'BOX-NEW-BALANACE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              disabled
+              id="newBalance"
+              [value]="newBalance"
+              [min]="0"
+              [max]="999999999999999"
+              placeholder="{{
+                messageTranslationPrefix + 'BOX-NEW-BALANACE-ITEM' | translate
+              }}"
+            />
+          </div>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>
+<section
+  class="pay-order-commissions-add-edit-wrapper p-fluid grid"
+  *ngIf="products.length > 0"
+>
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-table
+        responsiveLayout="scroll"
+        class="p-datatable-striped p-datatable-custom"
+        appRtl
+        [value]="products"
+        [(selection)]="selectedService"
+        [paginator]="true"
+        [rows]="5"
+        [selectionPageOnly]="true"
+        dataKey="seq"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>
+              {{ messageTranslationPrefix + 'TABLE-CALCULATION-DATE-TEXT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'TABLE-WIDTH-TEXT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'TABLE-TOTAL-AMOUNT-PAID-TEXT' | translate }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-product>
+          <tr>
+            <td>{{ product.creationDate }}</td>
+            <td>{{ product.reason }}</td>
+            <td>{{ product.calcAmount }}</td>
+          </tr>
+        </ng-template>
+      </p-table>
+
+      <form [formGroup]="payOrderCommissionsForm" class="mt-3">
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'SAVE-TEXT' | translate"
+            class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+            (click)="save()"
+          ></button>
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'BACK-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+            (click)="back()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

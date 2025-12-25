@@ -1,0 +1,135 @@
+<form
+  [formGroup]="requestForm"
+  class="grid p-fluid my-2 p-2"
+  *ngIf="this.dialogConfig.loanDataRef"
+>
+  <div class="col-12 p-0">
+    <div class="flex flex-row justify-content-end align-items-center mt-2">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text close-dialog"
+        (click)="onCloseDialog()"
+      ></button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="config.data.id == 'DELEGATE'">
+    <div class="col-12 field">
+      <micro-finance-delegate-component></micro-finance-delegate-component>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="config.data.id == 'APPROVED'">
+    <div class="col-12 field">
+      <label for="actionCommentId">{{
+        messageTranslationPrefix + 'ACTION-COMMENT-TEXT' | translate
+      }}</label>
+      <textarea
+        id="actionCommentId"
+        rows="5"
+        cols="30"
+        pInputTextarea
+        formControlName="saveRequestComment"
+        placeholder="{{ messageTranslationPrefix + 'ACTION-COMMENT-TEXT' | translate }}"
+      ></textarea>
+      <lib-form-validation-error
+        [formInstance]="requestForm"
+        [controlName]="'saveRequestComment'"
+        [validationErrorList]="[
+          'required',
+          'startWithSpace',
+          'firstLetterNotEnglishArabicAlphaNumeric'
+        ]"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-6 field">
+      <label for="noOfKsts">{{
+        messageTranslationPrefix + 'NUMBER-OF-INSTALLMENT-ITEM' | translate
+      }}</label>
+      <p-inputNumber
+        formControlName="noOfKsts"
+        inputId="noOfKsts"
+        [useGrouping]="false"
+        [min]="1"
+        [max]="getMaxNoOfKsts()"
+        placeholder="{{
+          messageTranslationPrefix + 'NUMBER-OF-INSTALLMENT-ITEM' | translate
+        }}"
+      ></p-inputNumber>
+      <lib-form-validation-error
+        [formInstance]="requestForm"
+        [controlName]="'noOfKsts'"
+        [validationErrorList]="[
+          'required',
+          'startWithSpace',
+          'firstLetterNotEnglishArabicAlphaNumeric'
+        ]"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-6 field">
+      <label for="amount">{{
+        messageTranslationPrefix + 'AMOUNT-OF-INSTALLMENT-ITEM' | translate
+      }}</label>
+      <p-inputNumber
+        formControlName="amount"
+        inputId="amount"
+        [min]="1"
+        [max]="getMaxAmout()"
+        [useGrouping]="false"
+        placeholder="{{
+          messageTranslationPrefix + 'AMOUNT-OF-INSTALLMENT-ITEM' | translate
+        }}"
+      ></p-inputNumber>
+      <lib-form-validation-error
+        [formInstance]="requestForm"
+        [controlName]="'amount'"
+        [validationErrorList]="[
+          'required',
+          'startWithSpace',
+          'firstLetterNotEnglishArabicAlphaNumeric'
+        ]"
+      ></lib-form-validation-error>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="config.data.id !== 'APPROVED' && config.data.id !== 'DELEGATE'">
+    <div class="col-12 field">
+      <label for="actionCommentId">{{
+        messageTranslationPrefix + 'ACTION-COMMENT-TEXT' | translate
+      }}</label>
+      <textarea
+        id="actionCommentId"
+        rows="5"
+        cols="30"
+        pInputTextarea
+        placeholder="{{ messageTranslationPrefix + 'ACTION-COMMENT-TEXT' | translate }}"
+        formControlName="saveRequestComment"
+      ></textarea>
+      <lib-form-validation-error
+        [formInstance]="requestForm"
+        [controlName]="'saveRequestComment'"
+        [validationErrorList]="[
+          'required',
+          'startWithSpace',
+          'firstLetterNotEnglishArabicAlphaNumeric'
+        ]"
+      ></lib-form-validation-error>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="config.data.id !== 'DELEGATE'">
+    <div class="col-12 flex flex-row justify-content-center align-items-center">
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button p-button-raised w-3"
+        (click)="save()"
+        [disabled]="requestForm.invalid"
+      ></button>
+    </div>
+  </ng-container>
+</form>

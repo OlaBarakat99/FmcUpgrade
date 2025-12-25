@@ -1,0 +1,208 @@
+<form [formGroup]="guarantorsVisitForm">
+  <div class="fund-personal-warranties-wrapper grid p-fluid relative">
+    <div class="col-12">
+      <p-accordion
+        [activeIndex]="activeIndex"
+        styleClass="p-accordion-custom"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+        (activeIndexChange)="onActiveIndexChange($event)"
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'DOC-GUARANTOR-TAB' | translate"
+          [selected]="
+            (buttonTabRoles | checkTabRole : 'RT_GUARANTOR_VISIT') ? true : false
+          "
+          [disabled]="buttonTabRoles | checkTabRole : 'RT_GUARANTOR_VISIT'"
+        >
+          <div class="grid p-fluid">
+            <!-- array start here-->
+            <ng-container formArrayName="guarantorsVisit">
+              <ng-container
+                *ngFor="let item of getGuarantorsArray.controls; let idx = index"
+              >
+                <ng-container [formGroupName]="idx">
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="grid p-fluid">
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="custId">{{
+                            messageTranslationPrefix + 'WARR-ID-NO-TEXT' | translate
+                          }}</label>
+                          <input
+                            pInputText
+                            inputId="custId"
+                            type="text"
+                            [min]="0"
+                            [maxlength]="14"
+                            formControlName="custId"
+                          />
+                          <lib-form-validation-error
+                            [formInstance]="guarantorsVisitForm"
+                            [formArrayInstance]="'guarantorsVisit'"
+                            [formControlIndex]="idx"
+                            [controlName]="'custId'"
+                            [translationPrefix]="validationTranslationPrefix"
+                            [validationErrorList]="['required', 'notValidNationalId']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="custNames"
+                            >{{
+                              messageTranslationPrefix + 'WARR-GUARANTOR-NAME-TEXT'
+                                | translate
+                            }}
+                          </label>
+                          <input
+                            pInputText
+                            type="text"
+                            id="guarantatorNameId"
+                            class="p-input-text-custom"
+                            formControlName="custNames"
+                          />
+                        </div>
+
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="approval">{{
+                            messageTranslationPrefix + 'APPROVE-REJECT-TEXT' | translate
+                          }}</label>
+                          <p-dropdown
+                            inputId="approval"
+                            [options]="visitStatusList"
+                            placeholder="{{
+                              messageTranslationPrefix + 'APPROVE-REJECT-TEXT' | translate
+                            }}"
+                            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                            optionValue="codeId"
+                            [showClear]="false"
+                            [filter]="true"
+                            appendTo="body"
+                            class="p-dropdown-custom"
+                            appRtl
+                            formControlName="approval"
+                          ></p-dropdown>
+                          <lib-form-validation-error
+                            [formInstance]="guarantorsVisitForm"
+                            [formArrayInstance]="'guarantorsVisit'"
+                            [formControlIndex]="idx"
+                            [controlName]="'approval'"
+                            [translationPrefix]="validationTranslationPrefix"
+                            [validationErrorList]="['required', 'notEqualIdNumber']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-3 field">
+                          <label for="visitDate">{{
+                            messageTranslationPrefix + 'GUAR-VISIT-DATE-ITEM' | translate
+                          }}</label>
+                          <p-calendar
+                            placeholder="{{
+                              messageTranslationPrefix + 'GUAR-VISIT-DATE-ITEM'
+                                | translate
+                            }}"
+                            [showIcon]="true"
+                            dateFormat="dd/mm/yy"
+                            class="p-input-calendar-custom"
+                            formControlName="visitDate"
+                            appRtl
+                            [maxDate]="todayDate"
+                            [readonlyInput]="true"
+                          ></p-calendar>
+
+                          <lib-form-validation-error
+                            [formInstance]="guarantorsVisitForm"
+                            [formArrayInstance]="'guarantorsVisit'"
+                            [formControlIndex]="idx"
+                            [controlName]="'visitDate'"
+                            [translationPrefix]="validationTranslationPrefix"
+                            [validationErrorList]="['required', 'notValidNationalId']"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-6 field">
+                          <label for="address">{{
+                            messageTranslationPrefix + 'DETAILED-ADDRESS-TEXT' | translate
+                          }}</label>
+                          <input
+                            pInputText
+                            inputId="address"
+                            type="text"
+                            [min]="0"
+                            [maxlength]="200"
+                            formControlName="address"
+                          />
+                          <lib-form-validation-error
+                            [formInstance]="guarantorsVisitForm"
+                            [formArrayInstance]="'guarantorsVisit'"
+                            [formControlIndex]="idx"
+                            [controlName]="'address'"
+                            [translationPrefix]="validationTranslationPrefix"
+                            [validationErrorList]="[
+                              'required',
+                              'startWithSpace',
+                              'firstLetterNotEnglishArabicAlphaNumeric'
+                            ]"
+                          ></lib-form-validation-error>
+                        </div>
+                        <div class="sm:col-12 md:col-6 field">
+                          <label for="notes">{{
+                            messageTranslationPrefix + 'NOTES-ITEM' | translate
+                          }}</label>
+                          <input
+                            pInputText
+                            inputId="notes"
+                            type="text"
+                            [min]="0"
+                            [maxlength]="200"
+                            formControlName="notes"
+                          />
+                          <lib-form-validation-error
+                            [formInstance]="guarantorsVisitForm"
+                            [formArrayInstance]="'guarantorsVisit'"
+                            [formControlIndex]="idx"
+                            [controlName]="'notes'"
+                            [translationPrefix]="validationTranslationPrefix"
+                            [validationErrorList]="[
+                              'required',
+                              'startWithSpace',
+                              'firstLetterNotEnglishArabicAlphaNumeric'
+                            ]"
+                          ></lib-form-validation-error>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+            <div
+              class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="
+                  isEditMode === 'INSERT'
+                    ? (commonMessages + 'SAVE-TEXT' | translate)
+                    : (commonMessages + 'EDIT-TEXT' | translate)
+                "
+                class="p-button-raised p-button mx-1 w-2"
+                (click)="saveGrantors()"
+                [disabled]="
+                  buttonTabRoles | checkTabRole : 'RT_GUARANTOR_VISIT' : 'enabledTabs'
+                "
+              ></button>
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                class="p-button p-button-outlined mx-1 w-2"
+                [routerLink]="['/funding-requests']"
+              ></button>
+            </div>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+  </div>
+</form>

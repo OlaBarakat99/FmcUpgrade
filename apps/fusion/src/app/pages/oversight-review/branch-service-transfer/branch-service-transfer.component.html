@@ -1,0 +1,106 @@
+<section class="company-add-edit-wrapper">
+  <form [formGroup]="brServiceTransferForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+      [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+        [selected]="true"
+      >
+        <p-card styleClass="shadow-2 mt-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-6 field">
+              <label for="fromBrcode">{{
+                messageTranslationPrefix + 'FROM-BRANCH-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                [options]="branchesList"
+                formControlName="fromBrcode"
+                placeholder="{{
+                  messageTranslationPrefix + 'FROM-BRANCH-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="brcode"
+                [showClear]="true"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="brServiceTransferForm"
+                [controlName]="'fromBrcode'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-6 field">
+              <label for="toBrcode">{{
+                messageTranslationPrefix + 'TO-BRANCH-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                [options]="branchesList"
+                formControlName="toBrcode"
+                placeholder="{{
+                  messageTranslationPrefix + 'TO-BRANCH-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="brcode"
+                [showClear]="true"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="brServiceTransferForm"
+                [controlName]="'toBrcode'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-12 field">
+              <label for="notes">{{
+                messageTranslationPrefix + 'NOTES-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="notes"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}"
+                formControlName="notes"
+              />
+            </div>
+          </div>
+        </p-card>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

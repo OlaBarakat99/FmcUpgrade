@@ -1,0 +1,51 @@
+<section class="review-modal-wrapper relative">
+  <div class="grid p-fluid p-0 m-0">
+    <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 grid p-fluid my-2 p-0 m-0">
+      <div class="col-6 field">
+        <label for="reviewCountId">{{
+          messageTranslationPrefix + 'STAGE-REVIEW-COUNT-TEXT' | translate
+        }}</label>
+        <p-inputNumber
+          [useGrouping]="false"
+          [min]="0"
+          [disabled]="isEditMode == 'VIEW'"
+          [max]="100"
+          [maxlength]="999"
+          [(ngModel)]="reviewCountModel"
+        ></p-inputNumber>
+      </div>
+      <div class="col-6 field">
+        <label for="acceptCountId">{{
+          messageTranslationPrefix + 'STAGE-ACCEPT-COUNT-TEXT' | translate
+        }}</label>
+        <p-inputNumber
+          [useGrouping]="false"
+          [min]="0"
+          [disabled]="isEditMode == 'VIEW'"
+          [max]="reviewCountModel"
+          [maxlength]="999"
+          [(ngModel)]="approveCountModel"
+        ></p-inputNumber>
+      </div>
+    </div>
+    <div class="col-12 flex flex-row justify-content-center align-items-center">
+      <button
+        pButton
+        type="button"
+        class="p-button w-3"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="saveData()"
+      ></button>
+    </div>
+  </div>
+</section>

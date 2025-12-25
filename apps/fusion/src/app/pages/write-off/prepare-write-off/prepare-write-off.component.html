@@ -1,0 +1,119 @@
+<div class="prepare-write-off-wrapper relative">
+  <div class="grid p-fluid">
+    <div class="col-12">
+      <p-card>
+        <p-header>
+          <div class="flex flex-row justify-content-start align-items-center bg-primary-50 px-2 py-3">
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+        <form [formGroup]="writeOffForm" class="mt-3">
+          <div class="grid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="writeOffType">{{
+                messageTranslationPrefix + 'WRITE-OFF-TYPE-ITEM' | translate
+                }}</label>
+              <p-dropdown id="writeOffType" [options]="writeOffReasonsList" formControlName="writeOffType" placeholder="{{
+                  messageTranslationPrefix + 'WRITE-OFF-TYPE-ITEM' | translate
+                }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="codeId"
+                [showClear]="false" [filter]="true" appendTo="body" styleClass="p-dropdown-custom" appRtl></p-dropdown>
+              <lib-form-validation-error [formInstance]="writeOffForm" [controlName]="'writeOffType'"
+                [validationErrorList]="['required']"></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="writeoffGlno">{{
+                messageTranslationPrefix + 'WRITE-OFF-GLNO-ITEM' | translate
+                }}</label>
+              <p-dropdown id="writeoffGlno" [options]="writeOffGLList" formControlName="writeoffGlno" placeholder="{{
+                  messageTranslationPrefix + 'WRITE-OFF-GLNO-ITEM' | translate
+                }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="glno"
+                [showClear]="false" [filter]="true" appendTo="body" styleClass="p-dropdown-custom" appRtl></p-dropdown>
+              <lib-form-validation-error [formInstance]="writeOffForm" [controlName]="'writeOffType'"
+                [validationErrorList]="['required']"></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="notes">{{
+                messageTranslationPrefix + 'NOTES-ITEM' | translate
+                }}</label>
+              <input pInputText id="notes" type="text"
+                placeholder="{{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}" formControlName="notes" />
+              <lib-form-validation-error [formInstance]="writeOffForm" [controlName]="'notes'"
+                [validationErrorList]="['required']"></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 field">
+              <label for="services">{{
+                messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                }}</label>
+              <p-fileUpload mode="advanced" chooseLabel="Choose" chooseIcon="pi pi-upload" name="demo[]"
+                (onSelect)="onUploadFile($event)" accept=".xlsx" #uploadFileItem [showCancelButton]="true"
+                [showUploadButton]="false" (onClear)="clearFiles()" (onRemove)="clearFiles()"></p-fileUpload>
+              <!-- <input
+                type="file"
+                pInputText
+                class="opacity-0 w-full h-full absolute z-2"
+                (change)="onUploadFile($event)"
+                accept=".xlsx"
+                [value]="file"
+                #uploadFileItem
+              /> -->
+            </div>
+          </div>
+        </form>
+      </p-card>
+      <div class="expenses-add-edit-footer p-2 flex flex-row justify-content-end align-items-center">
+        <button pButton pRipple type="button" [disabled]="!this.writeOffForm.valid"
+          [label]="commonMessages + 'SAVE-TEXT' | translate" class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"></button>
+      </div>
+
+      <p-dialog [modal]="true" [(visible)]="ShowDataDialog" [style]="{ width: '80vw' }">
+        <div class="p-2 flex flex-row justify-content-center align-items-center">
+          <div class="col-12">
+            <p-table #dt [value]="tableData" [rows]="pageSize" class="p-datatable-striped p-datatable-custom"
+              responsiveLayout="scroll" [paginator]="true" [totalRecords]="rowTotalCount"
+              [rowsPerPageOptions]="rowsPerPage" appRtl>
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>
+                    {{ messageTranslationPrefix + 'SERVICE-CODE-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'CUSTOMER-ID-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'REJECET_REASON-ITEM' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{ data?.serviceId }}
+                  </td>
+                  <td>
+                    {{ data?.custId }}
+                  </td>
+                  <td>
+                    {{ data?.custName }}
+                  </td>
+                  <td>
+                    {{ data?.notes }}
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+        <div class="p-2 flex flex-row justify-content-center align-items-center">
+          <button pButton pRipple type="button" [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2" (click)="hideDataDialog()"></button>
+        </div>
+      </p-dialog>
+    </div>
+  </div>
+</div>

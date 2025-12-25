@@ -1,0 +1,211 @@
+<section class="branch-create-trans-wrapper p-fluid grid">
+  <div class="main-container-wrapper col-11 mx-auto">
+    <div class="branch-close-safe-header"></div>
+    <form [formGroup]="branchCreateForm">
+      <div class="branch-open-safe-content">
+        <p-accordion styleClass="p-accordion-custom" [multiple]="false" [activeIndex]="activeIndex"
+          (activeIndexChange)="onActiveIndexChange($event)" expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary">
+          <p-accordionTab header="{{
+              messageTranslationPrefix + 'TRANS-FROM-TEXT' | translate
+            }}" [selected]="true">
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="userTransId">{{
+                  messageTranslationPrefix + 'BRANCH-TRANSFERR-TEXT' | translate
+                  }}</label>
+                <input type="text" pInputText formControlName="transferBrName" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="userTransId">{{
+                  messageTranslationPrefix + 'USER-TRANSFERR-TEXT' | translate
+                  }}</label>
+                <input type="text" pInputText formControlName="transferUsrName" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="safeTypeId">{{
+                  messageTranslationPrefix + 'SAFE-TYPE-TEXT' | translate
+                  }}</label>
+                <input type="text" pInputText formControlName="pFromBoxName" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'REF-BALANCE-TEXT' | translate
+                  }}</label>
+                <p-inputNumber [useGrouping]="false" [min]="0" [maxlength]="10" formControlName="balance"
+                  placeholder="000000000"></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-6 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'BRANCH-CAHS-TRANS-BY-TEXT'
+                  | translate
+                  }}</label>
+                <div class="formgroup-inline">
+                  <div class="field-radiobutton">
+                    <p-radioButton value="B" inputId="bankId" formControlName="transferBy"
+                      (onClick)="onTransByChange($event)"></p-radioButton>
+                    <label for="bankId">{{
+                      messageTranslationPrefix + 'TRANS-BANK-ITEN' | translate
+                      }}</label>
+                  </div>
+                  <div class="field-radiobutton">
+                    <p-radioButton value="G" inputId="brokerId" formControlName="transferBy"
+                      (onClick)="onTransByChange($event)"></p-radioButton>
+                    <label for="brokerId">{{
+                      messageTranslationPrefix + 'TRANS-BROKER-ITEM' | translate
+                      }}</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab header="{{
+              messageTranslationPrefix + 'TRANS-BANK-TEXT' | translate
+            }}" [disabled]="branchCreateForm.get('transferBy')!.value === 'G'">
+            <div class="p-fluid grid" [formGroupName]="'bankInfo'">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="bankId">{{
+                  messageTranslationPrefix + 'TRANS-CASH-BANK-CODE-TEXT'
+                  | translate
+                  }}</label>
+                <p-dropdown inputId="bankId" [options]="bankList" placeholder="{{
+                    messageTranslationPrefix + 'TRANS-CASH-BANK-CODE-TEXT'
+                      | translate
+                  }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="codeId"
+                  [showClear]="false" [filter]="true" appendTo="body" class="p-dropdown-custom" formControlName="bankNo"
+                  appRtl (onChange)="onBankChange($event)"></p-dropdown>
+                <lib-form-validation-error [formInstance]="branchCreateForm" [controlName]="'bankInfo.bankNo'"
+                  [validationErrorList]="['required']"></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="branchcodeId">{{
+                  messageTranslationPrefix + 'TRANS-CASH-BRANCH-TEXT'
+                  | translate
+                  }}</label>
+                <p-dropdown inputId="bankBranchId" [options]="branchList" placeholder="{{
+                    messageTranslationPrefix + 'TRANS-CASH-BRANCH-TEXT'
+                      | translate
+                  }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="brcode"
+                  [showClear]="false" [filter]="true" appendTo="body" formControlName="brCode" class="p-dropdown-custom"
+                  appRtl (onChange)="onBranchChange($event)"></p-dropdown>
+                <lib-form-validation-error [formInstance]="branchCreateForm" [controlName]="'bankInfo.brCode'"
+                  [validationErrorList]="['required']"></lib-form-validation-error>
+              </div>
+
+              <div class="sm:col-12 md:col-4 field">
+                <label for="accountGlId">{{
+                  messageTranslationPrefix + 'TRANS-CASH-ACCOUNT-TEXT'
+                  | translate
+                  }}</label>
+                <p-dropdown inputId="accountGlId" [options]="accountsGlList" placeholder="{{
+                    messageTranslationPrefix + 'TRANS-CASH-ACCOUNT-TEXT'
+                      | translate
+                  }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="glNo"
+                  [showClear]="false" [filter]="true" appendTo="body" class="p-dropdown-custom" formControlName="glNo"
+                  appRtl></p-dropdown>
+                <lib-form-validation-error [formInstance]="branchCreateForm" [controlName]="'bankInfo.glNo'"
+                  [validationErrorList]="['required']"></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="currencyId">{{
+                  messageTranslationPrefix + 'TRANS-CASH-CURRENCY-TEXT'
+                  | translate
+                  }}</label>
+                <p-dropdown inputId="currencyId" [options]="currencyList" placeholder="{{
+                    messageTranslationPrefix + 'TRANS-CASH-CURRENCY-TEXT'
+                      | translate
+                  }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="curcode"
+                  [showClear]="false" [filter]="true" appendTo="body" class="p-dropdown-custom"
+                  formControlName="curCode" appRtl></p-dropdown>
+                <lib-form-validation-error [formInstance]="branchCreateForm" [controlName]="'bankInfo.curCode'"
+                  [validationErrorList]="['required']"></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab header="{{
+              messageTranslationPrefix + 'TRANS-INFO-TEXT' | translate
+            }}" [selected]="true">
+            <div class="grid p-fluid" [formGroupName]="'transInfo'">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="branchTransTo">{{
+                  messageTranslationPrefix + 'TRANS-CASH-TO-BRANCH-TEXT'
+                  | translate
+                  }}</label>
+                <p-dropdown inputId="branchTransTo" [options]="branchList" placeholder="{{
+                                messageTranslationPrefix + 'TRANS-CASH-TO-BRANCH-TEXT'
+                                  | translate
+                              }}" [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'" optionValue="brcode"
+                  [showClear]="false" [filter]="true" appendTo="body" class="p-dropdown-custom" formControlName="recievedBrCode"
+                  appRtl></p-dropdown>
+                <lib-form-validation-error [formInstance]="branchCreateForm" [controlName]="'transInfo.recievedBrCode'"
+                  [validationErrorList]="['required']"></lib-form-validation-error>
+              </div>
+
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'TRANSFEAR-AMOUNT-TEXT' | translate
+                  }}</label>
+                <p-inputNumber [useGrouping]="true" mode="decimal" [min]="0" [minFractionDigits]="2"
+                  [maxFractionDigits]="2" formControlName="amount" placeholder="00.00"></p-inputNumber>
+                <lib-form-validation-error [formInstance]="branchCreateForm" [controlName]="'transInfo.amount'"
+                  [validationErrorList]="['required']"></lib-form-validation-error>
+              </div>
+
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'REF-NUMBER-TEXT' | translate
+                  }}</label>
+                <p-inputNumber
+                  [useGrouping]="false"
+                  [min]="0" [maxlength]="10" 
+                  formControlName="refNo"
+                  placeholder="000000000">
+                </p-inputNumber>
+                
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'REF-DATE-TEXT' | translate
+                  }}</label>
+                <input 
+                    pInputText
+                    formControlName="refDate"
+                    appRtl 
+                    readonly
+                    class="p-disabled-custom"
+                    />
+              </div>
+              <!-- <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'REF-EXEC-DATE-TEXT' | translate
+                }}</label>
+                <p-calendar
+                  [showIcon]="false"
+                  dateFormat="dd/mm/yy"
+                  class="p-input-calendar-custom"
+                  appendTo="body"
+                  appRtl
+                ></p-calendar>
+              </div> -->
+              <div class="col-12">
+                <label for="notesId">{{
+                  messageTranslationPrefix + 'NOTES-TEXT' | translate
+                  }}</label>
+                <textarea rows="5" cols="30" pInputTextarea formControlName="notes"></textarea>
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </div>
+      <div class="branch-open-safe-footer p-2 flex flex-row justify-content-end align-items-center">
+        <button pButton type="button" [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          " class="p-button-raised p-button mx-1 w-2" (click)="save()"></button>
+        <button pButton type="button" [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2" [routerLink]="['/dashboard']"></button>
+      </div>
+    </form>
+  </div>
+</section>

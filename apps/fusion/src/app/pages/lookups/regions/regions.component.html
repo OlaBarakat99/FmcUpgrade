@@ -1,0 +1,64 @@
+<section class="region-page-wrapper">
+  <div class="regions-page-header"></div>
+  <div class="regions-page-content my-1">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-content-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-xl font-bold">
+              {{ messageTranslationPrefix + 'REGION-PAGE-TITLE' | translate }}
+            </p>
+          </div>
+          <div class="action-side">
+            <p-splitButton
+              appRtl
+              [label]="''"
+              icon="mx-1"
+              [model]="headerItems"
+              class="p-splitbutton-custom"
+            ></p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div class="table-content-wrapper my-2 p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-ID-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-NAME-TEXT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data.regionId }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.nameAr : data.nameEn }}
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>

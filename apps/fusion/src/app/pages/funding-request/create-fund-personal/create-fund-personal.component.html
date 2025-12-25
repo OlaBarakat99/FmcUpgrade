@@ -1,0 +1,14 @@
+<section class="fund-personal-wrapper relative p-fluid grid m-0">
+  <div class="col-11 mx-auto">
+    <form [formGroup]="fundPersonalForm">
+      <div class="fund-personal-content grid p-fluid card bg-gray-50 shadow-1">
+        <div class="col-12">
+          <micro-finance-create-fund-personal-data
+            [formInstance]="fundPersonalForm"
+            [isEditMode]="isEditMode"
+          ></micro-finance-create-fund-personal-data>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,198 @@
+<form [formGroup]="offloadingForm">
+  <section class="workflow-add-edit-wrapper relative">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'WORKFLOW-PROC-TEXT' | translate"
+        [selected]="true"
+      >
+        <p-card styleClass="shadow-2 mt-2">
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="nameArId">{{
+                messageTranslationPrefix + 'PROC-NAMEAR-TEXT' | translate
+              }}</label>
+              <input
+                pInputText
+                id="nameArId"
+                type="text"
+                placeholder="{{
+                  messageTranslationPrefix + 'PROC-NAMEAR-TEXT' | translate
+                }}"
+                formControlName="nameAr"
+              />
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'nameAr'"
+                [validationErrorList]="['required', 'notArabicAlpha']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="nameEnId">{{
+                messageTranslationPrefix + 'PROC-NAMEEN-TEXT' | translate
+              }}</label>
+              <input
+                pInputText
+                id="nameEnId"
+                type="text"
+                placeholder="{{
+                  messageTranslationPrefix + 'PROC-NAMEEN-TEXT' | translate
+                }}"
+                formControlName="nameEn"
+              />
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'nameEn'"
+                [validationErrorList]="['required', 'notEnglishAlpha']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </p-card>
+        <p-card styleClass="shadow-2 mt-2">
+          <ng-container formArrayName="data">
+            <ng-container
+              *ngFor="let paramItem of getDataArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="stageId">{{
+                      messageTranslationPrefix + 'CURR-STEP-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="stageId"
+                      [options]="stagesList"
+                      formControlName="stageId"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CURR-STEP-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="offloadingForm"
+                      [formArrayInstance]="'data'"
+                      [formControlIndex]="i"
+                      [controlName]="'stageId'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="approveStageId">{{
+                      messageTranslationPrefix + 'ACCEPT-TO-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="approveStageId"
+                      [options]="approvedStagesList"
+                      formControlName="approveStageId"
+                      placeholder="{{
+                        messageTranslationPrefix + 'ACCEPT-TO-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="true"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="offloadingForm"
+                      [formArrayInstance]="'data'"
+                      [formControlIndex]="i"
+                      [controlName]="'approveStageId'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div
+                    class="sm:col-12 md:col-2 flex flex-row justify-content-center align-items-center"
+                  >
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-ellipsis-h"
+                      class="p-button-raised p-button"
+                      (click)="toggleMenu($event, paramItem,i)"
+                    ></button>
+                    <p-menu
+                      #tableMenu
+                      [popup]="true"
+                      [model]="tableMenuActions"
+                      styleClass="shadow-2 sm:col-4 md:col-2 "
+                      appendTo="body"
+                    >
+                    </p-menu>
+                  </div>
+                  <div class="sm:col-3 md:col-2 align-self-center">
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-plus"
+                      class="p-button-rounded mx-1 p-button-info p-button-sm"
+                      (click)="addDataArrayItem()"
+                    ></button>
+                    <button
+                      *ngIf="getDataArray().length > 1"
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-minus"
+                      class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                      (click)="removeDataArrayItem(i)"
+                    ></button>
+                    <button
+                      *ngIf="getDataArray() && getDataArray().length <= 1"
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-minus"
+                      class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                      (click)="clearDataArrayItem()"
+                    ></button>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </p-card>
+      </p-accordionTab>
+    </p-accordion>
+  </section>
+
+  <div
+    class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="
+        isEditMode === 'INSERT'
+          ? (commonMessages + 'SAVE-TEXT' | translate)
+          : (commonMessages + 'EDIT-TEXT' | translate)
+      "
+      class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+      (click)="isEditMode === 'INSERT' ? save() : update()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</form>

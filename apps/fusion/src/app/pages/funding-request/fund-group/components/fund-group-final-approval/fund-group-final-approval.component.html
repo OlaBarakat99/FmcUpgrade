@@ -1,0 +1,104 @@
+<form [formGroup]="formInstance">
+  <div class="personal-final-approval-wrapper grid p-fluid">
+    <div class="col-12">
+      <div class="card bg-gray-100">
+        <div class="p-fluid grid">
+          <p-table
+            #dt
+            [globalFilterFields]="['nameAr', 'nameEn']"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom sm:col-12 md:col-12 lg:col-12"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            responsiveLayout="scroll"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="custId">
+                  <p-sortIcon field="custId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'ID-NUMBER-TEXT' | translate }}
+                </th>
+                <th pSortableColumn="custName">
+                  <p-sortIcon field="custName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'APPROVE-CUST-NAME' | translate }}
+                </th>
+
+                <th pSortableColumn="approveValue">
+                  <p-sortIcon field="approveValue"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'FUND-APPROOVE-AMOUNT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-index="rowIndex">
+              <ng-container [formGroupName]="'finalApprove'">
+                <ng-container formArrayName="customers">
+                  <ng-container [formGroupName]="index">
+                    <tr>
+                      <td>
+                        {{ data?.custId }}
+                      </td>
+                      <td>
+                        {{ data?.custName }}
+                      </td>
+                      <td>
+                        <div class="col-12">
+                          <input
+                            pInputText
+                            id="approveValue"
+                            type="number"
+                            placeholder="{{
+                              messageTranslationPrefix + 'FUND-APPROOVE-AMOUNT'
+                                | translate
+                            }}"
+                            formControlName="approveValue"
+                          />
+                        </div>
+                      </td>
+                    </tr>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="20" class="text-center col-12">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        [disabled]="buttonTabRoles | checkTabRole : 'RT_FINAL' : 'enabledTabs'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </div>
+</form>

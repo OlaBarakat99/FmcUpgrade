@@ -1,0 +1,116 @@
+<section class="funding-service-query relative">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                #sh
+                (input)="dt.filterGlobal(sh.value, 'contains')"
+                type="text"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            #dt
+            [globalFilterFields]="['serviceId', 'custName']"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="serviceId">
+                  <p-sortIcon field="serviceId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'SERVICE-ID' | translate }}
+                </th>
+                <th pSortableColumn="custName">
+                  <p-sortIcon field="custName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'APPROVE-VALUE' | translate }}
+                </th>
+                <th pSortableColumn="loanName">
+                  <p-sortIcon field="loanName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'LOAN-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'SEGMENTS-TOTAL-AMOUNT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'SEGMENTS-RELEASE-AMOUNT' | translate }}
+                </th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data?.serviceId }}
+                </td>
+                <td>
+                  {{ data?.custName }}
+                </td>
+                <td>
+                  {{ data?.approveValue }}
+                </td>
+                <td>
+                  {{ data?.loanName }}
+                </td>
+                <td>
+                  {{ data?.segmentsTotalAmount }}
+                </td>
+                <td>
+                  {{ data?.segmentsReleasedAmount }}
+                </td>
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-eye"
+                    class="p-button-rounded p-button-text"
+                    (click)="showServiceQueryModal(data)"
+                  ></button>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>

@@ -1,0 +1,660 @@
+<section class="currency-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper  p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="clientInquiry" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-9 md:col-9 field">
+            <label for="nationalID">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-NATIONALID-TEXT' | translate
+            }}</label>
+            <input
+            inputId="nationalID"
+            type="text"
+            maxlength="14"
+            pInputText
+            placeholder="{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-NATIONALID-ENTER-ITEM' | translate
+            }}"
+            formControlName="nationalID"
+          >
+            <lib-form-validation-error
+              [formInstance]="clientInquiry"
+              [controlName]="'nationalID'"
+              [validationErrorList]="['required', 'notValidNationalId']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-3 md:col-3 field inquiry-button">
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="
+                messageTranslationPrefix + 'CLIENT-INQUIRY-INQUIRY-TEXT' | translate
+              "
+              class="p-button-raised p-button mx-1 w-100 p-button-raised-custom"
+              (click)="getClientInquiry()"
+            ></button>
+          </div>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>
+<section class="organization-add-edit-wrapper" *ngIf="getQ === true">
+  <p-accordion
+    styleClass="p-accordion-custom"
+    [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+    [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+    [activeIndex]="0"
+    appRtl
+  >
+    <p-accordionTab
+      [header]="messageTranslationPrefix + 'PAGE-TITLE-CUSTOMER-DATA' | translate"
+      [selected]="true"
+    >
+      <form [formGroup]="profileSummary" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="fullname">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-FULLNAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="fullname"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-FULLNAME-TEXT' | translate
+              }}"
+              formControlName="fullname"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="genderDesc">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-GENDER-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="genderDesc"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-GENDER-TEXT' | translate
+              }}"
+              formControlName="genderDesc"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="maritalstatusDesc">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-MERITALSTATUS-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="maritalstatusDesc"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-MERITALSTATUS-TEXT' | translate
+              }}"
+              formControlName="maritalstatusDesc"
+            />
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="dob">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-DOB-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="dob"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-DOB-TEXT' | translate
+              }}"
+              formControlName="dob"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="citizenshipDesc">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-CITIZEN-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="citizenshipDesc"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-CITIZEN-TEXT' | translate
+              }}"
+              formControlName="citizenshipDesc"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactvalue">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-CONACTVALUE-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="contactvalue"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-CONACTVALUE-TEXT' | translate
+              }}"
+              formControlName="contactvalue"
+            />
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="occupationDesc">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-OCCUPATION-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="occupationDesc"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-OCCUPATION-TEXT' | translate
+              }}"
+              formControlName="occupationDesc"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="fulladdress">{{
+              messageTranslationPrefix + 'CLIENT-INQUIRY-FULLADDRESS-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="fulladdress"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-FULLADDRESS-TEXT' | translate
+              }}"
+              formControlName="fulladdress"
+            />
+          </div>
+
+          <!-- <div class="sm:col-12 md:col-4 field">
+                <label for="userno">{{
+                  messageTranslationPrefix + 'USERNO-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="userno"
+                  type="text"
+                  placeholder="{{ messageTranslationPrefix + 'USERNO-ITEM' | translate }}"
+                  formControlName="userno"
+                />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="brcode">{{
+                  messageTranslationPrefix + 'BRCODE-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="brcode"
+                  type="text"
+                  placeholder="{{ messageTranslationPrefix + 'BRCODE-ITEM' | translate }}"
+                  formControlName="brcode"
+                />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="idno">{{
+                  messageTranslationPrefix + 'IDNO-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="idno"
+                  type="text"
+                  placeholder="{{ messageTranslationPrefix + 'IDNO-ITEM' | translate }}"
+                  formControlName="idno"
+                />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="appdate">{{
+                  messageTranslationPrefix + 'APPDATE-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="appdate"
+                  type="text"
+                  placeholder="{{ messageTranslationPrefix + 'APPDATE-ITEM' | translate }}"
+                  formControlName="appdate"
+                />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="serviceNo">{{
+                  messageTranslationPrefix + 'SERVICENO-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="serviceNo"
+                  type="text"
+                  placeholder="{{ messageTranslationPrefix + 'SERVICENO-ITEM' | translate }}"
+                  formControlName="serviceNo"
+                />
+              </div> -->
+        </div>
+      </form>
+    </p-accordionTab>
+    <p-accordionTab
+      [header]="
+        messageTranslationPrefix + 'CLIENT-INQUIRY-EVALUATIONRESULTS-TEXT' | translate
+      "
+      [selected]="true"
+    >
+      <form [formGroup]="profileSummary" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-12 field">
+            <input
+              pInputText
+              id="evaluationResults"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLIENT-INQUIRY-EVALUATIONRESULTS-TEXT'
+                  | translate
+              }}"
+              formControlName="evaluationResults"
+            />
+          </div>
+        </div>
+      </form>
+    </p-accordionTab>
+    <p-accordionTab
+      [header]="messageTranslationPrefix + 'SUMMARY-ACTIVE-ACCOUNTS' | translate"
+      [selected]="true"
+    >
+      <form [formGroup]="creditProfileForm" class="mt-3">
+        <div class="p-fluid grid">
+          <ng-container
+            formArrayName="creditProfileSummaryEntityList"
+            style="padding-bottom: 30px"
+          >
+            <ng-container
+              *ngFor="let paramItem of getContactsArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="noOfAccounts">{{
+                      messageTranslationPrefix + 'NOOFACCOUNTS-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="noOfAccounts"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'NOOFACCOUNTS-ITEM' | translate
+                      }}"
+                      formControlName="noOfAccounts"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="totalApprovalAmt">{{
+                      messageTranslationPrefix + 'TOTALAPPROVALAMT-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="totalApprovalAmt"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TOTALAPPROVALAMT-ITEM' | translate
+                      }}"
+                      formControlName="totalApprovalAmt"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="totalMonthlyInstallmentAmt">{{
+                      messageTranslationPrefix + 'TOTALMONTHLYAMOUNT-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="totalMonthlyInstallmentAmt"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TOTALMONTHLYAMOUNT-ITEM' | translate
+                      }}"
+                      formControlName="totalMonthlyInstallmentAmt"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="totalBalanceAmount">{{
+                      messageTranslationPrefix + 'TOTALBALANCEAMOUNT-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="totalBalanceAmount"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TOTALBALANCEAMOUNT-ITEM' | translate
+                      }}"
+                      formControlName="totalBalanceAmount"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="currency">{{
+                      messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="currency"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                      }}"
+                      formControlName="currency"
+                    />
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+      </form>
+    </p-accordionTab>
+    <p-accordionTab
+      [header]="messageTranslationPrefix + 'SUMMARY-BAD-ACCOUNTS' | translate"
+      [selected]="true"
+    >
+      <form [formGroup]="creditProfileForm" class="mt-3">
+        <div class="p-fluid grid">
+          <ng-container
+            formArrayName="creditProfileSummaryEntityList"
+            style="padding-bottom: 30px"
+          >
+            <ng-container
+              *ngFor="let paramItem of getContactsArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="wffNoOfAccounts">{{
+                      messageTranslationPrefix + 'WFNOOFACCOUNTS-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="wffNoOfAccounts"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'WFNOOFACCOUNTS-ITEM' | translate
+                      }}"
+                      formControlName="wffNoOfAccounts"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="wffTotalApprovalAmt">{{
+                      messageTranslationPrefix + 'WFTOTALAPPROVALAMT-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="wffTotalApprovalAmt"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'WFTOTALAPPROVALAMT-ITEM' | translate
+                      }}"
+                      formControlName="wffTotalApprovalAmt"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="wffTotalWrittenOffAmt">{{
+                      messageTranslationPrefix + 'WFTOTALWRITTEN-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="wffTotalWrittenOffAmt"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'WFTOTALWRITTEN-ITEM' | translate
+                      }}"
+                      formControlName="wffTotalWrittenOffAmt"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="currency">{{
+                      messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="currency"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                      }}"
+                      formControlName="currency"
+                    />
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+      </form>
+    </p-accordionTab>
+    <p-accordionTab
+      [header]="messageTranslationPrefix + 'SUMMARY-REJECTED-CHECK' | translate"
+      [selected]="true"
+    >
+      <form [formGroup]="creditProfileForm" class="mt-3">
+        <div class="p-fluid grid">
+          <ng-container
+            formArrayName="creditProfileSummaryEntityList"
+            style="padding-bottom: 30px"
+          >
+            <ng-container
+              *ngFor="let paramItem of getContactsArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="chequeNoOfCheques">{{
+                      messageTranslationPrefix + 'CHEQUENOOFCHEQUES-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="chequeNoOfCheques"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CHEQUENOOFCHEQUES-ITEM' | translate
+                      }}"
+                      formControlName="chequeNoOfCheques"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="chequeTotalDisohonorAmt">{{
+                      messageTranslationPrefix + 'CHEQUETOTALDIS-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="chequeTotalDisohonorAmt"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CHEQUETOTALDIS-ITEM' | translate
+                      }}"
+                      formControlName="chequeTotalDisohonorAmt"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="chequeLastDishonoredDate">{{
+                      messageTranslationPrefix + 'CHEQUELASTDATE-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="chequeLastDishonoredDate"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CHEQUELASTDATE-ITEM' | translate
+                      }}"
+                      formControlName="chequeLastDishonoredDate"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="currency">{{
+                      messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="currency"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                      }}"
+                      formControlName="currency"
+                    />
+                  </div>
+                  <!--
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="cirReferenceNo">{{
+                    messageTranslationPrefix + 'CIRREFERENCE-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="cirReferenceNo"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'CIRREFERENCE-ITEM' | translate
+                    }}"
+                    formControlName="cirReferenceNo"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="reportGenerationDate">{{
+                    messageTranslationPrefix + 'REPORTGENERATION-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="reportGenerationDate"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'REPORTGENERATION-ITEM' | translate
+                    }}"
+                    formControlName="reportGenerationDate"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="currency">{{
+                    messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="currency"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                    }}"
+                    formControlName="currency"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="noOfAccounts">{{
+                    messageTranslationPrefix + 'NOOFACCOUNTS-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="noOfAccounts"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'NOOFACCOUNTS-ITEM' | translate
+                    }}"
+                    formControlName="noOfAccounts"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="totalApprovalAmt">{{
+                    messageTranslationPrefix + 'TOTALAPPROVALAMT-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="totalApprovalAmt"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'TOTALAPPROVALAMT-ITEM' | translate
+                    }}"
+                    formControlName="totalApprovalAmt"
+                  />
+                </div>
+
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="totalBalanceAmount">{{
+                    messageTranslationPrefix + 'TOTALBALANCEAMOUNT-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="totalBalanceAmount"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'TOTALBALANCEAMOUNT-ITEM' | translate
+                    }}"
+                    formControlName="totalBalanceAmount"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="totalMonthlyInstallmentAmt">{{
+                    messageTranslationPrefix + 'TOTALMONTHLYAMOUNT-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="totalMonthlyInstallmentAmt"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'TOTALMONTHLYAMOUNT-ITEM' | translate
+                    }}"
+                    formControlName="totalMonthlyInstallmentAmt"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="wffNoOfAccounts">{{
+                    messageTranslationPrefix + 'WFNOOFACCOUNTS-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="wffNoOfAccounts"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'WFNOOFACCOUNTS-ITEM' | translate
+                    }}"
+                    formControlName="wffNoOfAccounts"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="wffTotalApprovalAmt">{{
+                    messageTranslationPrefix + 'WFTOTALAPPROVALAMT-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="wffTotalApprovalAmt"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'WFTOTALAPPROVALAMT-ITEM' | translate
+                    }}"
+                    formControlName="wffTotalApprovalAmt"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="wffTotalWrittenOffAmt">{{
+                    messageTranslationPrefix + 'WFTOTALWRITTEN-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="wffTotalWrittenOffAmt"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'WFTOTALWRITTEN-ITEM' | translate
+                    }}"
+                    formControlName="wffTotalWrittenOffAmt"
+                  />
+                </div> -->
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+      </form>
+    </p-accordionTab>
+  </p-accordion>
+</section>

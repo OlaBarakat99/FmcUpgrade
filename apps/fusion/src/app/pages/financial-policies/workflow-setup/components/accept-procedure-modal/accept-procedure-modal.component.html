@@ -1,0 +1,63 @@
+<form [formGroup]="formInstance">
+  <section class="permission-modal-wrapper relative">
+    <div class="grid p-fluid p-0 m-0">
+      <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+        <button
+          pButton
+          pRipple
+          type="button"
+          icon="pi pi-times"
+          class="p-button-rounded p-button-danger p-button-text"
+          (click)="closeDialog()"
+        ></button>
+      </div>
+      <div class="col-12 grid p-fluid my-2 p-0 m-0">
+        <!-- array goes here -->
+        <ng-container formArrayName="wfStagesRows">
+          <ng-container
+            *ngFor="let wfItem of getWfStageRowsArray.controls; let rowIdx = index"
+          >
+            <ng-container *ngIf="rowIdx === parentIndex">
+              <ng-container [formGroupName]="rowIdx">
+                <ng-container [formGroupName]="'wfStagesEntity'">
+                  <ng-container formArrayName="wfStagesBtnsEntities">
+                    <ng-container
+                      *ngFor="let btnItem of getButtonsArray.controls; let idx = index"
+                    >
+                      <!-- <ng-container
+                        *ngIf="btnItem.get('btnId')!.value === btnNamesList[idx].id"
+                      > -->
+                      <ng-container [formGroupName]="idx">
+                        <div class="sm:col-12 md:col-3 field">
+                          <label [for]="btnNamesList[idx]!.id" class="block mb-1">{{
+                            messageTranslationPrefix + btnItem.get('btnId')!.value
+                              | translate
+                          }}</label>
+                          <p-inputSwitch
+                            [inputId]="btnNamesList[idx].id"
+                            formControlName="visibleProperty"
+                            [trueValue]="'Y'"
+                            [falseValue]="'N'"
+                          ></p-inputSwitch>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+      <div class="col-12 flex flex-row justify-content-center align-items-center">
+        <button
+          pButton
+          type="button"
+          class="p-button w-3"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          (click)="save()"
+        ></button>
+      </div>
+    </div>
+  </section>
+</form>

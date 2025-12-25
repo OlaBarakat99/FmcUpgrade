@@ -1,0 +1,55 @@
+<div class="payment-priprity-wrapper relative grid p-fluid">
+  <div class="sm:col-12 md:col-6">
+    <div
+      class="lane lane-1 w-full"
+      cdkDropList
+      id="todo"
+      #todo="cdkDropList"
+      [cdkDropListData]="debtList"
+      [cdkDropListConnectedTo]="['inprogress']"
+      (cdkDropListDropped)="onDrop($event)"
+    >
+      <ng-container *ngFor="let item of debtList; let idx = index">
+        <div
+          class="task card my-1 px-3 py-2 bg-primary-50 flex flex-row justify-content-start align-items-center"
+          cdkDrag
+        >
+          <div class="index-section mx-2 p-2">
+            <p class="m-0 text-2xl font-bold">{{ idx + 1 }}</p>
+          </div>
+          <div
+            class="border-dashed border-primary border-round bg-primary-100 py-3 px-2 flex-1"
+          >
+            <p class="m-0 text-xl font-bold text-primary">
+              <span class="mx-1"><i class="pi pi-microsoft"></i></span>
+              <span class="mx-3">{{
+                currentLanguage === 'ar' ? item.payTypeNameAr : item.payTypeNameEn
+              }}</span>
+            </p>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+  <div class="sm:col-12 md:col-6"></div>
+  <div
+    class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="save()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      [routerLink]="['/financial-policies/products']"
+    ></button>
+  </div>
+</div>

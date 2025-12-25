@@ -1,0 +1,167 @@
+<section class="finance-gl-add-edit-wrapper p-fluid grid">
+  <div class="main-contain-wrapper col-11 mx-auto">
+    <form [formGroup]="financeTreeForm">
+      <p-accordion
+        styleClass="p-accordion-custom"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+        [activeIndex]="accordionAxtiveIdx"
+        appRtl
+        #financAccordion
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'FINANCE-ANALYTIC-ACCOUNT-TAB' | translate"
+        >
+          <div class="grid p-fluid">
+            <div class="col-12">
+              <ng-container formArrayName="glSubName">
+                <ng-container
+                  *ngFor="let control of getSubglArray.controls; let idx = index"
+                >
+                  <ng-container [formGroupName]="idx">
+                    <div class="finance-tree-add-edit-content p-2 my-2 grid p-fluid">
+                      <div class="sm:col-12 md:col-2 field">
+                        <label for="nalyticAccId">{{
+                          messageTranslationPrefix + 'ANALYTIC-ACC-CODE-TEXT' | translate
+                        }}</label>
+                        <input
+                          type="number"
+                          id="nalyticAccId"
+                          pInputText
+                          placeholder="{{
+                            messageTranslationPrefix + 'ANALYTIC-ACC-CODE-TEXT'
+                              | translate
+                          }}"
+                          formControlName="subgl"
+                        />
+                        <lib-form-validation-error
+                          [formInstance]="financeTreeForm"
+                          [formArrayInstance]="'glSubName'"
+                          [formControlIndex]="idx"
+                          [controlName]="'subgl'"
+                          [validationErrorList]="['required']"
+                        ></lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-4 field">
+                        <label for="glAccNameArId">{{
+                          messageTranslationPrefix + 'ANALYTIC-ACC-NAMEAR-TEXT'
+                            | translate
+                        }}</label>
+                        <input
+                          type="text"
+                          id="glAccNameArId"
+                          pInputText
+                          placeholder="{{
+                            messageTranslationPrefix + 'ANALYTIC-ACC-NAMEAR-TEXT'
+                              | translate
+                          }}"
+                          formControlName="nameAr"
+                        />
+                        <lib-form-validation-error
+                          [formInstance]="financeTreeForm"
+                          [formArrayInstance]="'glSubName'"
+                          [formControlIndex]="idx"
+                          [controlName]="'nameAr'"
+                          [validationErrorList]="[
+                            'required',
+                            'notArabicAlpha',
+                            'startWithSpace'
+                          ]"
+                        ></lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-4 field">
+                        <label for="glAccNameEnId">{{
+                          messageTranslationPrefix + 'ANALYTIC-ACC-NAMEEN-TEXT'
+                            | translate
+                        }}</label>
+                        <input
+                          type="text"
+                          id="glAccNameEnId"
+                          pInputText
+                          placeholder="{{
+                            messageTranslationPrefix + 'ANALYTIC-ACC-NAMEEN-TEXT'
+                              | translate
+                          }}"
+                          formControlName="nameEn"
+                        />
+                        <lib-form-validation-error
+                          [formInstance]="financeTreeForm"
+                          [formArrayInstance]="'glSubName'"
+                          [formControlIndex]="idx"
+                          [controlName]="'nameEn'"
+                          [validationErrorList]="[
+                            'required',
+                            'notEnglishAlpha',
+                            'startWithSpace'
+                          ]"
+                        ></lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-1 grid p-fluid">
+                        <div
+                          class="col-3 d-flex align-self-center justify-content-center"
+                        >
+                          <button
+                            pButton
+                            pRipple
+                            type="button"
+                            icon="pi pi-ellipsis-h"
+                            class="p-button-rounded p-button-text"
+                            (click)="toggleMenu($event, control)"
+                          ></button>
+                          <p-menu
+                            #tableMenu
+                            [popup]="true"
+                            [model]="tableMenuActions"
+                            styleClass="shadow-2"
+                            appendTo="body"
+                          ></p-menu>
+                        </div>
+                      </div>
+                      <div class="sm:col-12 md:col-1 grid p-fluid">
+                        <div class="col-3 align-self-center">
+                          <button
+                            *ngIf="getSubglArray.length > 1"
+                            pButton
+                            pRipple
+                            [disabled]="isEditMode == 'VIEW'"
+                            type="button"
+                            icon="pi pi-times"
+                            class="p-button-rounded p-button-danger p-button-text p-button-outlined"
+                            (click)="deleteFunction(idx, control)"
+                          ></button>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+            <div class="col-12 flex flex-row justify-content-end align-items-center">
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-plus"
+                [disabled]="isEditMode == 'VIEW'"
+                class="p-button w-1"
+                (click)="addSubglName()"
+              ></button>
+            </div>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+      <div
+        class="beanch-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2 sm:w-3"
+          [routerLink]="['/financial/financial-tree']"
+        ></button>
+      </div>
+    </form>
+  </div>
+</section>

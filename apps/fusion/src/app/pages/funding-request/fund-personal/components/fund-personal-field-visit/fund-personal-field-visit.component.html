@@ -1,0 +1,943 @@
+<form [formGroup]="formInstance">
+  <div
+    class="fund-personal-field-visits-wrapper grid p-fluid relative"
+    formGroupName="fieldVisits"
+  >
+    <div class="col-12">
+      <p-accordion
+        [activeIndex]="activeIndex"
+        styleClass="p-accordion-custom"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'VISIT-ACTIVITY-TAB' | translate"
+          [selected]="true"
+        >
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="clientActiveityId">{{
+                messageTranslationPrefix + 'VISIT-CLIENT-ACTIVITY-TEXT' | translate
+              }}</label>
+              <input
+                id="clientActiveityId"
+                type="text"
+                pInputText
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-CLIENT-ACTIVITY-TEXT' | translate
+                }}"
+                class="p-input-text-custom"
+                formControlName="activityDesc"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'fieldVisits.activityDesc'"
+                [validationErrorList]="[
+                  'required',
+                  'startWithSpace',
+                  'notEnglishArabicAlphaNumeric'
+                ]"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="addressId">{{
+                messageTranslationPrefix + 'VISIT-ADDRESS-TEXT' | translate
+              }}</label>
+              <input
+                id="addressId"
+                type="text"
+                pInputText
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-ADDRESS-TEXT' | translate
+                }}"
+                class="p-input-text-custom"
+                formControlName="address"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'fieldVisits.address'"
+                [validationErrorList]="[
+                  'required',
+                  'startWithSpace',
+                  'firstLetterNotEnglishArabicAlphaNumeric'
+                ]"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="fundReasonId">{{
+                messageTranslationPrefix + 'VISIT-FUND-REASON-TEXT' | translate
+              }}</label>
+              <input
+                id="fundReasonId"
+                type="text"
+                pInputText
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-FUND-REASON-TEXT' | translate
+                }}"
+                class="p-input-text-custom"
+                formControlName="fundReason"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'fieldVisits.fundReason'"
+                [validationErrorList]="[
+                  'required',
+                  'startWithSpace',
+                  'notEnglishArabicAlphaNumeric'
+                ]"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="vidiDateId">{{
+                messageTranslationPrefix + 'VISIT-VISIT-DATE-TEXT' | translate
+              }}</label>
+              <p-calendar
+                inputId="vidiDateId"
+                [showIcon]="true"
+                dateFormat="dd/mm/yy"
+                appendTo="body"
+                class="p-input-calendar-custom"
+                appRtl
+                [maxDate]="sysDate"
+                formControlName="visitDate"
+                [readonlyInput]="true"
+              ></p-calendar>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'VISIT-FINANCIAL-STUDY-TAB' | translate"
+        >
+          <div class="card">
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-3 field">
+                <label for="activityIncomeId">{{
+                  messageTranslationPrefix + 'VISIT-ACTIVITY-REVENU' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="activityIncomeId"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  [maxlength]="11"
+                  formControlName="revenue"
+                  (onBlur)="changeTotalRevenues()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="otherIncomeId">{{
+                  messageTranslationPrefix + 'VISIT-OTHER-INCOME' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="otherIncomeId"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  [maxlength]="11"
+                  formControlName="otherRevenue"
+                  (onBlur)="changeTotalRevenues()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="operatingCycleId">{{
+                  messageTranslationPrefix + 'VISIT-OPERATING-CYCLE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="operatingCycleId"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="999"
+                  [maxlength]="3"
+                  formControlName="capitalRound"
+                  (onBlur)="changeTotalRevenues()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="otherCash">{{
+                  messageTranslationPrefix + 'VISIT-OTHER-CASH' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="otherCash"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  formControlName="otherCash"
+                  (onBlur)="changeTotalRevenues()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="inventory">{{
+                  messageTranslationPrefix + 'VISIT-INVENTORY' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="inventory"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  formControlName="inventory"
+                  (onBlur)="changeTotalRevenues()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="otherCredits">{{
+                  messageTranslationPrefix + 'VISIT-OTHER-CREDIT' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="otherCredits"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  formControlName="otherCredits"
+                  (onBlur)="changeTotalRevenues()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="totalRevenuId">{{
+                  messageTranslationPrefix + 'VISIT-TOTAL-REVENU' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="totalRevenuId"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="totalRevenue"
+                  [readonly]="true"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'fieldVisits.totalRevenue'"
+                  [validationErrorList]="['required', 'totalRevenueOver']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-3 field">
+                <label for="costExpenses">{{
+                  messageTranslationPrefix + 'VISIT-PRODUCTION-OPERATION' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="costExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="costExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="marketExpenses">{{
+                  messageTranslationPrefix + 'VISIT-SELL-MARKET' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="marketExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="marketExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="transportExpenses">{{
+                  messageTranslationPrefix + 'VISIT-TRANSPORT-EXPENSES' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="transportExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="transportExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="workersExpenses">{{
+                  messageTranslationPrefix + 'VISIT-WORKER-EXPENSES' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="workersExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="workersExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="electricityExpenses">{{
+                  messageTranslationPrefix + 'VISIT-ELECTRICITY-EXPENSES' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="electricityExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="electricityExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="rentExpenses">{{
+                  messageTranslationPrefix + 'VISIT-RENTAL-EXPENSES' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="rentExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="rentExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="otherExpenses">{{
+                  messageTranslationPrefix + 'VISIT-OTHER-EXPENSE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="otherExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="otherExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="taxExpenses">{{
+                  messageTranslationPrefix + 'VISIT-TAX-EXPENSE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="taxExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="taxExpenses"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="otherDebits">{{
+                  messageTranslationPrefix + 'VISIT-OTHER-DEBITS' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="otherDebits"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="otherDebits"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="otherDues">{{
+                  messageTranslationPrefix + 'VISIT-OTHER-DUES' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="otherDues"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="otherDues"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="equipmentValue">{{
+                  messageTranslationPrefix + 'VISIT-EQUIPMENT-VALUE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="equipmentValue"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="equipmentValue"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="propertyValue">{{
+                  messageTranslationPrefix + 'VISIT-PROPERTY-VALUE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="propertyValue"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="propertyValue"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="informalDebtValue">{{
+                  messageTranslationPrefix + 'VISIT-INFORMAL-DEBT-VALUE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="informalDebtValue"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="informalDebtValue"
+                  (onBlur)="changeTotalExpenses()"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="totalExpenses">{{
+                  messageTranslationPrefix + 'VISIT-TOTAL-EXPENSE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="totalExpenses"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="totalExpenses"
+                ></p-inputNumber>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-3 field">
+                <label for="netIncome">{{
+                  messageTranslationPrefix + 'VISIT-NET-INCOME' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="netIncome"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="netIncome"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="monthlyNetIncome">{{
+                  messageTranslationPrefix + 'VISIT-MONTHLY-NET-INCOME' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="monthlyNetIncome"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="monthlyNetIncome"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="currentRatio">{{
+                  messageTranslationPrefix + 'VISIT-CURRENT-RATIO' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="currentRatio"
+                  [useGrouping]="true"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="currentRatio"
+                ></p-inputNumber>
+              </div>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'VISIT-ADDITIONAL-DATA-TAB' | translate"
+        >
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="workRiskId">{{
+                messageTranslationPrefix + 'VISIT-BUSINESS-RISK' | translate
+              }}</label>
+              <p-dropdown
+                inputId="workRiskId"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-BUSINESS-RISK' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="actvRisk"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="manageSkillsId">{{
+                messageTranslationPrefix + 'VISIT-MANAGEMNT-SKILLS' | translate
+              }}</label>
+              <p-dropdown
+                inputId="manageSkillsId"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-MANAGEMNT-SKILLS' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="actvMng"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="dealingReputatinId">{{
+                messageTranslationPrefix + 'VISIT-DEALING-REPUTATION' | translate
+              }}</label>
+              <p-dropdown
+                inputId="dealingReputatinId"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-DEALING-REPUTATION' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="actvReputation"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="capitalEnterpriseId">{{
+                messageTranslationPrefix + 'VISIT-CAPITAL-ENTERPRISE' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="capitalEnterpriseId"
+                [useGrouping]="false"
+                [min]="0"
+                [max]="99999999999"
+                [maxlength]="11"
+                [minFractionDigits]="2"
+                [maxFractionDigits]="2"
+                formControlName="actvCap"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="maleCountId">{{
+                messageTranslationPrefix + 'VISIT-MALE-COUNT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="maleCountId"
+                [useGrouping]="false"
+                [min]="0"
+                [max]="9999"
+                [maxlength]="4"
+                formControlName="actvWorkerM"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="femaleCountId">{{
+                messageTranslationPrefix + 'VISIT-FEMALE-COUNT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="femaleCountId"
+                [useGrouping]="false"
+                [min]="0"
+                [max]="9999"
+                [maxlength]="4"
+                formControlName="actvWorkerF"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="temporaryEmployment">{{
+                messageTranslationPrefix + 'VISIT-TEMPORARY-EMPLOYMENT-NUMBER' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="temporaryEmployment"
+                [useGrouping]="false"
+                [min]="0"
+                [max]="9999"
+                [maxlength]="4"
+                formControlName="temporaryEmployment"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="placeCleanStateId">{{
+                messageTranslationPrefix + 'VISIT-PLACE-CLEAN' | translate
+              }}</label>
+              <p-dropdown
+                inputId="placeCleanStateId"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-PLACE-CLEAN' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="actvClean"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="electricWaterId">{{
+                messageTranslationPrefix + 'VISIT-ELECTRIC-WATER' | translate
+              }}</label>
+              <p-dropdown
+                inputId="electricWaterId"
+                [options]="yesNoList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-ELECTRIC-WATER' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="key"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="actvBasics"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="fireExtinguisher">{{
+                messageTranslationPrefix + 'VISIT-FIRE-EXTINGUISHER' | translate
+              }}</label>
+              <p-dropdown
+                inputId="fireExtinguisher"
+                [options]="yesNoList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-FIRE-EXTINGUISHER' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="key"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="fireExtinguisher"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="transpeacnceId">{{
+                messageTranslationPrefix + 'VISIT-TRANSPEARANCE' | translate
+              }}</label>
+              <p-dropdown
+                inputId="transpeacnceId"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-TRANSPEARANCE' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="honestyResponse"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="understoodContactId">{{
+                messageTranslationPrefix + 'VISIT-CONTRACT-UNDERSTAND' | translate
+              }}</label>
+              <p-dropdown
+                inputId="understoodContactId"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-CONTRACT-UNDERSTAND' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="ctrctUnderstand"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="contractEvaluation">{{
+                messageTranslationPrefix + 'VISIT-CONTRACT-EVALUATION' | translate
+              }}</label>
+              <p-dropdown
+                inputId="contractEvaluation"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-CONTRACT-EVALUATION' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="contractEvaluation"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="professionalAmbition">{{
+                messageTranslationPrefix + 'VISIT-PROFESSIONAL-AMBITION' | translate
+              }}</label>
+              <p-dropdown
+                inputId="professionalAmbition"
+                [options]="transPerasnserateList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-PROFESSIONAL-AMBITION' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="professionalAmbition"
+              ></p-dropdown>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'VISIT-GPS-VISITS-TAB' | translate"
+        >
+          <form [formGroupName]="'gps'">
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="vidiDateId">{{
+                  messageTranslationPrefix + 'VISIT-VISIT-DATE-TEXT' | translate
+                }}</label>
+                <p-calendar
+                  inputId="vidiDateId"
+                  [showIcon]="true"
+                  appendTo="body"
+                  dateFormat="dd/mm/yy"
+                  [maxDate]="sysDate"
+                  class="p-input-calendar-custom"
+                  appRtl
+                  [readonlyInput]="true"
+                  formControlName="visitDate"
+                ></p-calendar>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'fieldVisits.gps.visitDate'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="visitNote">{{
+                  messageTranslationPrefix + 'VISIT-MAP-NOTES-TEXT' | translate
+                }}</label>
+                <input
+                  id="visitNote"
+                  pInputText
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'VISIT-MAP-NOTES-TEXT' | translate
+                  }}"
+                  formControlName="visitNote"
+                />
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'fieldVisits.gps.visitNote'"
+                  [validationErrorList]="[
+                    'required',
+                    'startWithSpace',
+                    'firstLetterNotEnglishArabicAlphaNumeric'
+                  ]"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="googleLink">{{
+                  messageTranslationPrefix + 'VISIT-MAP-LINK-TEXT' | translate
+                }}</label>
+                <input
+                  id="googleLink"
+                  pInputText
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'VISIT-MAP-LINK-TEXT' | translate
+                  }}"
+                  formControlName="googleLink"
+                />
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'fieldVisits.gps.googleLink'"
+                  [validationErrorList]="[
+                    'required',
+                    'invalidGoogleMapsLink',
+                    'startWithSpace',
+                    'firstLetterNotEnglishArabicAlphaNumeric'
+                  ]"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </form>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'VISIT-RESUALT-VISIT-TAB' | translate"
+        >
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="recommendId">{{
+                messageTranslationPrefix + 'VISIT-RECOMMEND' | translate
+              }}</label>
+              <p-dropdown
+                inputId="recommendId"
+                [options]="riskList"
+                placeholder="{{
+                  messageTranslationPrefix + 'VISIT-RECOMMEND' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="approval"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'fieldVisits.approval'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="notesId">{{
+                messageTranslationPrefix + 'VISIT-NOTES' | translate
+              }}</label>
+              <input
+                type="text"
+                id="notesId"
+                pInputText
+                placeholder="{{ messageTranslationPrefix + 'VISIT-NOTES' | translate }}"
+                formControlName="notes"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'fieldVisits.notes'"
+                [validationErrorList]="['required', 'startWithSpace', 'notStartWithSpecialCharacter']"
+              ></lib-form-validation-error>
+            </div>
+            <ng-container *ngIf="false">
+              <div class="sm:col-12 md:col-3 field">
+                <label for="recommValId">{{
+                  messageTranslationPrefix + 'VISIT-RECOMMEND-VALUE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="recommValId"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="99999999999"
+                  [maxlength]="11"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="recommendAmt"
+                ></p-inputNumber>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="recommInstallMentId">{{
+                  messageTranslationPrefix + 'VISIT-RECOMMEND-INSTALLMENT' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="recommInstallMentId"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="9999"
+                  [maxlength]="4"
+                  formControlName="recommendNoOfkst"
+                ></p-inputNumber>
+              </div>
+            </ng-container>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        [disabled]="buttonTabRoles | checkTabRole : 'RT_CUST_VISIT' : 'enabledTabs'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </div>
+</form>

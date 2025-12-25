@@ -1,0 +1,317 @@
+<section class="insurance-companies-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="rescheduleForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="selectTypeId" class="inline-block">{{
+              messageTranslationPrefix + 'QUERY-BY-PERSON-REGNO' | translate
+            }}</label>
+            <p-dropdown
+              [options]="stateOptions"
+              formControlName="personOrCompany"
+              placeholder="{{
+                messageTranslationPrefix + 'QUERY-BY-PERSON-REGNO' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="value"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              appRtl
+              (onChange)="onQueryTypeChange($event)"
+            ></p-dropdown>
+          </div>
+          <ng-container *ngIf="rescheduleForm.get('personOrCompany').value === 1">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="custId">{{
+                messageTranslationPrefix + 'IDCODE-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="custId"
+                type="text"
+                required
+                placeholder="{{ messageTranslationPrefix + 'IDCODE-ITEM' | translate }}"
+                formControlName="custId"
+                (blur)="getCustomerId()"
+                [maxlength]="14"
+              />
+              <lib-form-validation-error
+                [formInstance]="rescheduleForm"
+                [controlName]="'custId'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="rescheduleForm.get('personOrCompany').value === 0">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="regNoId">{{
+                messageTranslationPrefix + 'REGNO-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="regNoId"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'REGNO-ITEM' | translate }}"
+                formControlName="custId"
+                (blur)="getCustomerId()"
+              />
+              <lib-form-validation-error
+                [formInstance]="rescheduleForm"
+                [controlName]="'custId'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </ng-container>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custName">{{
+              messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="custName"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="serviceId">{{
+              messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="serviceId"
+              [options]="list"
+              formControlName="serviceId"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+              }}"
+              aria-required="true"
+              [optionLabel]="'serviceId'"
+              optionValue="serviceId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              (onChange)="selectservice($event)"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="rescheduleForm"
+              [controlName]="'serviceId'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+         
+          <div class="sm:col-12 md:col-4 field">
+            <label for="balValue">{{
+              messageTranslationPrefix + 'QUERY-CURRENT-AMT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="balValue"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'QUERY-CURRENT-AMT' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="balValue"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="debtDues">{{
+              messageTranslationPrefix + 'QUERY-CREDIT-RIGHT-AMT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="debtDues"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'QUERY-CREDIT-RIGHT-AMT' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="debtDues"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="nextPremiumDate">{{
+              messageTranslationPrefix + 'DATE_CREDIT_FIRST_INSTALLMENT' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'DATE_CREDIT_FIRST_INSTALLMENT' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom p-disabled-custom"
+              
+              formControlName="nextPremiumDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="rescheduleForm"
+              [controlName]="'nextPremiumDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="newRate">{{
+              messageTranslationPrefix + 'FUND-RETURN-PERCENT' | translate
+            }}</label>
+              <input
+              pInputText
+              id="newRate"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'FUND-RETURN-PERCENT' | translate
+              }}"
+              formControlName="newRate"
+            >
+            <lib-form-validation-error
+              [formInstance]="rescheduleForm"
+              [controlName]="'newRate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="newNoOfKst">{{
+              messageTranslationPrefix + 'INSTALLMENT-COUNT-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="newNoOfKst"
+              type="number"
+            
+              placeholder="{{
+                messageTranslationPrefix + 'INSTALLMENT-COUNT-TEXT' | translate
+              }}"
+              formControlName="newNoOfKst"
+            />
+            <lib-form-validation-error
+              [formInstance]="rescheduleForm"
+              [controlName]="'newNoOfKst'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <!--  -->
+          <div class="sm:col-12 md:col-4 field">
+            <label for="commAmt">{{
+              messageTranslationPrefix + 'COMMISSION_PRICE' | translate
+            }}</label>
+            <input
+              pInputText
+              id="newRate"
+              type="number"
+            
+              placeholder="{{
+                messageTranslationPrefix + 'COMMISSION_PRICE' | translate
+              }}"
+              formControlName="commAmt"
+            />
+            <lib-form-validation-error
+              [formInstance]="rescheduleForm"
+              [controlName]="'commAmt'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refDate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom p-disabled-custom"
+              
+              formControlName="refDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="rescheduleForm"
+              [controlName]="'refDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-ITEM' | translate
+            }}</label>
+            <input
+              required
+              pInputText
+              formControlName="notes"
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}"
+            />
+          </div>
+          <div class="sm:col-12 md:col-2 field align-self-center">
+            <div class="field-checkbox mt-2">
+              <p-checkbox
+                trueValue="Y"
+                falseValue="N"
+                [binary]="true"
+                inputId="financeCompId"
+                formControlName="commPayFlag"
+              ></p-checkbox>
+              <label for="financeCompId" class="mx-2">{{
+                messageTranslationPrefix + 'COMMISION_PAYMENT' | translate
+              }}</label>
+            </div>
+          </div>
+          <div class="sm:col-12 md:col-2 field align-self-center">
+            <div class="field-checkbox mt-2">
+              <p-checkbox
+                trueValue="Y"
+                falseValue="N"
+                [binary]="true"
+                inputId="grantingCustServiceId"
+                formControlName="duePayFlag"
+              ></p-checkbox>
+              <label for="grantingCustServiceId" class="mx-2">{{
+                messageTranslationPrefix + 'ITEM_PAYMENT' | translate
+              }}</label>
+            </div>
+          </div>
+           <div class="col-12 role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+          >
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'SAVE-TEXT' | translate"
+              class="p-button-raised p-button mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+              (click)="save()"
+            ></button>
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'BACK-TEXT' | translate"
+              class="p-button p-button-outlined mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+              (click)="back()"
+            ></button>
+          </div>
+       </div>
+      </form>
+    </p-card>
+  </div>
+</section>

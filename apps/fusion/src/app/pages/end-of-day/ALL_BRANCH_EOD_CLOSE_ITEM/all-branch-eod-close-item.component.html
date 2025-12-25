@@ -1,0 +1,223 @@
+<section class="user-profile-page-wrapper relative grid p-fluid">
+  <!-- side column user details -->
+  <!-- <div class="md:col-2 sm:col-12 grid p-fluid mx-1">
+    <div class="card shadow-2 p-2 grid p-fluid h-full col-12 mt-0">
+      <div class="col-12 flex flex-column justify-content-start align-items-center">
+        <p-avatar
+          image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+          styleClass="mr-2"
+          size="xlarge"
+          shape="circle"
+        ></p-avatar>
+        <p class="mt-2 m-0 text-base font-bold">
+          {{ currentLanguage === 'ar' ? endOfDayDetails?.nameAr : endOfDayDetails?.nameEn }}
+        </p>
+        <p class="mt-2 m-0 text-md font-normal text-gray-500">
+          {{ endOfDayDetails?.mobileNo ?? '' }}
+        </p>
+      </div>
+      <div class="col-12">
+        <div
+          class="card py-2 px-3 border-gray-300 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-JOB-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ endOfDayDetails?.jobDescr ?? '-----' }}</p>
+        </div>
+      </div>
+      <div class="col-12">
+        <div
+          class="card py-2 px-3 border-gray-300 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-DEPT-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">
+            {{ endOfDayDetails?.departmentName ?? '-----' }}
+          </p>
+        </div>
+      </div>
+      <div class="col-12">
+        <div
+          class="card py-2 px-3 border-gray-300 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'INCENTIVE-VALUE-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">
+            {{
+              endOfDayDetails?.incentivesAmt ? (endOfDayDetails?.incentivesAmt | number) : '-----'
+            }}
+          </p>
+        </div>
+      </div>
+     
+    </div>
+  </div> -->
+
+  <div class="md:col-12 sm:col-12 grid p-fluid p-0">
+    <!-- first card in row -->
+
+    <!-- second card in row -->
+    <div class="card shadow-1 p-2 col-12 mt-5 grid p-fluid">
+      <div class="p-2 grid p-fluid col-12 my-0">
+        <div class="sm:col-6 md:col-6 lg:col-4">
+          <div
+            class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-LAST-RUN-DATE' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">{{ endOfDayDetails?.lastRunDate }}</p>
+          </div>
+        </div>
+        <div class="sm:col-6 md:col-6 lg:col-4">
+          <div
+            class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-NEXT-DAILY-DATE' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">{{ endOfDayDetails?.nextDate }}</p>
+          </div>
+        </div>
+        <div class="sm:col-6 md:col-6 lg:col-4">
+          <div
+            class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+          >
+            <p class="text-base font-bold m-0">
+              {{
+                messageTranslationPrefix + 'EOD-NUMBER-OF-UNCLOSED-BRANCHES' | translate
+              }}
+            </p>
+            <p class="text-base font-normal m-0">{{ endOfDayDetails?.noOfBr }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-4 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-percentage text-blue-700"
+              styleClass="bg-blue-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'EOD-REQUESTS_SUBMITTED' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-sm font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-TODAY_REQUESTS_COUNT' | translate }}
+            </p>
+            <p class="text-sm font-normal m-0">
+              {{ endOfDayDetails?.newRequestNo ?? 0 }}
+            </p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-TODAY_REQUESTS_VALUE' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ endOfDayDetails?.newRequestAmt ?? 0 | number }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-4 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-ban text-orange-700"
+              styleClass="bg-orange-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'EOD-TODAY-FUND-AMT' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-FUND-NO' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ endOfDayDetails?.fundNo ?? 0 }}
+            </p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-FUND-AMT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ endOfDayDetails?.fundAmt ?? 0 | number }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-4 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-percentage text-blue-700"
+              styleClass="bg-blue-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'EOD-RISK-RATE' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-RISK-RATE-VALUE' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ endOfDayDetails?.riskRate ?? 0 }}
+            </p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'EOD-RISK-RATE-MONTH' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ endOfDayDetails?.riskRateMonth ?? 0 | number }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="col-12 role-add-edit-footer p-4 flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CLOSE-ALL-BRANCHES' | translate"
+      [disabled]="disableRunBtn"
+      class="p-button p-button-primary mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+      (click)="closeAllBranches()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'BACK-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+      (click)="back()"
+    ></button>
+  </div>
+</section>

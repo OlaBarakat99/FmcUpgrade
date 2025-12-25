@@ -1,0 +1,246 @@
+<section class="issue-source-add-edit-wrapper">
+  <form [formGroup]="issueSourceForm" class="mt-3">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'ISSUE-SOURCE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <div class="p-fluid grid">
+        <div class="sm:col-6 md:col-4 field">
+          <label for="providerCode">{{
+            messageTranslationPrefix + 'CODE-ITEM' | translate
+          }}</label>
+          <p-inputNumber
+              [useGrouping]="false"
+              [min]="0"
+              [max]="20"
+              formControlName="providerCode"
+              placeholder="{{ messageTranslationPrefix + 'CODE-ITEM' | translate }}"
+            ></p-inputNumber>
+
+          <lib-form-validation-error
+            [formInstance]="issueSourceForm"
+            [controlName]="'providerCode'"
+            [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-6 md:col-4 field">
+          <label for="nameAr">{{
+            messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+          }}</label>
+          <input
+            pInputText
+            id="codeId"
+            type="text"
+            placeholder="{{ messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate }}"
+            formControlName="nameAr"
+          />
+          
+          <lib-form-validation-error
+            [formInstance]="issueSourceForm"
+            [controlName]="'nameAr'"
+            [validationErrorList]="['required', 'notArabic', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-6 md:col-4 field">
+          <label for="nameEn">{{
+            messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+          }}</label>
+          <input
+            pInputText
+            id="codeId"
+            type="text"
+            placeholder="{{ messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate }}"
+            formControlName="nameEn"
+          />
+          <lib-form-validation-error
+            [formInstance]="issueSourceForm"
+            [controlName]="'nameEn'"
+            [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-6 md:col-4 field">
+          <label for="activeFlag">{{
+            messageTranslationPrefix + 'CHECK-ITEM' | translate
+          }}</label>
+          <p-checkbox
+            trueValue="Y"
+            falseValue="N"
+            inputId="activeFlag"
+            [binary]="true"
+            formControlName="activeFlag"
+          ></p-checkbox>
+        </div>
+      </div>
+    </p-card>
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'ACCOUNTANT-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <div class="p-fluid flex justify-content-end">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [disabled]="isEditMode == 'VIEW'"
+          icon="pi pi-plus"
+          class="p-button-raised p-button mx-5 p-button-raised-custom"
+          (click)="addDataArrayItem()"
+        ></button>
+      </div>
+      <div class="p-fluid grid">
+        <ng-container formArrayName="gls">
+          <ng-container *ngFor="let paramItem of getDataArray().controls; let i = index">
+            <ng-container [formGroupName]="i">
+              <div class="sm:col-6 md:col-3 field">
+                <label for="operationType">{{
+                  messageTranslationPrefix + 'OPER-TYPE-TEXT' | translate
+                }}</label>
+
+                <p-dropdown
+                  id="operationType"
+                  [options]="operTypes"
+                  formControlName="operationType"
+                  placeholder="{{
+                    messageTranslationPrefix + 'OPER-TYPE-TEXT' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="codeId"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="issueSourceForm"
+                  [controlName]="'operationType'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-6 md:col-3 field">
+                <label for="glno">{{
+                  messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  id="glno"
+                  [options]="glNumberList"
+                  formControlName="glno"
+                  placeholder="{{
+                    messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="glNo"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                  (onChange)="onChageGlNumber($event.value, i)"
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="issueSourceForm"
+                  [controlName]="'glno'"
+                  [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-6 md:col-3 field">
+                <label for="glsub">{{
+                  messageTranslationPrefix + 'GL-SUB-NUMBER-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  id="glsub"
+                  [options]="glSubNumberList[i]"
+                  formControlName="glsub"
+                  placeholder="{{
+                    messageTranslationPrefix + 'GL-SUB-NUMBER-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="subgl"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="issueSourceForm"
+                  [controlName]="'glsub'"
+                  [validationErrorList]="['required', 'notEnglish', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-6 md:col-1 field">
+                <label for="activeStatus">{{
+                  messageTranslationPrefix + 'CHECK-ITEM' | translate
+                }}</label>
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  inputId="activeStatus"
+                  [binary]="true"
+                  formControlName="activeStatus"
+                ></p-checkbox>
+                <lib-form-validation-error
+                  [formInstance]="issueSourceForm"
+                  [controlName]="'activeStatus'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-6 md:col-2 align-self-center">
+                <button
+                  *ngIf="getDataArray().length"
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-minus"
+                  class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                  (click)="removeDataArrayItem(i)"
+                ></button>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+    </p-card>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="isEditMode === 'INSERT' ? save() : update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

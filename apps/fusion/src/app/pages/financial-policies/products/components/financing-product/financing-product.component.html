@@ -1,0 +1,787 @@
+<div class="p-fluid grid relative">
+  <form [formGroup]="formInstance">
+    <div class="col-12">
+      <p-accordion
+        styleClass="p-accordion-custom"
+        [activeIndex]="activeIndex"
+        (activeIndexChange)="onActiveIndexChange($event)"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'BASIC-INFO-TEXT' | translate"
+          [selected]="true"
+        >
+          <div class="grid p-fluid" [formGroupName]="'prodBasicInfo'">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodTypeId">{{
+                messageTranslationPrefix + 'PRODUCT-TYPE-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="prodTypeId"
+                [options]="productTypeList"
+                placeholder="{{
+                  messageTranslationPrefix + 'PRODUCT-TYPE-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="prodType"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.prodType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodNatureId">{{
+                messageTranslationPrefix + 'PRODUCT-NATURE-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="prodNatureId"
+                [options]="productNatureList"
+                placeholder="{{
+                  messageTranslationPrefix + 'PRODUCT-NATURE-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="prodCategory"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.prodCategory'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="arabicNameId">{{
+                messageTranslationPrefix + 'ARABIC-NAME-TEXT' | translate
+              }}</label>
+              <input
+                type="text"
+                id="arabicNameId"
+                pInputText
+                placeholder="{{
+                  messageTranslationPrefix + 'ARABIC-NAME-TEXT' | translate
+                }}"
+                formControlName="nameAr"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.nameAr'"
+                [validationErrorList]="['required', 'notArabicAlpha', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="englishNameId">{{
+                messageTranslationPrefix + 'ENGLISH-NAME-TEXT' | translate
+              }}</label>
+              <input
+                type="text"
+                id="englishNameId"
+                pInputText
+                placeholder="{{
+                  messageTranslationPrefix + 'ENGLISH-NAME-TEXT' | translate
+                }}"
+                formControlName="nameEn"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.nameEn'"
+                [validationErrorList]="['required', 'notEnglishAlpha', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodCurrencyId">{{
+                messageTranslationPrefix + 'PRODUCT-CURRENCY-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="prodCurrencyId"
+                [options]="productCurrencyList"
+                placeholder="{{
+                  messageTranslationPrefix + 'PRODUCT-CURRENCY-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="curcode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="currency"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.currency'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodActiveDateId">{{
+                messageTranslationPrefix + 'PRODUCT-ACTIVE-DATE-TEXT' | translate
+              }}</label>
+              <p-calendar
+                appendTo="body"
+                id="prodActiveDateId"
+                dateFormat="dd/mm/yy"
+                [showIcon]="true"
+                class="p-input-calendar-custom"
+                appRtl
+                formControlName="startDate"
+                (onSelect)="onStartDateChange($event)"
+              ></p-calendar>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.startDate'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodEndDateId">{{
+                messageTranslationPrefix + 'PRODUCT-ACTIVE-END-DATE-TEXT' | translate
+              }}</label>
+              <p-calendar
+                appendTo="body"
+                id="prodEndDateId"
+                dateFormat="dd/mm/yy"
+                [showIcon]="true"
+                class="p-input-calendar-custom"
+                [minDate]="maxEndDate"
+                appRtl
+                formControlName="endDate"
+              ></p-calendar>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.endDate'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="genderId">{{
+                messageTranslationPrefix + 'PRODUCT-GENDER-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="genderId"
+                [options]="genderList"
+                placeholder="{{
+                  messageTranslationPrefix + 'PRODUCT-GENDER-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="true"
+                [filter]="false"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="cifGender"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodBasicInfo.cifGender'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="custAgeFromId">{{
+                messageTranslationPrefix + 'PRODUCT-AGE-FROM-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="custAgeFromId"
+                [useGrouping]="false"
+                [min]="0"
+                [max]="99"
+                [minlength]="1"
+                [maxlength]="2"
+                class="p-input-number-custom"
+                formControlName="custAgeFrom"
+                (onInput)="onCustomAgeFromChange($event)"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="custAgeToId">{{
+                messageTranslationPrefix + 'PRODUCT-AGE-TO-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="custAgeToId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="customeAgeToMinValue"
+                [max]="99"
+                [minlength]="1"
+                [maxlength]="2"
+                formControlName="custAgeTo"
+              ></p-inputNumber>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'ENTITLEMENTS-TEXT' | translate"
+        >
+          <div class="grid p-fluid" formGroupName="prodSlidesInfo">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodInstallmentfromId">{{
+                messageTranslationPrefix + 'PRODUCT-INSTALLMENT-FROM' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="prodInstallmentfromId"
+                [useGrouping]="false"
+                [min]="0"
+                [max]="999"
+                [minlength]="1"
+                [maxlength]="3"
+                class="p-input-number-custom"
+                formControlName="fromNoofkst"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.fromNoofkst'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodInstallmentToId">{{
+                messageTranslationPrefix + 'PRODUCT-INSTALLMENT-TO' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="prodInstallmentToId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="999"
+                [minlength]="1"
+                [maxlength]="3"
+                formControlName="toNoofkst"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.toNoofkst'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="installmentPeriodicId">{{
+                messageTranslationPrefix + 'INSTALLMENT-PRIODIC-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="installmentPeriodicId"
+                [options]="installmentPeriodicList"
+                placeholder="{{
+                  messageTranslationPrefix + 'INSTALLMENT-PRIODIC-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="kstPeriodType"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.kstPeriodType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="installmentPeriodicValueId">{{
+                messageTranslationPrefix + 'INSTALLMENT-PRIODIC-VALUE-TEXT' | translate
+              }}</label> 
+              <p-inputNumber
+                inputId="installmentPeriodicValueId"
+                [useGrouping]="false"
+                appRtl
+                [min]="1"
+                [max]="999"
+                [minlength]="1"
+                [maxlength]="3"
+                class="p-input-number-custom"
+                formControlName="kstPeriodValue"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.kstPeriodValue'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="installmentPerWeekdaysId">{{
+                messageTranslationPrefix + 'INSTALLMENT-SPEC-WEEKDAYS-VALUE-TEXT'
+                  | translate
+              }}</label>
+              <p-dropdown
+                inputId="installmentPerWeekdaysId"
+                [options]="installmentPerWeekdaysList"
+                placeholder="{{
+                  messageTranslationPrefix + 'INSTALLMENT-SPEC-WEEKDAYS-VALUE-TEXT'
+                    | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="kstDayStart"
+                (onChange)="onkstDayStart($event)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.kstDayStart'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="installmentPerDaysId">{{
+                messageTranslationPrefix + 'INSTALLMENT-SPEC-DAYS-VALUE-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="installmentPerDaysId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="31"
+                [minlength]="1"
+                [maxlength]="2"
+                formControlName="kstDdStart"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.kstDdStart'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodInstallmentRoundToId">{{
+                messageTranslationPrefix + 'INSTALLMENT-ROUND-TO-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="prodInstallmentRoundToId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [showButtons]="true"
+                [step]="1.00"
+                appRtl
+                formControlName="kstRoundUpto"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.kstRoundUpto'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="prodInstallmentGraceToId">{{
+                messageTranslationPrefix + 'INSTALLMENT-GRACE-PERIOD-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="prodInstallmentGraceToId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="365"
+                [minlength]="1"
+                [maxlength]="3"
+                formControlName="gracePeriodKstdate"
+                (onInput)="onGracePeriodKstdate($event)"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="distributionOfgraceId">{{
+                messageTranslationPrefix + 'INSTALLMENT-DIST-GRACE-PERIOD-TEXT'
+                  | translate
+              }}</label>
+              <p-dropdown
+                inputId="distributionOfgraceId"
+                [options]="distributionOfgraceList"
+                placeholder="{{
+                  messageTranslationPrefix + 'INSTALLMENT-DIST-GRACE-PERIOD-TEXT'
+                    | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="gracePeriodType"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodSlidesInfo.gracePeriodType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="directUpdatePaymentId">{{
+                messageTranslationPrefix + 'DIRECT-UPDATE-PAYMENT-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="directUpdatePaymentId"
+                [options]="directPaymentUpdate"
+                placeholder="{{
+                  messageTranslationPrefix + 'DIRECT-UPDATE-PAYMENT-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="autoKstUpdatePayFlag"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="marginAfterDaysId">{{
+                messageTranslationPrefix + 'MARGIN-AFTER-DAYS-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="marginAfterDaysId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="999"
+                [min]="1"
+                [maxlength]="3"
+                formControlName="hangAfterDays"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="legalConvertAfterId">{{
+                messageTranslationPrefix + 'LEGAL-CONVERT-AFTER-DAYS-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="legalConvertAfterId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="9999"
+                [min]="1"
+                [maxlength]="4"
+                formControlName="legalAfterDays"
+              ></p-inputNumber>
+            </div>
+            <div class="sm:col-12 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="kstUploadManually"
+                  formControlName="kstUploadManually"
+                ></p-checkbox>
+                <label for="kstUploadManually" class="mx-2">{{
+                  messageTranslationPrefix + 'SLIDE-KST-UPLOAD-MANUALLY-TEXT' | translate
+                }}</label>
+              </div>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab [header]="messageTranslationPrefix + 'FINES-INFO' | translate">
+          <div class="p-fluid grid" [formGroupName]="'prodFinesInfo'">
+            <div class="sm:col-12 md:col-4 field">
+              <div class="field-checkbox">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  inputId="allowFinId"
+                  [binary]="true"
+                  formControlName="penaltyFlag"
+                  (onChange)="onPenaltyFlag($event)"
+                ></p-checkbox>
+                <label for="allowFinId" class="mx-2">{{
+                  messageTranslationPrefix + 'ALLOW-FINES-CALC-TEXT' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="sm:col-12 md:col-4 field"></div>
+            <div class="sm:col-12 md:col-4 field"></div>
+            <!-- second row here -->
+            <div class="sm:col-12 md:col-4 field">
+              <label for="natureCalcFineId">{{
+                messageTranslationPrefix + 'NATURE-FINE-CALC-VALUE' | translate
+              }}</label>
+              <p-dropdown
+                inputId="natureCalcFineId"
+                [options]="installmentPenaltyList"
+                [placeholder]="
+                  messageTranslationPrefix + 'NATURE-FINE-CALC-VALUE' | translate
+                "
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="penaltyMaxMethod"
+                (onChange)="onPenaltyMaxMethod($event)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodFinesInfo.penaltyMaxMethod'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="fineMaxAmtId">{{
+                messageTranslationPrefix + 'FINE-MAX-AMOUNT-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="fineMaxAmtId"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="penaltyMaxPerKstVal"
+                [minFractionDigits]="2"
+                [maxFractionDigits]="2"
+                formControlName="penaltyMaxPerKst"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodFinesInfo.penaltyMaxPerKst'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'FINANCE-NATURE-TEXT' | translate"
+        >
+          <div class="grid p-fluid" [formGroupName]="'prodNatureInfo'">
+            <div class="sm:col-6 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="grantingCustServiceId"
+                  formControlName="custBeGrant"
+                ></p-checkbox>
+                <label for="grantingCustServiceId" class="mx-2">{{
+                  messageTranslationPrefix + 'ALLOW-GRANTING-CUST-SERVICE' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="sm:col-6 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="modifyOrderSegmentId"
+                  formControlName="changeLayers"
+                ></p-checkbox>
+                <label for="modifyOrderSegmentId" class="mx-2">{{
+                  messageTranslationPrefix + 'ALLOW-MODIFY-ORDER-SEGMENT' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="sm:col-6 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="allowFinId"
+                  formControlName="multiServicePerCust"
+                ></p-checkbox>
+                <label for="allowFinId" class="mx-2">{{
+                  messageTranslationPrefix + 'ALLOW-GIVING-CUSTOMER-MULTI-SERVICE'
+                    | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="sm:col-6 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="allowFinId"
+                  formControlName="creditLimitFlag"
+                ></p-checkbox>
+                <label for="allowFinId" class="mx-2">{{
+                  messageTranslationPrefix + 'ALLOW-MODIFYING-ORDER' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="sm:col-6 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="segmentationFlag"
+                  formControlName="segmentationFlag"
+                ></p-checkbox>
+                <label for="segmentationFlag" class="mx-2">{{
+                  messageTranslationPrefix + 'ALLOW-SEGMENTATION-FLAG' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="sm:col-6 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  [binary]="true"
+                  inputId="orgFlag"
+                  formControlName="orgFlag"
+                ></p-checkbox>
+                <label for="orgFlag" class="mx-2">{{
+                  messageTranslationPrefix + 'HAS-ORG' | translate
+                }}</label>
+              </div>
+            </div>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'FOLLOW-COLLECTION-TEXT' | translate"
+        >
+          <div class="grid p-fluid" [formGroupName]="'prodNatureInfo'">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="collectionDaysFrom">{{
+                messageTranslationPrefix + 'COLLECTION-DAYS-FROM-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="collectionDaysFrom"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="9999"
+                [minlength]="1"
+                [maxlength]="4"
+                formControlName="collectionDaysFrom"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodNatureInfo.collectionDaysFrom'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="collectionDaysTo">{{
+                messageTranslationPrefix + 'COLLECTION-DAYS-TO-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="collectionDaysTo"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="9999"
+                [minlength]="1"
+                [maxlength]="4"
+                formControlName="collectionDaysTo"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodNatureInfo.collectionDaysTo'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="collectionDaysFromSep">{{
+                messageTranslationPrefix + 'COLLECTION-DAYS-FROM-SEPERATE-TEXT'
+                  | translate
+              }}</label>
+              <p-inputNumber
+                inputId="collectionDaysFromSep"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="9999"
+                [minlength]="1"
+                [maxlength]="4"
+                formControlName="collectionDaysFromSep"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodNatureInfo.collectionDaysFromSep'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="collectionDaysToSep">{{
+                messageTranslationPrefix + 'COLLECTION-DAYS-TO-SEPERATE-TEXT' | translate
+              }}</label>
+              <p-inputNumber
+                inputId="collectionDaysToSep"
+                [useGrouping]="false"
+                class="p-input-number-custom"
+                [min]="0"
+                [max]="9999"
+                [minlength]="1"
+                [maxlength]="4"
+                formControlName="collectionDaysToSep"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodNatureInfo.collectionDaysToSep'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="collectionReviewFlag">{{
+                messageTranslationPrefix + 'COLLECTION-REVIEW-FLAG-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="collectionReviewFlag"
+                [options]="collectionReviewList"
+                placeholder="{{
+                  messageTranslationPrefix + 'COLLECTION-REVIEW-FLAG-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="collectionReviewFlag"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'prodNatureInfo.collectionDaysToSep'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="isEditMode === 'INSERT' ? save() : update()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/financial-policies/products']"
+      ></button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,92 @@
+<section class="risk-add-edit-wrapper">
+  <form [formGroup]="riskEconomicLimitForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+        [selected]="true"
+      >
+        <ng-container formArrayName="data">
+          <ng-container *ngFor="let item of getDataArray.controls; let idx = index">
+            <ng-container [formGroupName]="idx">
+              <div class="p-fluid grid">
+                <ng-container *ngIf="currentLanguage == 'ar'">
+                  <div class="sm:col-12 md:col-6 field">
+                    <label for="econName">{{
+                      messageTranslationPrefix + 'ECONOMIC-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      id="econNameAr"
+                      pInputText
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'ECONOMIC-NAME-ITEM' | translate
+                      }}"
+                      class="p-input-text-custom"
+                      formControlName="econNameAr"
+                    />
+                  </div>
+                </ng-container>
+                <ng-container *ngIf="currentLanguage == 'en'">
+                  <div class="sm:col-12 md:col-6 field">
+                    <label for="econName">{{
+                      messageTranslationPrefix + 'ECONOMIC-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      id="econNameEn"
+                      pInputText
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'ECONOMIC-NAME-ITEM' | translate
+                      }}"
+                      class="p-input-text-custom"
+                      formControlName="econNameEn"
+                    />
+                  </div>
+                </ng-container>
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="limitAmt">{{
+                    messageTranslationPrefix + 'ECONOMIC-LIMIT-AMOUNT-ITEM' | translate
+                  }}</label>
+                  <div class="p-inputgroup" appRtl>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      inputId="limitAmt"
+                      [min]="0"
+                      [max]="100"
+                      formControlName="limitAmt"
+                    ></p-inputNumber>
+                    <span class="p-inputgroup-addon"
+                      ><i class="pi pi-percentage"></i
+                    ></span>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+        <div class="p-2 flex flex-row justify-content-end align-items-center">
+          <button
+            pButton
+            type="button"
+            [label]="commonMessages + 'SAVE-TEXT' | translate"
+            class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+            (click)="update()"
+          ></button>
+          <button
+            pButton
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+            (click)="closeDialog()"
+          ></button>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+  </form>
+</section>

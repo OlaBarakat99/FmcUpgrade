@@ -1,0 +1,128 @@
+<section class="customer-add-edit-wrapper h-100">
+  <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeModal()"
+    ></button>
+  </div>
+  <div class="content grid p-fluid" *ngIf="queryObj && messagePrefix">
+    <div class="col-12">
+      <p-tabView
+        [activeIndex]="activeIndex"
+        [scrollable]="false"
+        [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'"
+        class="p-tab-custom p-tab-custom-center justify-content-center"
+        styleClass="justify-content-center"
+        appRtl
+      >
+      <ng-container *ngIf="isTabs">
+        <ng-container *ngFor="let eleParent of queryObj | objectKey">
+          <p-tabPanel
+            [header]="
+              messageTranslationPrefix + (eleParent | uppercase) + '-TAB-TEXT' | translate
+            "
+          >
+            <p-accordion
+              styleClass="p-accordion-custom"
+              [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+              [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+              [activeIndex]="0"
+              appRtl
+            >
+              <ng-container *ngFor="let ele of queryObj[eleParent] | objectKey">
+                <p-accordionTab
+                  [header]="
+                    messageTranslationPrefix + (ele | uppercase) + 'TAB-TEXT' | translate
+                  "
+                >
+                  <div class="p-fluid grid">
+                    <ng-container
+                      *ngFor="let childEle of queryObj[eleParent][ele] | objectKey"
+                    >
+                      <div class="sm:col-12 md:col-4 field">
+                        <label for="idNumber">{{
+                          messageTranslationPrefix + (childEle | uppercase) + '-ITEM'
+                            | translate
+                        }}</label>
+                        <input
+                          pInputText
+                          id="role"
+                          disabled
+                          [value]="queryObj[eleParent][ele][childEle]"
+                          type="text"
+                          placeholder="{{
+                            messageTranslationPrefix + (childEle | uppercase) + '-ITEM'
+                              | translate
+                          }}"
+                        />
+                      </div>
+                    </ng-container>
+                  </div>
+                </p-accordionTab>
+              </ng-container>
+            </p-accordion>
+          </p-tabPanel>
+        </ng-container>
+      </ng-container>
+      <ng-container *ngIf="!isTabs">
+        <ng-container *ngFor="let eleParent of queryObj | objectKey">
+            <p-accordion
+              styleClass="p-accordion-custom"
+              [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+              [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+              [activeIndex]="0"
+              appRtl
+            >
+              <ng-container *ngFor="let ele of queryObj[eleParent] | objectKey">
+                <p-accordionTab
+                  [header]="
+                    messageTranslationPrefix + (ele | uppercase) + 'TAB-TEXT' | translate
+                  "
+                >
+                  <div class="p-fluid grid">
+                    <ng-container
+                      *ngFor="let childEle of queryObj[eleParent][ele] | objectKey"
+                    >
+                      <div class="sm:col-12 md:col-4 field">
+                        <label for="idNumber">{{
+                          messageTranslationPrefix + (childEle | uppercase) + '-ITEM'
+                            | translate
+                        }}</label>
+                        <input
+                          pInputText
+                          id="role"
+                          disabled
+                          [value]="queryObj[eleParent][ele][childEle]"
+                          type="text"
+                          placeholder="{{
+                            messageTranslationPrefix + (childEle | uppercase) + '-ITEM'
+                              | translate
+                          }}"
+                        />
+                      </div>
+                    </ng-container>
+                  </div>
+                </p-accordionTab>
+              </ng-container>
+            </p-accordion>
+        </ng-container>
+      </ng-container>
+      </p-tabView>
+    </div>
+  </div>
+
+  <div class="footer p-3 flex flex-row justify-content-end align-items-center">
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      (click)="closeModal()"
+    ></button>
+  </div>
+</section>

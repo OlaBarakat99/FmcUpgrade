@@ -1,0 +1,305 @@
+<form [formGroup]="formInstance">
+  <div
+    class="additional-info-wrapper relative grid p-fluid"
+    [formGroupName]="'additionalInfo'"
+  >
+    <div class="info-header col-12"></div>
+    <div class="info-content col-12">
+      <p-accordion
+        styleClass="p-accordion-custom"
+        [multiple]="true"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+        appRtl
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'FUNDING-SOURCE' | translate"
+          [selected]="true"
+        >
+          <div class="grid p-fluid bg-gray-100">
+            <div class="col-12 flex flex-row justify-content-end align-items-center">
+              <button
+                pButton
+                type="button"
+                class="p-button p-button-raised"
+                icon="pi pi-plus"
+                (click)="addFundingItem()"
+              ></button>
+            </div>
+            <ng-container formArrayName="productsFund">
+              <ng-container
+                *ngFor="let item of getFundingArray.controls; let idx = index"
+              >
+                <ng-container [formGroupName]="idx">
+                  <div class="col-12 grid">
+                    <div
+                      class="col-1 flex flex-column justify-content-center align-items-center"
+                    >
+                      <p-radioButton
+                        [id]="idx"
+                        value="Y"
+                        formControlName="defaultFund"
+                        (onClick)="onFundRadioChange($event, idx)"
+                      ></p-radioButton>
+                    </div>
+                    <div class="col-4">
+                      <label for="fundingListId">{{
+                        messageTranslationPrefix + 'FUNDING-SOURCE' | translate
+                      }}</label>
+                      <p-dropdown
+                        [options]="fundingList"
+                        placeholder="{{
+                          messageTranslationPrefix + 'FUNDING-SOURCE' | translate
+                        }}"
+                        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                        optionValue="fsCode"
+                        [showClear]="false"
+                        [filter]="true"
+                        class="p-dropdown-custom"
+                        appendTo="body"
+                        appRtl
+                        formControlName="fsCode"
+                      ></p-dropdown>
+                      <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'additionalInfo.productsFund'"
+                        [formControlIndex]="idx"
+                        [controlName]="'fsCode'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error>
+                    </div>
+                    <div
+                      class="col-2 flex flex-column justify-content-center align-items-center"
+                    >
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-times"
+                        class="p-button-rounded p-button-danger p-button-text p-button-outlined"
+                        (click)="removeFundingItem(idx)"
+                        *ngIf="getFundingArray.length > 1"
+                      ></button>
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </div>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'EXCHANGE-SOURCE' | translate"
+        >
+          <div class="col-12 flex flex-row justify-content-end align-items-center">
+            <button
+              pButton
+              type="button"
+              class="p-button p-button-raised"
+              icon="pi pi-plus"
+              (click)="addExchangeItem()"
+            ></button>
+          </div>
+          <ng-container formArrayName="productsIssueSource">
+            <ng-container
+              *ngFor="let item of getIssueSourceArray.controls; let idx = index"
+            >
+              <ng-container [formGroupName]="idx">
+                <div class="grid p-fluid bg-gray-100">
+                  <div class="col-12 grid">
+                    <div
+                      class="sm:col-1 md:col-1 flex flex-column justify-content-center align-items-center"
+                    >
+                      <p-radioButton
+                        [id]="idx"
+                        value="Y"
+                        formControlName="defaultValue"
+                        (onClick)="onExchangeRadioChange($event, idx)"
+                      ></p-radioButton>
+                    </div>
+                    <div class="sm:col-11 md:col-3 field">
+                      <label for="exchangeList">{{
+                        messageTranslationPrefix + 'EXCHANGE-SOURCE' | translate
+                      }}</label>
+                      <p-dropdown
+                        [options]="exchangeList"
+                        placeholder="{{
+                          messageTranslationPrefix + 'EXCHANGE-SOURCE' | translate
+                        }}"
+                        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                        optionValue="codeId"
+                        [showClear]="false"
+                        [filter]="true"
+                        class="p-dropdown-custom"
+                        appendTo="body"
+                        appRtl
+                        formControlName="sourceCode"
+                      ></p-dropdown>
+                      <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'additionalInfo.productsIssueSource'"
+                        [formControlIndex]="idx"
+                        [controlName]="'sourceCode'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error>
+                    </div>
+                    <div
+                      class="col-2 flex flex-column justify-content-center align-items-center"
+                    >
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-times"
+                        class="p-button-rounded p-button-danger p-button-text p-button-outlined"
+                        (click)="removeExchangeItem(idx)"
+                        *ngIf="getIssueSourceArray.length > 1"
+                      ></button>
+                    </div>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'INSURANCE-COMPANY-HEADER' | translate"
+        >
+          <div class="grid">
+            <div class="col-12 flex flex-row justify-content-end align-items-center">
+              <button
+                pButton
+                type="button"
+                class="p-button p-button-raised"
+                icon="pi pi-plus"
+                (click)="addInsuranceItem()"
+              ></button>
+            </div>
+            <ng-container formArrayName="productsInsuranceCo">
+              <ng-container
+                *ngFor="let item of getInsuranceCompanyArray.controls; let idx = index"
+              >
+                <ng-container [formGroupName]="idx">
+                  <div class="col-12 grid">
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="insuranceCoId">{{
+                        messageTranslationPrefix + 'INSURANCE-COMPANY' | translate
+                      }}</label>
+                      <p-dropdown
+                        inputId="insuranceCoId"
+                        [options]="insuranceCompanyList"
+                        placeholder="{{
+                          messageTranslationPrefix + 'INSURANCE-COMPANY' | translate
+                        }}"
+                        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                        optionValue="coCode"
+                        [showClear]="false"
+                        [filter]="true"
+                        class="p-dropdown-custom"
+                        appendTo="body"
+                        appRtl
+                        formControlName="coCode"
+                      ></p-dropdown>
+                      <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'additionalInfo.productsInsuranceCo'"
+                        [formControlIndex]="idx"
+                        [controlName]="'coCode'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="insurancePercentId">{{
+                        messageTranslationPrefix + 'INSURANCE-PERCENT' | translate
+                      }}</label>
+                      <div class="p-inputgroup" appRtl>
+                        <p-inputNumber
+                          [useGrouping]="true"
+                          mode="decimal"
+                          inputId="insRate"
+                          [min]="0"
+                          [max]="100"
+                          [minFractionDigits]="2"
+                          [maxFractionDigits]="2"
+                          formControlName="insRate"
+                        ></p-inputNumber>
+                        <span class="p-inputgroup-addon"
+                          ><i class="pi pi-percentage"></i
+                        ></span>
+                      </div>
+                      <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'additionalInfo.productsInsuranceCo'"
+                        [formControlIndex]="idx"
+                        [controlName]="'insRate'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="insuranceTypeId">{{
+                        messageTranslationPrefix + 'INSURANCE-AMOUNT' | translate
+                      }}</label>
+                      <p-dropdown
+                        [options]="insuranceTypeList"
+                        placeholder="{{
+                          messageTranslationPrefix + 'INSURANCE-AMOUNT' | translate
+                        }}"
+                        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                        optionValue="codeId"
+                        [showClear]="false"
+                        [filter]="true"
+                        class="p-dropdown-custom"
+                        appendTo="body"
+                        appRtl
+                        formControlName="insType"
+                      ></p-dropdown>
+                      <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'additionalInfo.productsInsuranceCo'"
+                        [formControlIndex]="idx"
+                        [controlName]="'insType'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error>
+                    </div>
+                    <div
+                      class="col-3 flex flex-column justify-content-center align-items-center"
+                    >
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-times"
+                        class="p-button-rounded p-button-danger p-button-text p-button-outlined"
+                        (click)="removeInsuranceItem(idx)"
+                        *ngIf="getInsuranceCompanyArray.length > 1"
+                      ></button>
+                    </div>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/financial-policies/products']"
+      ></button>
+    </div>
+  </div>
+</form>

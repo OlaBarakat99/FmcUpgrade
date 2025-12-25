@@ -1,0 +1,29 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "node",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "esnext",
+    "lib": ["es2017", "es2022", "dom"],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@fusionAssets/*": ["apps/fusion/src/assets/*"],
+      "@fusionCore/*": ["apps/fusion/src/app/core/*"],
+      "@fusionEnv/*": ["apps/fusion/src/environments/*"],
+      "@fusionLayout/*": ["apps/fusion/src/app/layout/*"],
+      "@fusionPages/*": ["apps/fusion/src/app/pages/*"],
+      "@fusionServices/*": ["apps/fusion/src/app/services/*"],
+      "@fusionShared/*": ["apps/fusion/src/app/shared/*"],
+      "@microSharedLib/*": ["libs/shared-lib/src/lib/*"]
+    }
+  },
+  "exclude": ["node_modules", "tmp"]
+}

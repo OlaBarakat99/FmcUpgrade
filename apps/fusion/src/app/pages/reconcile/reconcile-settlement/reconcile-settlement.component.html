@@ -1,0 +1,67 @@
+<section class="reconcile-settlement-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-tabView
+      (activeIndexChange)="onActiveIndexChange($event)"
+      [scrollable]="false"
+      [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'"
+      class="p-tab-custom p-tab-custom-center justify-content-center"
+      styleClass="justify-content-center"
+      appRtl
+    >
+      <p-tabPanel
+        [header]="
+          messageTranslationPrefix + 'TRANSACTIONS-NOT-FOUND-IN-SYSTEM-TAB-TEXT'
+            | translate
+        "
+        [selected]="true"
+      >
+        <reconcile-settlement-table
+          *ngIf="activeIndex == 0"
+          [tabIndex]="0"
+        ></reconcile-settlement-table>
+      </p-tabPanel>
+      <p-tabPanel
+        [header]="
+          messageTranslationPrefix + 'TRANSACTIONS-NOT-FOUND-IN-FILE-TAB-TEXT' | translate
+        "
+      >
+        <reconcile-settlement-table
+          *ngIf="activeIndex == 1"
+          [tabIndex]="1"
+        ></reconcile-settlement-table>
+      </p-tabPanel>
+      <p-tabPanel
+        [header]="
+          messageTranslationPrefix + 'TRANSACTIONS-NOT-OCCURED-IN-SYSTEM-TAB-TEXT'
+            | translate
+        "
+      >
+        <reconcile-settlement-table
+          *ngIf="activeIndex == 2"
+          [tabIndex]="2"
+        ></reconcile-settlement-table>
+      </p-tabPanel>
+      <p-tabPanel
+        [header]="
+          messageTranslationPrefix + 'TRANSACTIONS-NOT-OCCURED-IN-FILE-TAB-TEXT'
+            | translate
+        "
+      >
+        <reconcile-settlement-table
+          *ngIf="activeIndex == 3"
+          [tabIndex]="3"
+        ></reconcile-settlement-table>
+      </p-tabPanel>
+      <p-tabPanel
+        [header]="messageTranslationPrefix + 'TRANSACTIONS-HAS-DONE-TAB-TEXT' | translate"
+      >
+        <reconcile-settlement-table
+          *ngIf="activeIndex == 4"
+          [tabIndex]="4"
+        ></reconcile-settlement-table>
+      </p-tabPanel>
+    </p-tabView>
+  </div>
+</section>
+
+<p-confirmDialog></p-confirmDialog>

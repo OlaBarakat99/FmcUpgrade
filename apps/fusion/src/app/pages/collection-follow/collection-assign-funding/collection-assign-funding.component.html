@@ -1,0 +1,445 @@
+<section class="risk-add-edit-wrapper">
+  <p-accordion
+    styleClass="p-accordion-custom"
+    expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+    collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+    [activeIndex]="0"
+    appRtl
+  >
+    <p-accordionTab
+      [header]="commonMessages + 'SEARCH-CRITERIA' | translate"
+      [selected]="true"
+    >
+      <form [formGroup]="collectionForm" class="mt-3">
+
+        <p-card styleClass="shadow-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-6 md:col-3 field">
+              <label for="stateCode">{{
+                messageTranslationPrefix + 'STATE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="stateCode"
+                [options]="stateList"
+                formControlName="stateCode"
+                placeholder="{{ messageTranslationPrefix + 'STATE-ITEM' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="stateId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="collectionForm"
+                [controlName]="'stateCode'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-6 md:col-3 field">
+              <label for="lateSer">{{
+                messageTranslationPrefix + 'DAYS-LATE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="lateSer"
+                [options]="daysLateList"
+                formControlName="lateSer"
+                placeholder="{{
+                  messageTranslationPrefix + 'DAYS-LATE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="collectionForm"
+                [controlName]="'lateSer'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-6 md:col-3 field">
+              <label for="collectorType">{{
+                messageTranslationPrefix + 'ASSIGN-TO-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="collectorType"
+                [options]="assignToList"
+                formControlName="collectorType"
+                placeholder="{{
+                  messageTranslationPrefix + 'ASSIGN-TO-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="collectionForm"
+                [controlName]="'collectorType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+              <div class="action-side c-action-side">
+                <p-splitButton
+                appRtl
+                [label]="commonMessages + 'SEARCH-TEXT' | translate"
+                [model]="headerItems"
+                class="p-splitbutton-custom h-2"
+                (onClick)="onSearchClicked()"
+              >
+              <ng-template pTemplate="content">
+                <span class="flex align-items-center font-bold">
+                  <i class="pi pi-search"></i>
+                </span> </ng-template>
+            </p-splitButton>
+              </div>
+          
+
+          </div>
+        </p-card>
+
+        <ng-container *ngIf="ShowTable">
+          <p-card styleClass="shadow-2 mt-2">
+            <div class="col-12">
+              <p-table
+                #dt
+                [value]="tableData"
+                [rows]="pageSize"
+                class="p-datatable-striped p-datatable-custom"
+                responsiveLayout="scroll"
+                [paginator]="true"
+                [totalRecords]="rowTotalCount"
+                [rowsPerPageOptions]="rowsPerPage"
+                appRtl
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>
+                      {{ messageTranslationPrefix + 'SERVICE-ID-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'CUSTOMER-ID-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'CUSTOMER-NAME-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'DEBT-DUES-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'NUMBER-OF-DAYS-LATENESS-TEXT'
+                          | translate
+                      }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'STATE-NAME-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'COLLECTOR-TYPE-NAME-TEXT' | translate
+                      }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'COLLECTOR-NAME-TEXT' | translate }}
+                    </th>
+                    <th></th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                    <td>
+                      {{ data?.serviceId }}
+                    </td>
+                    <td>
+                      {{ data?.custId }}
+                    </td>
+                    <td>
+                      {{ data?.custName }}
+                    </td>
+                    <td>
+                      {{ data?.debtDues }}
+                    </td>
+                    <td>
+                      {{ data?.lateNoOfDays }}
+                    </td>
+                    <td>
+                      {{ data?.stateName }}
+                    </td>
+                    <td>
+                      {{ data?.collectorTypeName }}
+                    </td>
+                    <td>
+                      {{ data?.collectorName }}
+                    </td>
+                    <td>
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-cog"
+                        class="p-button-rounded p-button-text"
+                        (click)="toggleMenu($event, data)"
+                      ></button>
+                      <p-menu
+                        #tableMenu
+                        [popup]="true"
+                        [model]="tableMenuActions"
+                        styleClass="shadow-2"
+                        appendTo="body"
+                        [style]="{ width: '15vw' }"
+                      >
+                      </p-menu>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="100%" class="text-center">
+                      <ng-container *ngIf="tableData && tableData.length <= 0">
+                        <app-table-not-data-found></app-table-not-data-found>
+                      </ng-container>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </p-card>
+        </ng-container>
+      </form>
+      <form [formGroup]="collectionReassignForm" class="mt-3" *ngIf="showReassignDialog">
+        <p-dialog
+          [modal]="true"
+          [(visible)]="showReassignDialog"
+          [style]="{ width: '70vw' }"
+        >
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="collectorType">{{
+                messageTranslationPrefix + 'ASSIGN-TO-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="collectorType"
+                [options]="assignToList"
+                formControlName="collectorType"
+                placeholder="{{
+                  messageTranslationPrefix + 'ASSIGN-TO-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                (onChange)="collectorTypeChange()"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="collectionReassignForm"
+                [controlName]="'collectorType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <ng-container *ngIf="isCollector">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="collectorStateFlag">{{
+                  messageTranslationPrefix + 'COLLECTOR-STATE-FLAG-TEXT' | translate
+                }}</label>
+                <p-dropdown
+                  id="collectorStateFlag"
+                  [options]="collectRegionList"
+                  formControlName="collectorStateFlag"
+                  placeholder="{{
+                    messageTranslationPrefix + 'COLLECTOR-STATE-FLAG-TEXT' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="codeId"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                  (onChange)="changeCollectorStateFlag($event)"
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="collectionReassignForm"
+                  [controlName]="'collectorStateFlag'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="usrNo">{{
+                  messageTranslationPrefix + 'TABLE-USERS-TEXT' | translate
+                }}</label>
+                <p-dropdown
+                  id="usrNo"
+                  [options]="usersList"
+                  formControlName="usrNo"
+                  placeholder="{{
+                    messageTranslationPrefix + 'TABLE-USERS-TEXT' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="usrNo"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                  (onChange)="changeCollectorUser($event)"
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="collectionReassignForm"
+                  [controlName]="'usrNo'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="noOfSrv">{{
+                  messageTranslationPrefix + 'TABLE-NUMBER-OF-SERVICES-TEXT' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="noOfSrv"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'TABLE-NUMBER-OF-SERVICES-TEXT' | translate
+                  }}"
+                  formControlName="noOfSrv"
+                />
+                <lib-form-validation-error
+                  [formInstance]="collectionReassignForm"
+                  [controlName]="'noOfSrv'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="noOfSrvOutState">{{
+                  messageTranslationPrefix + 'TABLE-NUMBER-OF-SERVICES-OUT-STATE-TEXT'
+                    | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="noOfSrvOutState"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'TABLE-NUMBER-OF-SERVICES-OUT-STATE-TEXT'
+                      | translate
+                  }}"
+                  formControlName="noOfSrvOutState"
+                />
+                <lib-form-validation-error
+                  [formInstance]="collectionReassignForm"
+                  [controlName]="'noOfSrvOutState'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+            </ng-container>
+          </div>
+          <div
+            class="customer-add-edit-footer p-2 flex flex-row justify-content-center align-items-center"
+          >
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'SAVE-TEXT' | translate"
+              class="p-button-raised p-button mx-1 w-2"
+              (click)="save()"
+            ></button>
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'CANCEL-TEXT' | translate"
+              class="p-button p-button-outlined mx-1 w-2"
+              (click)="hideEditDialog()"
+            ></button>
+          </div>
+        </p-dialog>
+      </form>
+      <form
+        [formGroup]="collectionReassignForm"
+        class="mt-3"
+        *ngIf="ShowFollowCommentsDialog"
+      >
+        <p-dialog
+          [modal]="true"
+          [(visible)]="ShowFollowCommentsDialog"
+          [style]="{ width: '70vw' }"
+          [closable]="true"
+        >
+          <div class="p-fluid">
+            <p-table
+              #dt
+              [value]="followCommentsTableData"
+              [rows]="pageSize"
+              class="p-datatable-striped p-datatable-custom"
+              responsiveLayout="scroll"
+              [paginator]="true"
+              [totalRecords]="rowTotalCount"
+              [rowsPerPageOptions]="rowsPerPage"
+              appRtl
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>
+                    {{ messageTranslationPrefix + 'CONNECTION-DATE-TEXT' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'EVENT-TEXT' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'COLLECTOR-NAME-TEXT' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'COMMENT-TEXT' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{ data?.refDate }}
+                  </td>
+                  <td>
+                    {{ data?.actionName }}
+                  </td>
+                  <td>
+                    {{ data?.userName }}
+                  </td>
+                  <td>
+                    {{ data?.notes }}
+                  </td>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="100%" class="text-center">
+                    <ng-container
+                      *ngIf="
+                        followCommentsTableData && followCommentsTableData.length <= 0
+                      "
+                    >
+                      <app-table-not-data-found></app-table-not-data-found>
+                    </ng-container>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </p-dialog>
+      </form>
+    </p-accordionTab>
+  </p-accordion>
+</section>

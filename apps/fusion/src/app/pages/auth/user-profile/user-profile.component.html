@@ -1,0 +1,337 @@
+<section class="user-profile-page-wrapper relative grid p-fluid">
+  <!-- side column user details -->
+  <div class="md:col-2 sm:col-12 grid p-fluid mx-1">
+    <div class="card shadow-2 p-2 grid p-fluid h-full col-12 mt-0">
+      <div class="col-12 flex flex-column justify-content-start align-items-center">
+        <p-avatar
+          image="https://primefaces.org/cdn/primeng/images/demo/avatar/amyelsner.png"
+          styleClass="mr-2"
+          size="xlarge"
+          shape="circle"
+        ></p-avatar>
+        <p class="mt-2 m-0 text-base font-bold">
+          {{ currentLanguage === 'ar' ? userDetails?.nameAr : userDetails?.nameEn }}
+        </p>
+        <p class="mt-2 m-0 text-md font-normal text-gray-500">
+          {{ userDetails?.mobileNo ?? '' }}
+        </p>
+      </div>
+      <div class="col-12">
+        <div
+          class="card py-2 px-3 border-gray-300 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-JOB-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.jobDescr ?? '-----' }}</p>
+        </div>
+      </div>
+      <div class="col-12">
+        <div
+          class="card py-2 px-3 border-gray-300 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-DEPT-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">
+            {{ userDetails?.departmentName ?? '-----' }}
+          </p>
+        </div>
+      </div>
+      <div class="col-12">
+        <div
+          class="card py-2 px-3 border-gray-300 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'INCENTIVE-VALUE-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">
+            {{
+              userDetails?.incentivesAmt ? (userDetails?.incentivesAmt | number) : '-----'
+            }}
+          </p>
+        </div>
+      </div>
+     
+    </div>
+  </div>
+
+  <div class="md:col-10 sm:col-12 grid p-fluid">
+    <!-- first card in row -->
+    <div class="card shadow-1 p-2 grid p-fluid col-12 my-0">
+      <div class="sm:col-6 md:col-6 lg:col-4">
+        <div
+          class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-BIRTHDATE-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.hireDate }}</p>
+        </div>
+      </div>
+      <div class="sm:col-6 md:col-6 lg:col-4">
+        <div
+          class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-ENTER-CODE-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.userid }}</p>
+        </div>
+      </div>
+      <div class="sm:col-6 md:col-6 lg:col-4">
+        <div
+          class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-ID-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.usrno }}</p>
+        </div>
+      </div>
+      <div class="sm:col-6 md:col-6 lg:col-4">
+        <div
+          class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-GENDER-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.userType }}</p>
+        </div>
+      </div>
+      <div class="sm:col-6 md:col-6 lg:col-4">
+        <div
+          class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-HIRE-DATE-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.hireDate }}</p>
+        </div>
+      </div>
+      <div class="sm:col-6 md:col-6 lg:col-4">
+        <div
+          class="card p-2 border-gray-200 flex flex-row justify-content-between align-items-center"
+        >
+          <p class="text-base font-bold m-0">
+            {{ messageTranslationPrefix + 'USER-EMAIL-TEXT' | translate }}
+          </p>
+          <p class="text-base font-normal m-0">{{ userDetails?.email }}</p>
+        </div>
+      </div>
+    </div>
+    <!-- second card in row -->
+    <div class="card shadow-1 p-2 col-12 mt-5 grid p-fluid">
+      <div class="lg:col-4 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-percentage text-blue-700"
+              styleClass="bg-blue-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'SUBMITTED_APPS-TEXT' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-sm font-bold m-0">
+              {{ messageTranslationPrefix + 'SUBMITTED_APPS-COUNT-TEXT' | translate }}
+            </p>
+            <p class="text-sm font-normal m-0">
+              {{ userDetails?.requestCreatedNo ?? 0 }}
+            </p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'SUBMITTED_APPS-VALUE-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ userDetails?.requestCreatedAmt ?? 0 | number }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="lg:col-4 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-ban text-orange-700"
+              styleClass="bg-orange-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'REJECTED-APPS-TEXT' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'REJECTED-APPS-COUNT-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ userDetails?.requestRejectedNo ?? 0 }}
+            </p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'REJECTED-APPS-VALUE-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ userDetails?.requestRejectedAmt ?? 0 | number }}
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="lg:col-3 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-check text-green-700"
+              styleClass="bg-green-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'APPS-REJECTED-TEXT' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'APPS-REJECTED-COUNT-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">{{ 552 }}</p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'APPS-REJECTED-VALUE-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">{{ 844552 | number }}</p>
+          </div>
+        </div>
+      </div> -->
+      <div class="lg:col-4 md:col-6 sm:col-12">
+        <div class="card p-3 border-gray-400">
+          <div class="flex flex-row justify-content-start align-items-center">
+            <p-avatar
+              icon="pi pi-check text-green-700"
+              styleClass="bg-green-200 mx-2"
+              shape="circle"
+            ></p-avatar>
+            <p class="m-0 font-bold text-base">
+              {{ messageTranslationPrefix + 'APPS-APPROVED-TEXT' | translate }}
+            </p>
+          </div>
+          <div
+            class="mt-2 py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'APPS-APPROVED-COUNT-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ userDetails?.requestApprovedNo ?? 0 }}
+            </p>
+          </div>
+          <div
+            class="py-2 px-1 flex flex-row justify-content-between align-items-center border-transparent"
+          >
+            <p class="text-base font-bold m-0">
+              {{ messageTranslationPrefix + 'APPS-APPROVED-VALUE-TEXT' | translate }}
+            </p>
+            <p class="text-base font-normal m-0">
+              {{ userDetails?.requestApprovedAmt ?? 0 | number }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- percent circle footer -->
+  <div class="col-12 grid p-fluid p-0">
+    <div class="col-4">
+      <div
+        class="card shadow-1 flex flex-column justify-content-center align-items-center"
+      >
+        <circle-progress
+          [percent]="userDetails?.portfolioPaymentRate ?? 0"
+          [radius]="100"
+          [space]="5"
+          [outerStrokeWidth]="10"
+          [innerStrokeWidth]="5"
+          [outerStrokeColor]="'#78C000'"
+          [innerStrokeColor]="'#C7E596'"
+          [animation]="true"
+          [animationDuration]="300"
+          [maxPercent]="100"
+        ></circle-progress>
+        <h2 class="font-semibold md:text-2xl sm:text-base m-0 text-green-700">
+          {{ messageTranslationPrefix + 'PORTFOLIO-RATEOUT-TEXT' | translate }}
+        </h2>
+      </div>
+    </div>
+    <div class="col-4">
+      <div
+        class="card shadow-1 flex flex-column justify-content-center align-items-center"
+      >
+        <circle-progress
+          [percent]="userDetails?.monthlyPaymentRate ?? 0"
+          [radius]="100"
+          [space]="5"
+          [outerStrokeWidth]="10"
+          [innerStrokeWidth]="5"
+          [outerStrokeColor]="'#0D3C61'"
+          [innerStrokeColor]="'#4BAAF5'"
+          [animation]="true"
+          [animationDuration]="300"
+          [maxPercent]="100"
+        ></circle-progress>
+        <h2 class="font-semibold md:text-2xl sm:text-base m-0 text-blue-700">
+          {{ messageTranslationPrefix + 'MONTHLY-PAYMENT-TEXT' | translate }}
+        </h2>
+      </div>
+    </div>
+    <div class="col-4">
+      <div
+        class="card shadow-1 flex flex-column justify-content-center align-items-center"
+      >
+        <circle-progress
+          [percent]="userDetails?.riskRate ?? 0"
+          [radius]="100"
+          [space]="5"
+          [outerStrokeWidth]="10"
+          [innerStrokeWidth]="5"
+          [outerStrokeColor]="'#801136'"
+          [innerStrokeColor]="'#F69EBC'"
+          [animation]="true"
+          [animationDuration]="300"
+          [maxPercent]="100"
+        ></circle-progress>
+        <h2 class="font-semibold md:text-2xl sm:text-base m-0 text-pink-700">
+          {{ messageTranslationPrefix + 'RISK--RATIO-TEXT' | translate }}
+        </h2>
+      </div>
+    </div>
+    <div class="col-12 role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'BACK-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+        (click)="back()"
+      ></button>
+    </div>
+  </div>
+</section>

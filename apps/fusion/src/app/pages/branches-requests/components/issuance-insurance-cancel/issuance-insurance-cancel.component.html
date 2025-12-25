@@ -1,0 +1,293 @@
+<section class="banks-add-edit-wrapper">
+    <form [formGroup]="cancelPaymentForm" class="mt-3">
+        <p-card styleClass="shadow-2 mb-5">
+            <p-header>
+                <div
+                    class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom">
+                    <div class="header-side">
+                        <p class="m-0 text-2xl font-bold">
+                            {{ messageTranslationPrefix + 'INSURANCE-CANCEL-TITLE' | translate }}
+                        </p>
+                    </div>
+                </div>
+            </p-header>
+            <div class="p-fluid grid">
+                <div class="sm:col-12 md:col-4 field">
+                    <label for="custId">{{
+                      messageTranslationPrefix + 'ID-NUMBER-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="custId"
+                      type="text"
+                      placeholder="{{ messageTranslationPrefix + 'ID-NUMBER-ITEM' | translate }}"
+                      formControlName="custId"
+                      (change)="getCustomerId()"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="cancelPaymentForm"
+                      [controlName]="'custId'"
+                      [validationErrorList]="['required', 'notValidNationalId']"
+                    ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-4 field" *ngIf="!isViewMode">
+                    <label for="seq">{{
+                      messageTranslationPrefix + 'SERVICEID-COLLECTED-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="serviceId"
+                      [options]="serviceslist"
+                      formControlName="serviceId"
+                      placeholder="{{
+                        messageTranslationPrefix + 'SERVICEID-COLLECTED-ITEM' | translate
+                      }}"
+                      
+                      optionLabel="serviceId"
+                      optionValue="serviceId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                      (onChange)="getSingleInsurance($event)"
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="cancelPaymentForm"
+                      [controlName]="'serviceId'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field" *ngIf="isViewMode">
+                    <label for="service">{{
+                      messageTranslationPrefix + 'SERVICEID-COLLECTED-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="service"
+                      id="service"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'SERVICEID-COLLECTED-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="custName">{{
+                      messageTranslationPrefix + 'USER-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="custName"
+                      id="custName"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'USER-NAME-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="nameAr">{{
+                      messageTranslationPrefix + 'PRODUCT-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="nameAr"
+                      id="nameAr"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PRODUCT-NAME-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="totalInsAmount">{{
+                      messageTranslationPrefix + 'TOTAL-AMOUNT-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="totalInsAmount"
+                      id="totalInsAmount"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TOTAL-AMOUNT-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="noOfDocs">{{
+                      messageTranslationPrefix + 'INSURANCE-TOTAL-NUMBER' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="noOfDocs"
+                      id="noOfDocs"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'INSURANCE-TOTAL-NUMBER' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="custAddress">{{
+                      messageTranslationPrefix + 'CUSTOMER-ADDRESS-TEXT' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="custAddress"
+                      id="custAddress"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CUSTOMER-ADDRESS-TEXT' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="custMobileNo">{{
+                      messageTranslationPrefix + 'CUSTOMER-NUMBER-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="custMobileNo"
+                      id="custMobileNo"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CUSTOMER-NUMBER-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+                  <div class="sm:col-12 md:col-4 field" *ngIf="isViewMode">
+                    <label for="userName">{{
+                      messageTranslationPrefix + 'TELLER-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="userName"
+                      id="userName"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TELLER-NAME-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+
+                  <div class="sm:col-12 md:col-4 field" *ngIf="isViewMode">
+                    <label for="branchName">{{
+                      messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      class="p-disabled-custom"
+                      formControlName="branchName"
+                      id="branchName"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate
+                      }}"
+                    />
+                  </div>
+            </div>
+        </p-card>
+        <p-card styleClass="shadow-2 mb-5">
+            <p-header>
+                <div
+                    class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom">
+                    <div class="header-side">
+                        <p class="m-0 text-2xl font-bold">
+                            {{ messageTranslationPrefix + 'DOCUMENTS-ITEM' | translate }}
+                        </p>
+                    </div>
+                </div>
+            </p-header>
+            <div class="p-fluid grid w-full">
+                <micro-finance-upload-component
+                  *ngIf="!isViewMode"
+                  [parentForm]="cancelPaymentForm"
+                  formArrayName="documents"
+                  [messageTranslationPrefix]="messageTranslationPrefix"
+                  (fileUpload)="handleFileUpload($event)"
+                  class="w-full"
+                ></micro-finance-upload-component>
+                <ng-container *ngIf="isViewMode">
+                  <ng-container *ngFor="let file of files; let idx = index">
+                    <div class="p-fluid grid">
+                      <div class="sm:col-12 md:col-12 field">
+                        <label for="notes">{{
+                          messageTranslationPrefix + 'NOTES-TEXT' | translate
+                        }}</label>
+                        <input
+                          pInputText
+                          id="notes"
+                          type="text"
+                          placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+                          [value]="file.notes"
+                          disabled
+                        />
+                        <div class="icons-wrapper mt-5">
+                          <button
+                            pButton
+                            pRipple
+                            type="button"
+                            [label]="commonMessages + 'DOWNLOAD-DOC' | translate"
+                            class="p-button-raised p-button p-button-raised-custom"
+                            (click)="downloadServiceDocument(file)"
+                          >
+                            <i class="pi pi-download text-xl m-4"></i>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </div>
+
+        </p-card>
+        <div
+        class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+      <ng-container *ngIf="isViewMode">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CONFIRM-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-1 p-button-raised-custom"
+          (click)="confirm()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'REJECT-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-1 p-button-raised-custom"
+          (click)="reject()"
+        ></button>
+      </ng-container>
+        <button
+          *ngIf="!isViewMode"
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+          (click)="save()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+          (click)="closeDialog()"
+        ></button>
+      </div>
+    </form>
+</section>
+            

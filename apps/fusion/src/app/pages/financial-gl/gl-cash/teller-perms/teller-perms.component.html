@@ -1,0 +1,203 @@
+<section class="p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+  <p-card styleClass="shadow-2 mb-5">
+    <p-header>
+      <div
+        class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+      >
+        <div class="header-side">
+          <p class="m-0 text-2xl font-bold">
+            {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+          </p>
+        </div>
+      </div>
+    </p-header>
+      <form [formGroup]="tellerPermForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="brCode">{{
+              messageTranslationPrefix + 'GL-CASH-BRANCH-TEXT' | translate
+            }}</label>
+             <input
+             id="boxType"
+             pInputText
+             type="text"
+             [value]="brName"
+             placeholder="{{
+               messageTranslationPrefix + 'GL-CASH-BRANCH-TEXT' | translate
+             }}"
+             appendTo="body"
+             appRtl
+             disabled
+           />
+            <lib-form-validation-error
+              [formInstance]="tellerPermForm"
+              [controlName]="'brCode'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="boxName">{{
+              messageTranslationPrefix + 'GL-CASH-BOX-NAME-TEXT' | translate
+            }}</label>
+            <input
+              id="boxName"
+              pInputText
+              type="text"
+              [value]="boxName"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-BOX-NAME-TEXT' | translate
+              }}"
+              appendTo="body"
+              appRtl
+              disabled
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="usrName">{{
+              messageTranslationPrefix + 'GL-CASH-USER-NAME-TEXT' | translate
+            }}</label>
+            <input
+              id="usrName"
+              pInputText
+              type="text"
+              [value]="usrName"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-USER-NAME-TEXT' | translate
+              }}"
+              appendTo="body"
+              appRtl
+              disabled
+            />
+            <lib-form-validation-error
+              [formInstance]="tellerPermForm"
+              [controlName]="'usrNo'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="disbursementRole">{{
+              messageTranslationPrefix + 'GL-CASH-DISBURSEMENT-ROLE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="disbursementRole"
+              [options]="yesNoLookup"
+              formControlName="disbursementRole"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-DISBURSEMENT-ROLE-TEXT' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="code"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="tellerPermForm"
+              [controlName]="'disbursementRole'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="earlyPayRole">{{
+              messageTranslationPrefix + 'GL-CASH-EARLY-PAY-ROLE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="earlyPayRole"
+              [options]="yesNoLookup"
+              formControlName="earlyPayRole"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-EARLY-PAY-ROLE-TEXT' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="code"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="tellerPermForm"
+              [controlName]="'earlyPayRole'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="maxPayAmt">{{
+              messageTranslationPrefix + 'GL-CASH-MAX-PAY-AMT-TEXT' | translate
+            }}</label>
+            <input
+              id="maxPayAmt"
+              pInputText
+              type="number"
+              formControlName="maxPayAmt"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-MAX-PAY-AMT-TEXT' | translate
+              }}"
+              appendTo="body"
+              appRtl
+            />
+            <lib-form-validation-error
+              [formInstance]="tellerPermForm"
+              [controlName]="'maxPayAmt'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="allBranchesUpdate">{{
+              messageTranslationPrefix + 'GL-CASH-ALL-BRANCH-UPDATE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="allBranchesUpdate"
+              [options]="yesNoLookup"
+              formControlName="allBranchesUpdate"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-ALL-BRANCH-UPDATE-TEXT' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="code"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="tellerPermForm"
+              [controlName]="'allBranchesUpdate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          
+        </div>
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <ng-container *ngIf="isEditMode !== 'VIEW'">
+            <button
+              pButton
+              pRipple            
+              type="button"
+              [label]="
+                isEditMode === 'INSERT'
+                  ? (commonMessages + 'SAVE-TEXT' | translate)
+                  : (commonMessages + 'EDIT-TEXT' | translate)
+              "
+              class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+              (click)="save()"
+              
+            ></button>
+          </ng-container>
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+            (click)="closeDialog()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

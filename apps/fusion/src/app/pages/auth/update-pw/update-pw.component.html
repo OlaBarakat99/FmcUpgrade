@@ -1,0 +1,104 @@
+<section class="update-password-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="updatePwForm">
+        <div class="update-passowrd-content p-2 my-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="userCode">{{
+                messageTranslationPrefix + 'USER-CODE' | translate
+              }}</label>
+              <p-dropdown
+                [options]="usersList"
+                placeholder="{{ messageTranslationPrefix + 'USER-CODE' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+                optionValue="usrno"
+                [showClear]="false"
+                [filter]="true"
+                styleClass="p-dropdown-custom"
+                formControlName="userCode"
+                appendTo="body"
+                appRtl
+              >
+              </p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="updatePwForm"
+                [controlName]="'userCode'"
+                [validationErrorList]="['required']"
+              >
+              </lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="updatePassword">{{
+                messageTranslationPrefix + 'USER-NEW-PASSWORD' | translate
+              }}</label>
+              <p-password
+                appRtl
+                id="updatePassword"
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full"
+                class="w-full passwrod"
+                formControlName="updatePassword"
+                (ngModelChange)="changePw()"
+              >
+              </p-password>
+              <lib-form-validation-error
+                [formInstance]="updatePwForm"
+                [controlName]="'updatePassword'"
+                [validationErrorList]="['required', 'startWithSpace', 'notMatchPass','notPassword']"
+              >
+              </lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="userCode">{{
+                messageTranslationPrefix + 'USER-CONFIRM-PASSWORD' | translate
+              }}</label>
+              <p-password
+                appRtl
+                id="confirmPassword"
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full"
+                class="w-full passwrod"
+                formControlName="confirmPassword"
+                (ngModelChange)="changePw()"
+              >
+              </p-password>
+              <lib-form-validation-error
+                [formInstance]="updatePwForm"
+                [controlName]="'confirmPassword'"
+                [validationErrorList]="['required', 'startWithSpace', 'notMatchPass', 'notPassword']"
+              >
+              </lib-form-validation-error>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="update-password-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'SAVE-TEXT' | translate"
+            class="p-button-raised-custom p-button-raised mx-1 md:w-2 sm:w-full"
+            (click)="save()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

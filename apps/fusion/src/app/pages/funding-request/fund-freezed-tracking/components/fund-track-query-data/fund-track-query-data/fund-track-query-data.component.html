@@ -1,0 +1,176 @@
+<section class="fund-track-page-wrapper relative">
+  <div class="grid">
+    <div class="col-12 my-3">
+      <p-card
+        [header]="messageTranslationPrefix + 'FUND-DETAILS-INFO-TEXT' | translate"
+        styleClass="shadow-3 bg-gray-100"
+      >
+        <div class="grid p-fluid" *ngIf="timelineData">
+          <div class="md:col-4 sm:col-12 field">
+            <label for="fundSourceId">{{
+              messageTranslationPrefix + 'CUSTOMER-NAME' | translate
+            }}</label>
+            <input type="text" pInputText [(ngModel)]="timelineData.custName" disabled />
+          </div>
+          <div class="md:col-4 sm:col-12 field">
+            <label for="fundSourceId">{{
+              messageTranslationPrefix + 'WORKFLOW-NAME' | translate
+            }}</label>
+            <input type="text" pInputText [(ngModel)]="timelineData.wfNameAr" disabled />
+          </div>
+          <div class="md:col-4 sm:col-12 field">
+            <label for="fundSourceId">{{
+              messageTranslationPrefix + 'CURRENT-STAGE' | translate
+            }}</label>
+            <input
+              type="text"
+              pInputText
+              [(ngModel)]="timelineData.currentStageNameAr"
+              disabled
+            />
+          </div>
+        </div>
+      </p-card>
+    </div>
+    <!-- timeline design -->
+    <div class="col-12">
+      <div class="card shadow-4 bg-gray-100">
+        <h5 class="m-0 text-center text-2xl font-bold">
+          {{ messageTranslationPrefix + 'REQUEST-FLOW-TEXT' | translate }}
+        </h5>
+        <p-divider styleClass="bg-blue-700"></p-divider>
+        <!-- ttimeline loop -->
+        <ng-container *ngIf="timelineData && timelineData.wfReviews">
+          <p-timeline
+            [value]="timelineData.wfReviews"
+            align="alternate"
+            styleClass="customized-timeline"
+            class="p-8"
+          >
+            <ng-template pTemplate="marker" let-event>
+              <span>
+                <img src="assets/Icons/complete-step.png" />
+              </span>
+            </ng-template>
+            <ng-template pTemplate="content" let-event>
+              <div class="card p-0 border-1 border-noround shadow-2">
+                <div class="mb-2 px-2 py-3 border-round-sm bg-primary-900">
+                  <p
+                    class="m-0 text-base flex flex-row justify-content-start font-bold text-white"
+                  >
+                    {{ currentLanguage === 'ar' ? event.nameAr : event.nameEn }}
+                  </p>
+                </div>
+                <div class="flex flex-column">
+                  <div class="grid">
+                    <div class="col-12 m-2">
+                      <p
+                        class="flex flex-row"
+                        [ngStyle]="{ color: event.action ? '#5FEF2C' : '#EF562C' }"
+                      >
+                        <i
+                          class="mx-2 flex flex-row justify-content-center align-items-center pi pi-check text-sm"
+                        ></i>
+                        {{
+                          currentLanguage === 'ar'
+                            ? event.actionNameAr !== 'null'
+                              ? event.actionNameAr
+                              : '-----'
+                            : event.actionNameEn !== 'null'
+                            ? event.actionNameEn
+                            : '-----'
+                        }}
+                      </p>
+                      <div class="flex flex-row">
+                        <h5 class="m-0 text-lg text-blue-700 font-semibold">
+                          {{ event.usrNo }}
+                        </h5>
+                        <span
+                          class="mx-1 flex flex-row justify-content-center text-blue-700 text-lg"
+                        >
+                          -
+                        </span>
+                        <h5 class="m-0 text-lg text-blue-700 font-semibold">
+                          {{
+                            currentLanguage === 'ar'
+                              ? event.userNameAr !== 'null'
+                                ? event.userNameAr
+                                : '-----'
+                              : event.userNameEn !== 'null'
+                              ? event.userNameEn
+                              : '-----'
+                          }}
+                        </h5>
+                        <span
+                          class="mx-1 flex flex-row justify-content-center text-blue-700 text-lg"
+                        >
+                          -
+                        </span>
+                        <h5 class="m-0 text-lg text-blue-700 font-semibold">
+                          {{
+                            currentLanguage === 'ar'
+                              ? event.roleNameAr !== 'null'
+                                ? event.roleNameAr
+                                : '-----'
+                              : event.roleNameEn !== 'null'
+                              ? event.roleNameEn
+                              : '-----'
+                          }}
+                        </h5>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <p
+                      class="flex flex-row text-blue-700 p-5 m-0 border-round-md"
+                      style="background-color: #edf1ff"
+                    >
+                      {{ event.comments !== 'null' ? event.comments : '-----' }}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </ng-template>
+
+            <ng-template pTemplate="opposite" let-event>
+              <div
+                class="mt-4 flex flex-column justify-content-center align-items-center"
+              >
+                <div class="mt-2 mb-3 flex flex-row">
+                  <h6 class="m-0 text-500 inline-block">
+                    <span class="mx-1 text-blue-700 text-lg"> من </span>
+                    {{ event.startDate }}
+                  </h6>
+                  <span class="mx-3 font-bold"></span>
+                  <h6 class="m-0 text-500 inline-block">
+                    <span class="mx-1 text-blue-700 text-lg"> الي </span>
+                    {{ event.finisghDate }}
+                  </h6>
+                </div>
+                <!-- <div
+                  class="col-4 text-500 border-round-md flex flex-row"
+                  style="background-color: rgba(239, 86, 44, 0.16)"
+                >
+                  <span class="mx-2 text-base" style="color: #ef562c"> المده </span>
+                  {{ event.periodMinutes | toHoursAndMinutes }}
+                </div> -->
+              </div>
+            </ng-template>
+          </p-timeline>
+        </ng-container>
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'BACK-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2"
+            (click)="closeDialog()"
+          ></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

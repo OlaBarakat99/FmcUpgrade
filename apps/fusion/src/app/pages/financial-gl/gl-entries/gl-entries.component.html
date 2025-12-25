@@ -1,0 +1,417 @@
+<section class="gl-entries-wrapper">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <form [formGroup]="glEntriesForm" class="mt-3">
+      <p-accordion
+        styleClass="p-accordion-custom"
+        expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+        collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+        [activeIndex]="0"
+        appRtl
+      >
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'DAILY-ENTRIES-TAB-TEXT' | translate"
+          [(selected)]="activeState[0]"
+        >
+          <div class="p-fluid grid" formGroupName="applyRestrictionRequest">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="narCode">{{
+                messageTranslationPrefix + 'NAR-CODE-DESCRIPTION-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="narCode"
+                [options]="narCodeList"
+                formControlName="narCode"
+                placeholder="{{
+                  messageTranslationPrefix + 'NAR-CODE-DESCRIPTION-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                styleClass="p-dropdown-custom"
+                appendTo="body"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="glEntriesForm"
+                [controlName]="'applyRestrictionRequest.narCode'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="refDate">{{
+                messageTranslationPrefix + 'REF-DATE-ITEM' | translate
+              }}</label>
+              <p-calendar
+                placeholder="{{ messageTranslationPrefix + 'REF-DATE-ITEM' | translate }}"
+                [showIcon]="true"
+                dateFormat="dd/mm/yy"
+                class="p-input-calendar-custom"
+                formControlName="refDate"
+                appRtl
+              ></p-calendar>
+              <lib-form-validation-error
+                [formInstance]="glEntriesForm"
+                [controlName]="'applyRestrictionRequest.refDate'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="refNo">{{
+                messageTranslationPrefix + 'REF-NUMBER-ITEM' | translate
+              }}</label>
+              <p-inputNumber
+                [useGrouping]="false"
+                inputId="refNo"
+                [min]="0"
+                placeholder="{{
+                  messageTranslationPrefix + 'REF-NUMBER-ITEM' | translate
+                }}"
+                formControlName="refNo"
+              ></p-inputNumber>
+              <lib-form-validation-error
+                [formInstance]="glEntriesForm"
+                [controlName]="'applyRestrictionRequest.refNo'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-12 field">
+              <label for="remarks">{{
+                messageTranslationPrefix + 'REMARKS-ITEM' | translate
+              }}</label>
+              <textarea
+                [rows]="3"
+                pInputTextarea
+                [autoResize]="true"
+                id="remarks"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'REMARKS-ITEM' | translate }}"
+                formControlName="remarks"
+              ></textarea>
+              <lib-form-validation-error
+                [formInstance]="glEntriesForm"
+                [controlName]="'applyRestrictionRequest.remarks'"
+                [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-12 field" (click)="spanClicked()">
+              <label for="remarks">{{
+                messageTranslationPrefix + 'EXCEL-FILE' | translate
+              }}</label>
+              <span
+                class="mx-3"
+                pTooltip="{{ messageTranslationPrefix + 'DOC-UPLOAD-FILE' | translate }}"
+                tooltipPosition="top"
+              >
+                <i class="pi pi-upload text-primary text-xl"></i>
+                <input
+                  type="file"
+                  id="uploadDocFile"
+                  class="hidden"
+                  (change)="onUploadCompanyFileChange($event)"
+                  accept=".xlsx"
+                  #uploadFileItem
+                />
+              </span>
+            </div>
+          </div>
+        </p-accordionTab>
+
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'ENTRIES-TAB-TEXT' | translate"
+          [(selected)]="activeState[1]"
+        >
+          <div class="p-fluid grid">
+            <ng-container formArrayName="restrictionRequestList">
+              <ng-container
+                *ngFor="
+                  let paramItem of getRestrictionRequestArray().controls;
+                  let i = index
+                "
+              >
+                <ng-container [formGroupName]="i">
+                  <div class="sm:col-6 md:col-3 field">
+                    <label for="brCode">{{
+                      messageTranslationPrefix + 'BRANCH-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="brCode"
+                      [options]="branchesList"
+                      formControlName="brCode"
+                      placeholder="{{
+                        messageTranslationPrefix + 'BRANCH-ITEM' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="brcode"
+                      appendTo="body"
+                      [showClear]="false"
+                      [filter]="true"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'brCode'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-3 field">
+                    <label for="glNo">{{
+                      messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="glNo"
+                      [options]="glNumberList"
+                      formControlName="glNo"
+                      placeholder="{{
+                        messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="glNo"
+                      [showClear]="false"
+                      [filter]="true"
+                      styleClass="p-dropdown-custom"
+                      appendTo="body"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'glNo'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-3 field">
+                    <label for="subGl">{{
+                      messageTranslationPrefix + 'SUBGL-NUMBER-ITEM' | translate
+                    }}</label>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      inputId="subGl"
+                      [min]="0"
+                      placeholder="{{
+                        messageTranslationPrefix + 'SUBGL-NUMBER-ITEM' | translate
+                      }}"
+                      formControlName="subGl"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'subGl'"
+                      [validationErrorList]="['required', 'notNumber']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-3 field">
+                    <label for="curCode">{{
+                      messageTranslationPrefix + 'CURRENCY-CODE-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="curCode"
+                      [options]="currencyList"
+                      formControlName="curCode"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CURRENCY-CODE-ITEM' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="curcode"
+                      appendTo="body"
+                      [showClear]="false"
+                      [filter]="true"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'curCode'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-3 field">
+                    <label for="drCr">{{
+                      messageTranslationPrefix + 'TRANSACTION-TYPE-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="drCr"
+                      [options]="TransactionTypeList"
+                      formControlName="drCr"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TRANSACTION-TYPE-ITEM' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      appendTo="body"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'drCr'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-3 field">
+                    <label for="amt">{{
+                      messageTranslationPrefix + 'AMOUNT-ITEM' | translate
+                    }}</label>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      mode="decimal"
+                      [minFractionDigits]="2"
+                      [maxFractionDigits]="2"
+                      inputId="amt"
+                      [min]="0"
+                      placeholder="{{
+                        messageTranslationPrefix + 'AMOUNT-ITEM' | translate
+                      }}"
+                      formControlName="amt"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'amt'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-2 field">
+                    <label for="amtLe">{{
+                      messageTranslationPrefix + 'AMOUNT-LOCAL-ITEM' | translate
+                    }}</label>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      inputId="amtLe"
+                      [min]="0"
+                      placeholder="{{
+                        messageTranslationPrefix + 'AMOUNT-LOCAL-ITEM' | translate
+                      }}"
+                      formControlName="amtLe"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'amtLe'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-6 md:col-2 field">
+                    <label for="serviceId">{{
+                      messageTranslationPrefix + 'SERVICE-ID-ITEM' | translate
+                    }}</label>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      inputId="serviceId"
+                      [min]="0"
+                      placeholder="{{
+                        messageTranslationPrefix + 'SERVICE-ID-ITEM' | translate
+                      }}"
+                      formControlName="serviceId"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="glEntriesForm"
+                      [formArrayInstance]="'restrictionRequestList'"
+                      [formControlIndex]="i"
+                      [controlName]="'serviceId'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+
+                  <div class="sm:col-3 md:col-2 align-self-center">
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-plus"
+                      class="p-button-rounded mx-1 p-button-info p-button-sm"
+                      (click)="addRestrictionRequestArrayItem()"
+                    ></button>
+                    <button
+                      *ngIf="getRestrictionRequestArray().length > 1"
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-minus"
+                      class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                      (click)="removeRestrictionRequestArrayItem(i)"
+                    ></button>
+                  </div>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </div>
+        </p-accordionTab>
+      </p-accordion>
+      <p-card styleClass="shadow-2 my-5">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-3 field">
+            <label for="totalDrAmount">{{
+              messageTranslationPrefix + 'TOTAL-DR-AMOUNT' | translate
+            }}</label>
+            <input type="text" id="totalDrAmount" pInputText [value]="totalDr" disabled />
+          </div>
+
+          <div class="sm:col-12 md:col-3 field">
+            <label for="totalAmount">{{
+              messageTranslationPrefix + 'TOTAL-DR-LOCLA-AMOUNT' | translate
+            }}</label>
+            <input
+              type="text"
+              id="totalDrLocalAmount"
+              pInputText
+              [value]="totalDr"
+              disabled
+            />
+          </div>
+
+          <div class="sm:col-12 md:col-3 field">
+            <label for="totalAmount">{{
+              messageTranslationPrefix + 'TOTAL-CR-AMOUNT' | translate
+            }}</label>
+            <input
+              type="text"
+              id="totalDrLocalAmount"
+              pInputText
+              [value]="totalCr"
+              disabled
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="totalAmount">{{
+              messageTranslationPrefix + 'TOTAL-CR-LOCLA-AMOUNT' | translate
+            }}</label>
+            <input
+              type="text"
+              id="totalDrLocalAmount"
+              pInputText
+              [value]="totalCr"
+              disabled
+            />
+          </div>
+        </div>
+      </p-card>
+      <div
+        class="expenses-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2"
+          [disabled]="this.disable"
+          (click)="save()"
+        ></button>
+      </div>
+    </form>
+  </div>
+</section>

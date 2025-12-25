@@ -1,0 +1,266 @@
+<section class="users-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <div class="flex">
+              <div class="col-4">
+                <div
+                  class="p-input-icon-left"
+                  [ngClass]="{
+                    'p-input-icon-right': currentLanguage === 'en',
+                    'p-input-icon-left': currentLanguage === 'ar'
+                  }"
+                >
+                  <i class="pi pi-search"></i>
+                  <input
+                    type="text"
+                    pInputText
+                    [(ngModel)]="userSearchParams.userId"
+                    placeholder="{{
+                      messageTranslationPrefix + 'SEARCH-USERID-TEXT' | translate
+                    }}"
+                    class="p-input-text-custom"
+                  />
+                </div>
+              </div>
+              <div class="col-4">
+                <div
+                  class="p-input-icon-left"
+                  [ngClass]="{
+                    'p-input-icon-right': currentLanguage === 'en',
+                    'p-input-icon-left': currentLanguage === 'ar'
+                  }"
+                >
+                  <i class="pi pi-search"></i>
+                  <input
+                    type="text"
+                    pInputText
+                    [(ngModel)]="userSearchParams.nameAr"
+                    placeholder="{{
+                      messageTranslationPrefix + 'SEARCH-NAMEAR-TEXT' | translate
+                    }}"
+                    class="p-input-text-custom"
+                  />
+                </div>
+              </div>
+              <div class="col-4">
+                <div
+                  class="p-input-icon-left"
+                  [ngClass]="{
+                    'p-input-icon-right': currentLanguage === 'en',
+                    'p-input-icon-left': currentLanguage === 'ar'
+                  }"
+                >
+                  <i class="pi pi-search"></i>
+                  <p-inputNumber
+                    inputId="fromAmtId"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="1"
+                    placeholder="{{
+                      messageTranslationPrefix + 'SEARCH-BRANCH-TEXT' | translate
+                    }}"
+                    [(ngModel)]="userSearchParams.brcode"
+                  ></p-inputNumber>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="action-side flex flex-row mx-2">
+            <button
+              pButton
+              icon="pi pi-search"
+              (click)="startSearch()"
+              [classList]="
+                currentLanguage === 'ar'
+                  ? 'p-button-sm p-button ml-1'
+                  : 'p-button-sm p-button mr-1'
+              "
+            ></button>
+            <p-splitButton
+              appRtl
+              [label]="commonMessages + 'ADD-TEXT' | translate"
+              [model]="headerItems"
+              class="p-splitbutton-custom"
+              (onClick)="addUser()"
+            >
+              <ng-template pTemplate="content">
+                <span
+                  class="ml-2 flex align-items-center font-bold"
+                  *ngxPermissionsOnly="['ADD']"
+                >
+                  <i class="pi pi-plus mx-1"></i>
+                </span>
+              </ng-template>
+            </p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            [paginator]="true"
+            #dt
+            [globalFilterFields]="[
+              'usrno',
+              'userId',
+              'nameAr',
+              'nameEn',
+              'branchNameAr',
+              'branchNameEn',
+              'blockedStausNameAr',
+              'blockedStausNameAr'
+            ]"
+            responsiveLayout="scroll"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="usrno">
+                  {{ messageTranslationPrefix + 'TABLE-CODE-TEXT' | translate }}
+                  <p-sortIcon field="usrno"></p-sortIcon>
+                </th>
+                <th pSortableColumn="userId">
+                  {{ messageTranslationPrefix + 'TABLE-USERID-TEXT' | translate }}
+                  <p-sortIcon field="userId"></p-sortIcon>
+                </th>
+                <th pSortableColumn="nameAr">
+                  {{ messageTranslationPrefix + 'TABLE-NAME-TEXT' | translate }}
+                  <p-sortIcon field="nameAr"></p-sortIcon>
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-BRANCH-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-STATUS-TEXT' | translate }}
+                </th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-index="rowIndex">
+              <tr>
+                <td>{{ data.usrno }}</td>
+                <td>{{ data.userId }}</td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.nameAr : data.nameEn }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.branchNameAr : data.branchNameEn }}
+                </td>
+                <td>
+                  <span
+                    [ngClass]="
+                      data.blocked === 'Y'
+                        ? 'customer-badge status-unqualified px-4'
+                        : 'customer-badge status-qualified px-4'
+                    "
+                  >
+                    {{
+                      currentLanguage === 'ar'
+                        ? data.blockedStausNameAr
+                        : data.blockedStausNameEn
+                    }}
+                  </span>
+                </td>
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"
+                  ></button>
+                  <p-menu
+                    #tableMenu
+                    [popup]="true"
+                    [model]="tableMenuActions"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+<ng-container *ngIf="transferUserDialog">
+  <p-dialog
+    [modal]="true"
+    [(visible)]="transferUserDialog"
+    [style]="{ width: '70vw' }"
+    [closable]="true"
+  >
+    <div class="p-fluid grid">
+      <div class="sm:col-6 md:col-6 field">
+        <label for="currentUser">{{
+          messageTranslationPrefix + 'TABLE-CODE-TEXT' | translate
+        }}</label>
+        <input
+          pInputText
+          id="currentUser"
+          type="text"
+          class="p-input-text-custom"
+          [disabled]="true"
+          [(ngModel)]="currentUser"
+          placeholder="{{ messageTranslationPrefix + 'TABLE-CODE-TEXT' | translate }}"
+        />
+      </div>
+      <div class="sm:col-6 md:col-6 field">
+        <label for="action">{{
+          messageTranslationPrefix + 'TABLE-BRANCH-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          id="action"
+          [options]="branchsList"
+          placeholder="{{ messageTranslationPrefix + 'TABLE-BRANCH-TEXT' | translate }}"
+          [(ngModel)]="tranferdBranch"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="brcode"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+      </div>
+    </div>
+    <div
+      class="customer-add-edit-footer p-2 flex flex-row justify-content-center align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'TRANSFER-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-100"
+        (click)="transferUser()"
+      ></button>
+    </div>
+  </p-dialog>
+</ng-container>
+
+<p-confirmDialog></p-confirmDialog>

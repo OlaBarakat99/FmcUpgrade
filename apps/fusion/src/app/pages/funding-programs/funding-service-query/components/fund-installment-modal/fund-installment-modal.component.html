@@ -1,0 +1,172 @@
+<div class="fund-installment-page-wrapper relative">
+  <div class="grid p-fluid p-0 m-0">
+    <div class="col-12 flex flex-row justify-content-between align-items-center my-2 p-0">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+      <p class="m-0 text-lg font-bold">
+        {{ messageTranslationPrefix + 'MENU-FUND-INSTALLMENT-DATA' | translate }}
+      </p>
+    </div>
+    <div class="col-12">
+      <p-table
+        #dt
+        [value]="tableData"
+        [rows]="pageSize"
+        class="p-datatable-striped p-datatable-custom"
+        responsiveLayout="scroll"
+        [paginator]="true"
+        [totalRecords]="rowTotalCount"
+        [rowsPerPageOptions]="rowsPerPage"
+        dataKey="installmentNo"
+        appRtl
+      >
+        <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="serviceId">
+              <p-sortIcon field="serviceId"></p-sortIcon>
+              {{ messageTranslationPrefix + 'FUND-INST-CODE' | translate }}
+            </th>
+            <th pSortableColumn="installmentDate">
+              <p-sortIcon field="installmentDate"></p-sortIcon>
+              {{ messageTranslationPrefix + 'FUND-INST-DATE' | translate }}
+            </th>
+            <th pSortableColumn="installmentAmount">
+              <p-sortIcon field="installmentAmount"></p-sortIcon>
+              {{ messageTranslationPrefix + 'FUND-INST-AMOUNT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-INST-PAIED-AMOUNT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-INST-PAY-DATE' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-INST-DELAY-DAYS' | translate }}
+            </th>
+
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data let-idx="rowIndex" let-expanded="expanded">
+          <tr>
+            <td>{{ data?.installmentNo }}</td>
+            <td>{{ data?.installmentDate }}</td>
+            <td>{{ data?.installmentAmount | number : '2.2-4' }}</td>
+            <td>{{ data?.installmentPayedAmount }}</td>
+            <td>{{ data?.installmentPayedDate }}</td>
+            <td>{{ data?.noOfDaysLate }}</td>
+            <td>
+              <button
+                type="button"
+                pButton
+                pRipple
+                [pRowToggler]="data"
+                class="p-button-text p-button-rounded p-button-plain"
+                [icon]="
+                  expanded
+                    ? 'pi pi-angle-up text-2xl text-primary'
+                    : 'pi pi-angle-down text-2xl text-primary'
+                "
+              ></button>
+            </td>
+          </tr>
+        </ng-template>
+        <!-- start epanded row-->
+        <ng-template pTemplate="rowexpansion" let-data let-nestIdx="rowIndex">
+          <tr>
+            <td colspan="8">
+              <div class="p-3">
+                <p-table
+                  [value]="tableData[nestIdx].details"
+                  [dataKey]="tableData[nestIdx].installmentNo"
+                >
+                  <ng-template pTemplate="header">
+                    <tr>
+                      <th>
+                        {{ messageTranslationPrefix + 'FUND-INST-LOAN-TYPE' | translate }}
+                      </th>
+                      <th>
+                        {{ messageTranslationPrefix + 'FUND-INST-LOAD-AMT' | translate }}
+                      </th>
+                      <th>
+                        {{
+                          messageTranslationPrefix + 'FUND-INST-LOAD-PAIED' | translate
+                        }}
+                      </th>
+                      <th>
+                        {{ messageTranslationPrefix + 'FUND-WAIVING-AMT' | translate }}
+                      </th>
+                      <th>
+                        {{ messageTranslationPrefix + 'FUND-INST-PAY-DATE' | translate }}
+                      </th>
+                      <th>
+                        {{ messageTranslationPrefix + 'FUND-RECIEVE-DATE' | translate }}
+                      </th>
+                      <th></th>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="body" let-install>
+                    <tr>
+                      <td>
+                        {{
+                          currentLanguage === 'ar'
+                            ? install?.kstTypeNameAr
+                            : install?.kstTypeNameEn
+                        }}
+                      </td>
+                      <td>{{ install?.installmentAmount }}</td>
+                      <td>{{ install?.installmentPayedAmount }}</td>
+                      <td>{{ install?.waivingAmt }}</td>
+                      <td>{{ install?.installmentPayedDate }}</td>
+                      <td>{{ install?.advancedPaymentDate }}</td>
+                      <td></td>
+                    </tr>
+                  </ng-template>
+                  <ng-template pTemplate="emptymessage">
+                    <tr>
+                      <td colspan="100%" class="text-center">
+                        <ng-container *ngIf="tableData && tableData.length <= 0">
+                          <app-table-not-data-found></app-table-not-data-found>
+                        </ng-container>
+                      </td>
+                    </tr>
+                  </ng-template>
+                </p-table>
+              </div>
+            </td>
+          </tr>
+        </ng-template>
+        <!-- end epanded row-->
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%" class="text-center">
+              <ng-container *ngIf="tableData && tableData.length <= 0">
+                <app-table-not-data-found></app-table-not-data-found>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <!-- footer goes here -->
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </div>
+</div>

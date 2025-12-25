@@ -1,0 +1,266 @@
+<section class="roles-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                #sh
+                (input)="dt.filterGlobal(sh.value, 'contains')"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+          <div class="action-side">
+            <p-splitButton
+              appRtl
+              [model]="headerItems"
+              class="p-splitbutton-custom"
+              (onClick)="addItem()"
+            >
+              <ng-template pTemplate="content">
+                <span
+                  class="ml-2 flex align-items-center font-bold"
+                  *ngxPermissionsOnly="['ADD']"
+                >
+                  <i class="pi pi-plus mx-1"></i>
+                </span> </ng-template
+            ></p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            #dt
+            [globalFilterFields]="[
+              'usrNo',
+              'usrNameAr',
+              'usrNameEn',
+              'newUserNameAr',
+              'newUserNameEn'
+            ]"
+            responsiveLayout="scroll"
+            class="p-datatable-striped p-datatable-custom"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-BRANCH-CODE-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-USER-NAME-TEXT' | translate }}
+                </th>
+                <th>
+                  {{
+                    messageTranslationPrefix + 'TABLE-SUBSTITUTE-USER-NAME-TEXT'
+                      | translate
+                  }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-START-DATE-TEXT' | translate }}
+                </th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.brNameAr : data.brNameEn }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.usrNameAr : data.usrNameEn }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.newUserNameAr : data.newUserNameEn }}
+                </td>
+                <td>{{ data?.startDate }}</td>
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"
+                  ></button>
+                  <p-menu
+                    #tableMenu
+                    [popup]="true"
+                    [model]="tableMenuActions"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+<form [formGroup]="substituteEmployeeForm" class="mt-3">
+  <p-dialog
+    [modal]="true"
+    [(visible)]="substituteEmployeeForm"
+    [style]="{ width: '80vw' }"
+    [closable]="false"
+    *ngIf="showAddDialog"
+  >
+    <div class="p-fluid grid">
+      <div class="sm:col-12 md:col-6 field">
+        <label for="brCode">{{
+          messageTranslationPrefix + 'TABLE-BRANCH-CODE-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          id="brCode"
+          [options]="branchesList"
+          formControlName="brCode"
+          placeholder="{{
+            messageTranslationPrefix + 'TABLE-BRANCH-CODE-TEXT' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="brcode"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+          (onChange)="changeBranch($event.value)"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="substituteEmployeeForm"
+          [controlName]="'brCode'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+    </div>
+    <div class="p-fluid grid">
+      <div class="sm:col-12 md:col-4 field">
+        <label for="usrNo">{{
+          messageTranslationPrefix + 'TABLE-USER-NAME-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          id="usrNo"
+          [options]="usersList"
+          formControlName="usrNo"
+          placeholder="{{
+            messageTranslationPrefix + 'TABLE-USER-NAME-TEXT' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+          optionValue="usrno"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+          (onChange)="changeUserName($event.value)"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="substituteEmployeeForm"
+          [controlName]="'usrNo'"
+          [validationErrorList]="['required', 'userNotMatch', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="newUserNo">{{
+          messageTranslationPrefix + 'TABLE-SUBSTITUTE-USER-NAME-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          id="newUserNo"
+          [options]="usersList"
+          formControlName="newUserNo"
+          placeholder="{{
+            messageTranslationPrefix + 'TABLE-SUBSTITUTE-USER-NAME-TEXT' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+          optionValue="usrno"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+          (onChange)="changeUserName($event.value)"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="substituteEmployeeForm"
+          [controlName]="'newUserNo'"
+          [validationErrorList]="['required', 'userNotMatch', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="startDate">{{
+          messageTranslationPrefix + 'TABLE-START-DATE-TEXT' | translate
+        }}</label>
+        <p-calendar
+          placeholder="{{
+            messageTranslationPrefix + 'TABLE-START-DATE-TEXT' | translate
+          }}"
+          [showIcon]="true"
+          dateFormat="dd/mm/yy"
+          class="p-input-calendar-custom"
+          formControlName="startDate"
+          appRtl
+        ></p-calendar>
+        <lib-form-validation-error
+          [formInstance]="substituteEmployeeForm"
+          [controlName]="'startDate'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+    </div>
+    <div
+      class="incentive-extra-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </p-dialog>
+</form>
+
+<p-confirmDialog></p-confirmDialog>

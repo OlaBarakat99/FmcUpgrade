@@ -1,0 +1,251 @@
+<section class="review-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                #sh
+                (input)="dt.filterGlobal(sh.value, 'contains')"
+                type="text"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+          <div class="action-side flex flex-row mx-2">
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-search"
+                class="p-button-raised p-button"
+                (click)="toggleSearchModal()"
+              ></button>
+              <div class="p-2" ></div>
+              <button
+               pButton
+                pRipple
+                type="button"
+                icon="pi pi-angle-down"
+                class="p-button-raised p-button"
+              (click)="toggleMenu($event)"
+            ></button>
+            <p-menu
+              #tableMenu
+              [popup]="true"
+              [model]="tableMenuActions"
+              styleClass="shadow-2"
+              appendTo="body"
+            >
+            </p-menu>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            #dt
+            [globalFilterFields]="[
+              'serviceId',
+              'operationTypeAr',
+              'operationTypeEn',
+              'custId',
+              'custName'
+            ]"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [(selection)]="selectedTableItems"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="width: 4rem">
+                  <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                </th>
+                <th pSortableColumn="loanType">
+                  <p-sortIcon field="loanType"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'LOAN-CODE' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'LOAN-NAME' | translate }}
+                </th>
+                <th
+                  [pSortableColumn]="
+                    currentLanguage === 'ar' ? 'operationTypeAr' : 'operationTypeEn'
+                  "
+                >
+                  <p-sortIcon
+                    [field]="
+                      currentLanguage === 'ar' ? 'operationTypeAr' : 'operationTypeEn'
+                    "
+                  ></p-sortIcon>
+                  {{ messageTranslationPrefix + 'OPERATION-TYPE' | translate }}
+                </th>
+                <th pSortableColumn="custId">
+                  <p-sortIcon field="custId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-ID' | translate }}
+                </th>
+                <th pSortableColumn="custName">
+                  <p-sortIcon field="custName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'BALANCE-VALUE' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'DEBIT-VALUE' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'REMAIN-PENALTY-AMOUNT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'WRITE-OFF-AMT' | translate }}
+                </th>
+                <!-- <th>
+                  {{ messageTranslationPrefix + 'SETTING-TEXT' | translate }}
+                </th> -->
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                </td>
+                <td>
+                  {{ data?.serviceId }}
+                </td>
+                <td>
+                  {{data?.loanName}}
+                </td>
+                <td>
+                  {{
+                    currentLanguage === 'ar'
+                      ? data?.operationTypeAr
+                      : data?.operationTypeEn
+                  }}
+                </td>
+                <td>
+                  {{ data?.custId }}
+                </td>
+                <td>
+                  {{ data?.custName }}
+                </td>
+                <td>
+                  {{ data?.balValue }}
+                </td>
+                <td>
+                  {{ data?.debtDues }}
+                </td>
+                <td>
+                  {{ data?.remPenaltyAmt }}
+                </td>
+                <td>
+                  {{ data?.writeoffAmt }}
+                </td>
+
+                <!-- <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"
+                  ></button>
+                  <p-menu
+                    #tableMenu
+                    [popup]="true"
+                    [model]="tableMenuActions"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td> -->
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="11" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+
+  <p-dialog [modal]="true" [(visible)]="isSearchModal" [style]="{ width: '50vw' }">
+    <div class="p-2 flex flex-row justify-content-center align-items-center">
+      <div class="sm:col-12 md:col-6 lg:col-6">
+        <label for="loanType">{{
+          messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="loanType"
+          [options]="loanTypesList"
+          [(ngModel)]="loanType"
+          placeholder="{{ messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="loanType"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+      </div>
+      <div class="sm:col-12 md:col-6 lg:col-6">
+        <label for="operationType">{{
+          messageTranslationPrefix + 'OPERATION-TYPE-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="operationType"
+          [options]="operationTypeList"
+          [(ngModel)]="operationType"
+          placeholder="{{ messageTranslationPrefix + 'OPERATION-TYPE-ITEM' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+      </div>
+    </div>
+    <div class="p-2 flex flex-row justify-content-center align-items-center">
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button p-button-raised mx-1 w-2"
+        (click)="filterTableData()"
+      ></button>
+    </div>
+  </p-dialog>
+</section>
+
+<p-confirmDialog></p-confirmDialog>

@@ -1,0 +1,333 @@
+<section class="risk-add-edit-wrapper">
+  <form [formGroup]="riskUsersForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE-LO-RISK' | translate"
+        [selected]="true"
+      >
+        <p-card styleClass="shadow-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="brCode">{{
+                messageTranslationPrefix + 'BRANCHES-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="brCode"
+                [options]="branchesList"
+                formControlName="brCode"
+                placeholder="{{ messageTranslationPrefix + 'BRANCHES-ITEM' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="brcode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+                (onChange)="getBrCode($event)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="riskUsersForm"
+                [controlName]="'brCode'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-12 md:col-3 field">
+              <label for="usrNo">{{
+                messageTranslationPrefix + 'USERS-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="usrNo"
+                [options]="usersList"
+                formControlName="usrNo"
+                placeholder="{{ messageTranslationPrefix + 'USERS-ITEM' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+                optionValue="usrno"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="riskUsersForm"
+                [controlName]="'usrNo'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-12 md:col-3 field">
+              <label for="prodType">{{
+                messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="prodType"
+                [options]="productTypeList"
+                formControlName="prodType"
+                placeholder="{{
+                  messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="prodType"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+                (onChange)="onProductChange($event)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="riskUsersForm"
+                [controlName]="'prodType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-12 md:col-3 field">
+              <label for="loanType">{{
+                messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="loanType"
+                [options]="loanTypeList"
+                formControlName="loanType"
+                placeholder="{{
+                  messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="loanType"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="riskUsersForm"
+                [controlName]="'loanType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+
+          <div class="sm:col-12 md:col-12 text-center field">
+            <button
+              pButton
+              pRipple
+              type="button"
+              (click)="onSearchClicked()"
+              [label]="commonMessages + 'SEARCH-TEXT' | translate"
+              class="p-button mx-1 w-2"
+              icon="pi pi-search"
+            ></button>
+          </div>
+        </p-card>
+
+        <ng-container *ngIf="ShowTable">
+          <p-card styleClass="shadow-2 mt-2">
+            <div class="col-12">
+              <p-table
+                #dt
+                [globalFilterFields]="['brcode', 'nameAr', 'nameEn', 'licenseNo']"
+                [value]="tableData"
+                [rows]="pageSize"
+                class="p-datatable-striped p-datatable-custom"
+                responsiveLayout="scroll"
+                [paginator]="true"
+                [totalRecords]="rowTotalCount"
+                [rowsPerPageOptions]="rowsPerPage"
+                appRtl
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>
+                      {{ messageTranslationPrefix + 'TABLE-CODE-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'TABLE-REQ-STATUS-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'TABLE-ENTRY-METHOD-TEXT' | translate
+                      }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'TABLE-CLOSED-FLAG-TEXT' | translate
+                      }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'TABLE-REASON-FLAG-TEXT' | translate
+                      }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'TABLE-NOTES-TEXT' | translate }}
+                    </th>
+                    <th></th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data>
+                  <tr>
+                    <td>
+                      {{ data?.seq }}
+                    </td>
+                    <td>
+                      {{ currentLanguage === 'ar' ? data?.renewAr : data.renewEn }}
+                    </td>
+                    <td>
+                      {{
+                        currentLanguage === 'ar'
+                          ? data?.entryMethodAr
+                          : data.entryMethodEn
+                      }}
+                    </td>
+                    <td>
+                      {{
+                        currentLanguage === 'ar' ? data?.closedFlagAr : data.closedFlagEn
+                      }}
+                    </td>
+                    <td>
+                      {{
+                        currentLanguage === 'ar' ? data?.reasonFlagAr : data.reasonFlagEn
+                      }}
+                    </td>
+                    <td>
+                      {{ currentLanguage === 'ar' ? data?.notes : data.notes }}
+                    </td>
+                    <td>
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        icon="pi pi-pencil"
+                        class="p-button-rounded p-button-text"
+                        (click)="openEditDialog(data)"
+                      ></button>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td colspan="100%" class="text-center">
+                      <ng-container *ngIf="tableData && tableData.length <= 0">
+                        <app-table-not-data-found></app-table-not-data-found>
+                      </ng-container>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+
+              <p-dialog
+                [modal]="true"
+                [(visible)]="ShowEditDialog"
+                [style]="{ width: '50vw' }"
+              >
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-6 field">
+                    <label for="closedFlag">{{
+                      messageTranslationPrefix + 'TABLE-CLOSED-FLAG-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="closedFlag"
+                      [options]="closedFlagList"
+                      formControlName="closedFlag"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TABLE-CLOSED-FLAG-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="riskUsersForm"
+                      [controlName]="'closedFlag'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-6 field">
+                    <label for="reasonFlag">{{
+                      messageTranslationPrefix + 'TABLE-REASON-FLAG-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="reasonFlag"
+                      [options]="reasonFlagList"
+                      formControlName="reasonFlag"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TABLE-REASON-FLAG-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="riskUsersForm"
+                      [controlName]="'reasonFlag'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-12 field">
+                    <label for="notes">{{
+                      messageTranslationPrefix + 'TABLE-NOTES-TEXT' | translate
+                    }}</label>
+                    <textarea
+                      id="notes"
+                      formControlName="notes"
+                      [rows]="5"
+                      [cols]="30"
+                      pInputTextarea
+                      placeholder="{{
+                        messageTranslationPrefix + 'TABLE-NOTES-TEXT' | translate
+                      }}"
+                      [autoResize]="false"
+                    ></textarea>
+                    <lib-form-validation-error
+                      [formInstance]="riskUsersForm"
+                      [controlName]="'notes'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                </div>
+                <div
+                  class="customer-add-edit-footer p-2 flex flex-row justify-content-center align-items-center"
+                >
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    [label]="commonMessages + 'EDIT-TEXT' | translate"
+                    class="p-button-raised p-button mx-1 w-2"
+                    (click)="update()"
+                    *ngIf="isEditMode !== 'VIEW'"
+                  ></button>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                    class="p-button p-button-outlined mx-1 w-2"
+                    (click)="hideEditDialog()"
+                  ></button>
+                </div>
+              </p-dialog>
+            </div>
+          </p-card>
+        </ng-container>
+      </p-accordionTab>
+    </p-accordion>
+  </form>
+</section>

@@ -1,0 +1,258 @@
+<section class="currency-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="clientAcceptMesurmentsForm" class="mt-3">
+        <div class="p-fluid grid" formGroupName="iscoringCriteria">
+          <div class="sm:col-12 md:col-4 field p-col-custom">
+            <label for="activeFlag">{{
+              messageTranslationPrefix + 'ACTIVEFLAG-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="activeFlag"
+              [options]="YNList"
+              formControlName="activeFlag"
+              placeholder="{{ messageTranslationPrefix + 'ACTIVEFLAG-ITEM' | translate }}"
+              [optionLabel]="
+                clientAcceptMesurmentsLanguage === 'ar' ? 'nameAr' : 'nameEn'
+              "
+              optionValue="codeId"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="clientAcceptMesurmentsForm"
+              [controlName]="'activeFlag'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field p-col-custom">
+            <label for="status">{{
+              messageTranslationPrefix + 'STATUS-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="status"
+              [options]="statusList"
+              formControlName="status"
+              placeholder="{{ messageTranslationPrefix + 'STATUS-ITEM' | translate }}"
+              [optionLabel]="
+                clientAcceptMesurmentsLanguage === 'ar' ? 'nameAr' : 'nameEn'
+              "
+              optionValue="codeId"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="clientAcceptMesurmentsForm"
+              [controlName]="'status'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="createdByUserno">{{
+              messageTranslationPrefix + 'CREATEBYUSER-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="createdByUserno"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CREATEBYUSER-ITEM' | translate
+              }}"
+              formControlName="createdByUserno"
+            />
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="createdDate">{{
+              messageTranslationPrefix + 'START-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{ messageTranslationPrefix + 'START-DATE-ITEM' | translate }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              formControlName="createdDate"
+              appRtl
+            ></p-calendar>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="lastUpdateDate">{{
+              messageTranslationPrefix + 'LASTUPDATEDATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'LASTUPDATEDATE-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              formControlName="lastUpdateDate"
+              appRtl
+            ></p-calendar>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="batchDescr">{{
+              messageTranslationPrefix + 'BATCH-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="batchDescr"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'BATCH-ITEM' | translate }}"
+              formControlName="batchDescr"
+            />
+          </div>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>
+<section class="currency-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <form [formGroup]="clientAcceptMesurmentsForm">
+        <div class="p-fluid flex  justify-content-end">
+          <button
+            pButton
+            pRipple
+            type="button"
+            icon="pi pi-plus"
+            class="p-button-raised p-button mx-5 w-1 p-button-raised-custom"
+            (click)="addclientAcceptDataArrayItem()"
+          ></button>
+        </div>
+        <div class="p-fluid grid">
+          <ng-container
+            formArrayName="iscoringCriteriaDetailsEntityList"
+            style="padding-bottom: 30px"
+          >
+            <ng-container
+              *ngFor="
+                let paramItem of getDomainsUserDataFormGroup().controls;
+                let i = index
+              "
+            >
+              <ng-container [formGroupName]="i">
+                <div class="sm:col-12 md:col-3 field p-col-custom">
+                  <label for="fieldId">{{
+                    messageTranslationPrefix + 'FIELD-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="fieldId"
+                    [options]="getiScorerFieldsList"
+                    formControlName="fieldId"
+                    placeholder="{{
+                      messageTranslationPrefix + 'FIELD-ITEM' | translate
+                    }}"
+                    [optionLabel]="'name'"
+                    optionValue="fieldId"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                    (onChange)="filteropratorlist(i)"
+                  ></p-dropdown>
+                  <lib-form-validation-error
+                    [formInstance]="clientAcceptMesurmentsForm"
+                    [controlName]="'fieldId'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field p-col-custom">
+                  <label for="opratorId">{{
+                    messageTranslationPrefix + 'OPERATOR-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="opratorId"
+                    [options]="getiScorerFieldsOperatorsList[i]"
+                    formControlName="opratorId"
+                    placeholder="{{
+                      messageTranslationPrefix + 'OPERATOR-ITEM' | translate
+                    }}"
+                    [optionLabel]="'displayValue'"
+                    optionValue="opratorId"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                  ></p-dropdown>
+                  <lib-form-validation-error
+                    [formInstance]="clientAcceptMesurmentsForm"
+                    [controlName]="'opratorId'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="value1">{{
+                    messageTranslationPrefix + 'VALUE-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="value1"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'VALUE-ITEM' | translate
+                    }}"
+                    formControlName="value1"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-2 align-self-center">
+                  <button
+                    *ngIf="getDomainsUserDataFormGroup().length > 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="removeclientAcceptDataArrayItem(i)"
+                  ></button>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="
+              isEditMode === 'INSERT'
+                ? (commonMessages + 'SAVE-TEXT' | translate)
+                : (commonMessages + 'EDIT-TEXT' | translate)
+            "
+            class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+            (click)="save()"
+          ></button>
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'BACK-TO-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+            (click)="back()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

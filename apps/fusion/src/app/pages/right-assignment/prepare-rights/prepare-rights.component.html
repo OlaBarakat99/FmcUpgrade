@@ -1,0 +1,287 @@
+<div class="prepare-rights-wrapper relative">
+  <div class="grid p-fluid">
+    <div class="col-12">
+      <p-card>
+        <p-header>
+          <div
+            class="flex flex-row justify-content-start align-items-center bg-primary-50 px-2 py-3"
+          >
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'PREPARE-DATA-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+        <form [formGroup]="offloadingForm" class="mt-3">
+          <div class="grid">
+            <div class="md:col-3 sm:col-12 field">
+              <label for="wfCode">{{
+                messageTranslationPrefix + 'OFFLOADING-TYPES-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                id="operType"
+                [options]="offloadingTypesList"
+                formControlName="operType"
+                placeholder="{{
+                  messageTranslationPrefix + 'OFFLOADING-TYPES-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+                (onChange)="getOperationTypeValue($event)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'operType'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="md:col-3 sm:col-12 field" *ngIf="isShow">
+              <label for="bankNo">{{
+                messageTranslationPrefix + 'BANK-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                id="bankNo"
+                [options]="banksList"
+                formControlName="bankNo"
+                placeholder="{{ messageTranslationPrefix + 'BANK-TEXT' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'bankNo'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="md:col-3 sm:col-12 field" *ngIf="isShow">
+              <label for="wfCode">{{
+                messageTranslationPrefix + 'APPROVE-PROCESS-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                id="wfCode"
+                [options]="wfCodeList"
+                formControlName="wfCode"
+                placeholder="{{
+                  messageTranslationPrefix + 'APPROVE-PROCESS-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="wfCode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'wfCode'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="md:col-3 sm:col-12 field" *ngIf="!isShow">
+              <label for="bankNo">{{
+                messageTranslationPrefix + 'FUNDING-SOURCE-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                id="bankNo"
+                [options]="fundingSources"
+                formControlName="fsCode"
+                placeholder="{{ messageTranslationPrefix + 'FUNDING-SOURCE-TEXT' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="fsCode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'fsCode'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="md:col-3 sm:col-12 field">
+              <label for="refNo">{{
+                messageTranslationPrefix + 'REF-CODE-TEXT' | translate
+              }}</label>
+              <input
+                pInputText
+                id="refNo"
+                type="number"
+                placeholder="{{ messageTranslationPrefix + 'REF-CODE-TEXT' | translate }}"
+                formControlName="refNo"
+              />
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'refNo'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="md:col-3 sm:col-12 field">
+              <label for="refDate">{{
+                messageTranslationPrefix + 'REF-DATE-TEXT' | translate
+              }}</label>
+              <p-calendar
+                [showIcon]="true"
+                dateFormat="dd/mm/yy"
+                class="p-input-calendar-custom"
+                appendTo="body"
+                placeholder="{{ messageTranslationPrefix + 'REF-DATE-TEXT' | translate }}"
+                formControlName="refDate"
+                appRtl
+              ></p-calendar>
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'refDate'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="md:col-6 sm:col-12 field">
+              <label for="notes">{{
+                messageTranslationPrefix + 'NOTES-TEXT' | translate
+              }}</label>
+              <input
+                pInputText
+                id="notes"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+                formControlName="notes"
+              />
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'notes'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="services">{{
+                messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+              }}</label>
+              <div class="border-dashed border-primary border-round w-full relative h-50">
+                <div
+                  class="file-icon-item flex flex-row justify-content-center align-items-center mt-1"
+                >
+                  <i class="pi pi-upload text-lg text-primary font-bold"></i>
+                  <span class="mx-2">{{
+                    messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                  }}</span>
+                  <input
+                    type="file"
+                    pInputText
+                    class="opacity-0 w-full h-full absolute z-2"
+                    (blur)="onUploadFile($event)"
+                    accept=".xlsx"
+                    #uploadFileItem
+                  />
+                </div>
+              </div>
+              <lib-form-validation-error
+                [formInstance]="offloadingForm"
+                [controlName]="'services'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </form>
+        <p-footer>
+          <div class="grid">
+            <div
+              class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="commonMessages + 'SAVE-TEXT' | translate"
+                class="p-button-raised p-button mx-1 w-2"
+                (click)="save()"
+              ></button>
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                class="p-button p-button-outlined mx-1 w-2"
+                [routerLink]="['/dashboard']"
+              ></button>
+            </div>
+          </div>
+        </p-footer>
+      </p-card>
+
+      <p-dialog [modal]="true" [(visible)]="ShowDataDialog" [style]="{ width: '80vw' }">
+        <div class="p-2 flex flex-row justify-content-center align-items-center">
+          <div class="col-12">
+            <p-table
+              #dt
+              [value]="tableData"
+              [rows]="pageSize"
+              class="p-datatable-striped p-datatable-custom"
+              responsiveLayout="scroll"
+              [paginator]="true"
+              [totalRecords]="rowTotalCount"
+              [rowsPerPageOptions]="rowsPerPage"
+              appRtl
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>
+                    {{ messageTranslationPrefix + 'SERVICE-CODE-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'CUSTOMER-ID-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'REJECET_REASON-ITEM' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{ data?.serviceId }}
+                  </td>
+                  <td>
+                    {{ data?.custId }}
+                  </td>
+                  <td>
+                    {{ data?.custName }}
+                  </td>
+                  <td>
+                    {{ data?.notes }}
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+        <div class="p-2 flex flex-row justify-content-center align-items-center">
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2"
+            (click)="hideDataDialog()"
+          ></button>
+        </div>
+      </p-dialog>
+    </div>
+  </div>
+</div>

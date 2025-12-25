@@ -1,0 +1,227 @@
+<form [formGroup]="formInstance">
+  <div class="p-fluid grid relative mt-0">
+    <div
+      class="slide-modal-header mb-2 py-3 col-12 flex flex-row justify-content-between align-items-center"
+    >
+      <p class="m-0 text-xl font-bold">
+        {{ messageTranslationPrefix + 'WORKERS-PAGE-TITLE' | translate }}
+      </p>
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="p-fluid grid">
+      <div class="sm:col-12 md:col-3 field">
+        <label for="renew">{{
+          messageTranslationPrefix + 'RENEW-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="renew"
+          [options]="renewList"
+          formControlName="renew"
+          placeholder="{{ messageTranslationPrefix + 'RENEW-ITEM' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'renew'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="experienceMonths">{{
+          messageTranslationPrefix + 'EXPERIENCE-MONTH-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="experienceMonths"
+          [options]="hireMonthList"
+          formControlName="experienceMonths"
+          placeholder="{{
+            messageTranslationPrefix + 'EXPERIENCE-MONTH-ITEM' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'experienceMonths'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="hireMonth">{{
+          messageTranslationPrefix + 'HIRE-MONTH-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="hireMonth"
+          [options]="hireMonthList"
+          formControlName="hireMonth"
+          placeholder="{{ messageTranslationPrefix + 'HIRE-MONTH-ITEM' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'hireMonth'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="riskRate">{{
+          messageTranslationPrefix + 'RISKT-RATE-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="riskRate"
+          [options]="riskRateList"
+          formControlName="riskRate"
+          placeholder="{{ messageTranslationPrefix + 'RISKT-RATE-ITEM' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'riskRate'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="portofolioPayRate">{{
+          messageTranslationPrefix + 'PORTOFOLIO-PAY-RATE-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="portofolioPayRate"
+          [options]="portofolioPayRateList"
+          formControlName="portofolioPayRate"
+          placeholder="{{
+            messageTranslationPrefix + 'PORTOFOLIO-PAY-RATE-ITEM' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'portofolioPayRate'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="portofolioNoActiveSrv">{{
+          messageTranslationPrefix + 'PORTOFOLIO-NUMBER-ACTIVE-SERVICES-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="portofolioNoActiveSrv"
+          [options]="portofolioNoActiveServicesList"
+          formControlName="portofolioNoActiveSrv"
+          placeholder="{{
+            messageTranslationPrefix + 'PORTOFOLIO-NUMBER-ACTIVE-SERVICES-ITEM'
+              | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'portofolioNoActiveSrv'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="monthlyNoActiveSrv">{{
+          messageTranslationPrefix + 'MONTHLY-NUMBER-ACTIVE-SERVICES-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          id="monthlyNoActiveSrv"
+          [options]="portofolioNoActiveServicesList"
+          formControlName="monthlyNoActiveSrv"
+          placeholder="{{
+            messageTranslationPrefix + 'MONTHLY-NUMBER-ACTIVE-SERVICES-ITEM' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'monthlyNoActiveSrv'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-3 field">
+        <label for="incRateFinal">{{
+          messageTranslationPrefix + 'INCENTIVE-RATE-FINAL-ITEM' | translate
+        }}</label>
+        <div class="p-inputgroup" appRtl>
+          <p-inputNumber
+            [useGrouping]="true"
+            mode="decimal"
+            inputId="incRateFinal"
+            [min]="0"
+            [max]="100"
+            [minFractionDigits]="2"
+            [maxFractionDigits]="2"
+            formControlName="incRateFinal"
+            placeholder="{{
+              messageTranslationPrefix + 'INCENTIVE-RATE-FINAL-ITEM' | translate
+            }}"
+          ></p-inputNumber>
+          <span class="p-inputgroup-addon"><i class="pi pi-percentage"></i></span>
+        </div>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'incRateFinal'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+    </div>
+  </div>
+  <div class="p-fluid grid justify-content-center">
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="save()"
+    ></button>
+  </div>
+</form>

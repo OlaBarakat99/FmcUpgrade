@@ -1,0 +1,336 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="fundingSourcesForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'FUNDING-SOURCES-INFO-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameAr" appIsRequired>{{
+              messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+              }}"
+              formControlName="nameAr"
+            />
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameEn" appIsRequired>{{
+              messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+              }}"
+              formControlName="nameEn"
+            />
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required','startWithSpace','notEnglish']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="bankNo">{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-BANK-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="bankNo"
+              [options]="banksList"
+              formControlName="bankNo"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-BANK-ITEM' | translate
+              }}"
+              [optionLabel]="fundingSourcesLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              styleClass="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'bankNo'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="accountNo" appIsRequired>{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-ACCOUNT-NO-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="accountNo"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-ACCOUNT-NO-TEXT' | translate
+              }}"
+              formControlName="accountNo"
+            />
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'accountNo'"
+              [validationErrorList]="['required', 'notNumber']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="debtRate">{{
+              messageTranslationPrefix + 'FUNDING-CITY-INTEREST-RATE-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              appRtl
+              [useGrouping]="true"
+              mode="decimal"
+              inputId="debtRate"
+              [min]="0"
+              [max]="100"
+              [minFractionDigits]="1"
+              [maxFractionDigits]="2"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-CITY-INTEREST-RATE-TEXT' | translate
+              }}"
+              formControlName="debtRate"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'debtRate'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="fundingAmount">{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-FUNGING-AMOUNT-TEXT' | translate
+            }}</label>
+
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="fundingAmount"
+              [min]="0"
+              [max]="999999999999"
+              mode="decimal"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-FUNGING-AMOUNT-TEXT'
+                  | translate
+              }}"
+              formControlName="fundingAmount"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'fundingAmount'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="usedAmt" appIsRequired>{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-USED-AMT-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="usedAmt"
+              [min]="0"
+              [max]="200"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-USED-AMT-TEXT' | translate
+              }}"
+              formControlName="usedAmt"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'usedAmt'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="
+          messageTranslationPrefix + 'FUNDING-SOURCES-FINANCIAL-TEXT-TAB' | translate
+        "
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-3 field">
+            <label for="debtBalGlno">{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-DERINTGLNO-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="debtBalGlno"
+              [options]="glNumberList"
+              formControlName="debtBalGlno"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-DERINTGLNO-ITEM' | translate
+              }}"
+              [optionLabel]="fundingSourcesLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              styleClass="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'debtBalGlno'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-3 field">
+            <label for="debtBalGlsub">{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-DERINTGLNOSUB-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="debtBalGlsub"
+              [options]="SubglBalList"
+              formControlName="debtBalGlsub"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-DERINTGLNOSUB-ITEM'
+                  | translate
+              }}"
+              [optionLabel]="fundingSourcesLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="subgl"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <!-- <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'debtBalGlsub'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"
+            ></lib-form-validation-error> -->
+          </div>
+
+          <div class="sm:col-6 md:col-3 field">
+            <label for="debtIntGlno">{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-DEBTBALGLNO-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="debtIntGlno"
+              [options]="glNumberList"
+              formControlName="debtIntGlno"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-DEBTBALGLNO-ITEM' | translate
+              }}"
+              [optionLabel]="fundingSourcesLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glNo"
+              [showClear]="false"
+              [filter]="true"
+              styleClass="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'debtIntGlno'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-3 field">
+            <label for="debtIntGlsub">{{
+              messageTranslationPrefix + 'FUNDING-SOURCES-DEBTBALGLSUB-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="debtIntGlsub"
+              [options]="SubglList"
+              formControlName="debtIntGlsub"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-SOURCES-DEBTBALGLSUB-ITEM' | translate
+              }}"
+              [optionLabel]="fundingSourcesLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="subgl"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <!-- <lib-form-validation-error
+              [formInstance]="fundingSourcesForm"
+              [controlName]="'debtIntGlsub'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"
+            ></lib-form-validation-error> -->
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="startDate">{{
+              messageTranslationPrefix + 'START-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{ messageTranslationPrefix + 'START-DATE-ITEM' | translate }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              formControlName="startDate"
+              appRtl
+            ></p-calendar>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="endDate">{{
+              messageTranslationPrefix + 'END-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{ messageTranslationPrefix + 'END-DATE-ITEM' | translate }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              formControlName="endDate"
+              appRtl
+            ></p-calendar>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [disabled]="this.fundingSourcesForm.invalid"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="isEditMode === 'INSERT' ? save() : update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

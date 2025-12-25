@@ -1,0 +1,234 @@
+<form [formGroup]="formInstance">
+  <section class="fund-sme-info wrapper grid p-fluid" [formGroupName]="'fundInfo'">
+    <div class="col-12 grid m-0 p-0">
+      <div class="sm:col-12 md:col-2 field">
+        <label for="orderIdText">{{
+          messageTranslationPrefix + 'REQUEST-NUMBER-TEXT' | translate
+        }}</label>
+        <input
+          pInputText
+          id="orderIdText"
+          type="text"
+          class="p-input-text-custom"
+          placeholder="{{ messageTranslationPrefix + 'REQUEST-NUMBER-TEXT' | translate }}"
+          formControlName="serviceId"
+        />
+      </div>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="prodTypeId">{{
+        messageTranslationPrefix + 'FINANCE-PRODUCT-TEXT' | translate
+      }}</label>
+      <p-dropdown
+        inputId="prodTypeId"
+        [options]="productTypeList"
+        placeholder="{{ messageTranslationPrefix + 'FINANCE-PRODUCT-TEXT' | translate }}"
+        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+        optionValue="loanType"
+        [showClear]="false"
+        [filter]="true"
+        class="p-dropdown-custom"
+        appendTo="body"
+        appRtl
+        formControlName="loanType"
+      ></p-dropdown>
+      <lib-form-validation-error
+        [formInstance]="formInstance"
+        [controlName]="'fundInfo.loanType'"
+        [validationErrorList]="['required']"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="requiiredAmtId">{{
+        messageTranslationPrefix + 'REQUIRED-AMT-TEXT' | translate
+      }}</label>
+      <p-inputNumber
+        inputId="requiiredAmtId"
+        [useGrouping]="false"
+        [min]="0"
+        [max]="9999999999"
+        [maxlength]="10"
+        [minFractionDigits]="2"
+        [maxFractionDigits]="2"
+        appRtl
+        class="p-input-number-custom"
+        formControlName="reqAmount"
+      ></p-inputNumber>
+      <lib-form-validation-error
+        [formInstance]="formInstance"
+        [controlName]="'fundInfo.reqAmount'"
+        [validationErrorList]="['required']"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="requiredInstallmentId">{{
+        messageTranslationPrefix + 'INSTALLMENT-COUNT-TEXT' | translate
+      }}</label>
+      <p-inputNumber
+        inputId="requiredInstallmentId"
+        [useGrouping]="false"
+        [min]="0"
+        [max]="999"
+        [maxlength]="3"
+        appRtl
+        class="p-input-number-custom"
+        formControlName="reqNoOfksts"
+      ></p-inputNumber>
+      <lib-form-validation-error
+        [formInstance]="formInstance"
+        [controlName]="'fundInfo.reqNoOfksts'"
+        [validationErrorList]="['required']"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="regNoId">{{
+        messageTranslationPrefix + 'COMM-REGISTER-TEXT' | translate
+      }}</label>
+      <input
+        pInputText
+        id="regNoId"
+        placeholder="{{ messageTranslationPrefix + 'COMM-REGISTER-TEXT' | translate }}"
+        [maxlength]="9"
+        formControlName="regNo"
+        (blur)="getCompanyNameById()"
+      />
+      <lib-form-validation-error
+        [formInstance]="formInstance"
+        [controlName]="'fundInfo.regNo'"
+        [validationErrorList]="['required']"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="companyNameId"
+        >{{ messageTranslationPrefix + 'COMPANY-NAME-TEXT' | translate }}
+        <ng-container *ngIf="!(buttonTabs | checkTabRole : 'RT_CUST' : 'enabledTabs')">
+          <span
+            *ngIf="
+              formInstance.get('fundInfo.regNo').value &&
+              !(buttonTabs | checkTabRole : 'RT_COMPANY')
+            "
+            class="mx-2"
+            (click)="showCompanyModal()"
+            ><i class="pi pi-plus"></i
+          ></span>
+        </ng-container>
+        <span
+          class="mx-2"
+          *ngIf="
+            formInstance.get('fundInfo.regNo').value || buttonTabs
+              | checkTabRole : 'RT_CUST'
+          "
+          (click)="showCompanyModal('VIEW')"
+          [pTooltip]="messageTranslationPrefix + 'VIEW-COMPANY-MODAL' | translate"
+          tooltipPosition="top"
+          ><i class="pi pi-eye"></i
+        ></span>
+      </label>
+      <input
+        pInputText
+        id="companyNameId"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'COMPANY-NAME-TEXT' | translate }}"
+        formControlName="companyName"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="risksFieldId"
+        >{{ messageTranslationPrefix + 'RISKS-TEXT' | translate }}
+      </label>
+      <input
+        pInputText
+        id="risksFieldId"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'RISKS-TEXT' | translate }}"
+        formControlName="risk"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="installmentValId"
+        >{{ messageTranslationPrefix + 'INSTALLMENT-VALUE-TEXT' | translate }}
+      </label>
+      <input
+        pInputText
+        id="installmentValId"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{
+          messageTranslationPrefix + 'INSTALLMENT-VALUE-TEXT' | translate
+        }}"
+        formControlName="kstValue"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="noOfMonthlId"
+        >{{ messageTranslationPrefix + 'MONTHS-NO-TEXT' | translate }}
+      </label>
+      <input
+        pInputText
+        id="noOfMonthlId"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'MONTHS-NO-TEXT' | translate }}"
+        formControlName="noOfMonth"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="promotionId">{{
+        messageTranslationPrefix + 'DATA-PROMOTION-TEXT' | translate
+      }}</label>
+      <input
+        pInputText
+        id="promotionId"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'DATA-PROMOTION-TEXT' | translate }}"
+        formControlName="promotionName"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="riskStatusId"
+        >{{ messageTranslationPrefix + 'RISKS-STATUS-TEXT' | translate }}
+      </label>
+      <input
+        pInputText
+        id="riskStatusId"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'RISKS-STATUS-TEXT' | translate }}"
+        formControlName="riskState"
+      />
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="messageTranslationPrefix + 'CHECK-BTN' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        *ngIf="buttonTabs | checkTabRole : 'RT_LOAN' : 'enabledTabs'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="messageTranslationPrefix + 'CHECK-BTN' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        *ngIf="!(buttonTabs | checkTabRole : 'RT_LOAN' : 'enabledTabs')"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </section>
+</form>

@@ -1,0 +1,191 @@
+<div class="fund-sme-docs-wrapper grid p-fluid">
+  <div class="col-12">
+    <p-accordion
+      [activeIndex]="activeIndex"
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'DOC-COMPANY-ACC-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="grid p-fluid">
+          <ng-container *ngFor="let files of companyFiles; let idx = index">
+            <div class="col-12 grid p-fluid">
+              <div class="sm:col-12 md:col-3 field">
+                <label
+                  for="docTypeId"
+                  appIsRequired
+                  [isRequiredField]="files?.requiredFlag === 'Y'"
+                  >{{ messageTranslationPrefix + 'DOC-FILE-TYPE' | translate }}</label
+                >
+                <input
+                  pInputText
+                  placeholder="{{
+                    messageTranslationPrefix + 'DOC-FILE-TYPE' | translate
+                  }}"
+                  id="docTypeId"
+                                       [(ngModel)]="files[getLocalizedDocName()]"
+
+                  disabled
+                />
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="docNotesId">{{
+                  messageTranslationPrefix + 'DOC-NOTES' | translate
+                }}</label>
+                <input id="docNotesId" pInputText type="text" [(ngModel)]="files.notes" />
+              </div>
+              <div
+                class="sm:col-12 md:col-3 field flex flex-row justify-content-center align-items-center"
+              >
+                <div class="icons-wrapper mt-6">
+                  <span
+                    *ngIf="files.docPath"
+                    class="mx-3"
+                    pTooltip="{{
+                      messageTranslationPrefix + 'DOC-DOWNLOAD-FILE' | translate
+                    }}"
+                    tooltipPosition="top"
+                    (click)="downloadServiceDocument(files)"
+                  >
+                    <i class="pi pi-download text-xl"></i>
+                  </span>
+                  <ng-container
+                    *ngIf="
+                      !(buttonTabRoles | checkTabRole : 'RT_DOCS' : 'enabledTabs') &&
+                      files.docEnabled == 'Y'
+                    "
+                  >
+                    <span
+                      class="mx-3"
+                      pTooltip="{{
+                        messageTranslationPrefix + 'DOC-UPLOAD-FILE' | translate
+                      }}"
+                      tooltipPosition="top"
+                      (click)="uploadCompanyDocument(files)"
+                    >
+                      <i class="pi pi-upload text-primary text-xl"></i>
+                      <input
+                        type="file"
+                        [id]="files.docId"
+                        class="hidden"
+                        (change)="onUploadCompanyFileChange($event, idx)"
+                        accept="{{ '.' + files.fileExtension }}"
+                        #uploadFileItem
+                      />
+                    </span>
+                    <span
+                      *ngIf="files.docPath"
+                      class="mx-3"
+                      pTooltip="{{
+                        messageTranslationPrefix + 'DOC-DELETE-FILE' | translate
+                      }}"
+                      tooltipPosition="top"
+                      (click)="deleteCompanyDocument(files)"
+                    >
+                      <i class="pi pi-trash text-red-700 text-xl"></i>
+                    </span>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab [header]="messageTranslationPrefix + 'DOC-FUND-TAB' | translate">
+        <div class="grid p-fluid">
+          <ng-container *ngFor="let files of serviceFiles; let idx = index">
+            <div class="col-12 grid p-fluid">
+              <div class="sm:col-12 md:col-3 field">
+                <label
+                  for="docTypeId"
+                  appIsRequired
+                  [isRequiredField]="files?.requiredFlag === 'Y'"
+                  >{{ messageTranslationPrefix + 'DOC-FILE-TYPE' | translate }}</label
+                >
+                <input
+                  pInputText
+                  placeholder="{{
+                    messageTranslationPrefix + 'DOC-FILE-TYPE' | translate
+                  }}"
+                  id="docTypeId"
+                 [(ngModel)]="files[getLocalizedDocName()]"
+
+                  disabled
+                />
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="docNotesId">{{
+                  messageTranslationPrefix + 'DOC-NOTES' | translate
+                }}</label>
+                <input id="docNotesId" pInputText type="text" [(ngModel)]="files.notes" />
+              </div>
+
+              <div
+                class="sm:col-12 md:col-3 field flex flex-row justify-content-center align-items-center"
+              >
+                <div class="icons-wrapper mt-6">
+                  <span
+                    *ngIf="files.docPath"
+                    class="mx-3"
+                    (click)="downloadServiceDocument(files)"
+                  >
+                    <i class="pi pi-download text-xl"></i>
+                  </span>
+                  <ng-container
+                    *ngIf="
+                      !(buttonTabRoles | checkTabRole : 'RT_DOCS' : 'enabledTabs') &&
+                      files.docEnabled == 'Y'
+                    "
+                  >
+                    <span
+                      class="mx-3"
+                      pTooltip="{{
+                        messageTranslationPrefix + 'DOC-UPLOAD-FILE' | translate
+                      }}"
+                      tooltipPosition="top"
+                      (click)="uploadServiceDocument(files)"
+                    >
+                      <i class="pi pi-upload text-primary text-xl"></i>
+                      <input
+                        type="file"
+                        [id]="files.docId"
+                        class="hidden"
+                        (change)="onUploadCompanyFileChange($event, idx)"
+                        accept="{{ '.' + files.fileExtension }}"
+                        #uploadFileItem
+                      />
+                    </span>
+                    <span
+                      *ngIf="files.docPath"
+                      class="mx-3"
+                      (click)="deleteDocument(files)"
+                    >
+                      <i class="pi pi-trash text-red-700 text-xl"></i>
+                    </span>
+                  </ng-container>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+  </div>
+  <div
+    class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      [routerLink]="['/funding-requests']"
+    ></button>
+  </div>
+</div>
+
+<p-confirmDialog></p-confirmDialog>

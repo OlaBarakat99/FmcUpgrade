@@ -1,0 +1,284 @@
+<section class="risk-add-edit-wrapper">
+  <form [formGroup]="riskPortfolioForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PORTFOLIO-RISK-TAB-TITLE' | translate"
+        [selected]="true"
+      >
+        <ng-container formArrayName="data">
+          <ng-container *ngFor="let paramItem of getDataArray().controls; let i = index">
+            <ng-container [formGroupName]="i">
+              <div class="p-fluid grid">
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="hireMonthsF">{{
+                    messageTranslationPrefix + 'HIRE-MONTH-FROM-ITEM' | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="hireMonthsF"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999"
+                    [maxlength]="4"
+                    formControlName="hireMonthsF"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'hireMonthsF'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="hireMonthsT">{{
+                    messageTranslationPrefix + 'HIRE-MONTH-TO-ITEM' | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="hireMonthsT"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999"
+                    [maxlength]="4"
+                    formControlName="hireMonthsT"
+                    
+                    (onBlur)="ValidateFromAndToValues($event, i)"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'hireMonthsT'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="experienceMonthsF">{{
+                    messageTranslationPrefix + 'EXPIRENCE-MONTH-FROM-ITEM' | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="experienceMonthsF"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999"
+                    [maxlength]="4"
+                    formControlName="experienceMonthsF"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'experienceMonthsF'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="experienceMonthsT">{{
+                    messageTranslationPrefix + 'EXPIRENCE-MONTH-TO-ITEM' | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="experienceMonthsT"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999"
+                    [maxlength]="4"
+                    formControlName="experienceMonthsT"
+                    (onBlur)="ValidateFromAndToValues($event, i)"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'experienceMonthsT'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="renew">{{
+                    messageTranslationPrefix + 'REQUEST-TYPE-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="renew"
+                    [options]="requestTypeList"
+                    formControlName="renew"
+                    placeholder="{{
+                      messageTranslationPrefix + 'CALC-METHOD-ITEM' | translate
+                    }}"
+                    [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                    optionValue="codeId"
+                    [showClear]="false"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                  ></p-dropdown>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'renew'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="pfActiveNoofSrvF">{{
+                    messageTranslationPrefix +
+                      'PORTFOLIO-ACTIVE-NUMBER-SERVICES-FROM-ITEM' | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="pfActiveNoofSrvF"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999"
+                    [maxlength]="4"
+                    formControlName="pfActiveNoofSrvF"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'pfActiveNoofSrvF'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="pfActiveNoofSrvT">{{
+                    messageTranslationPrefix + 'PORTFOLIO-ACTIVE-NUMBER-SERVICES-TO-ITEM'
+                      | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="pfActiveNoofSrvT"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999"
+                    [maxlength]="4"
+                    formControlName="pfActiveNoofSrvT"
+                    (onBlur)="ValidateFromAndToValues($event, i)"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'pfActiveNoofSrvT'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="pfActiveAmtSrvF">{{
+                    messageTranslationPrefix + 'PORTFOLIO-ACTIVE-AMOUT-SERVICES-FROM-ITEM'
+                      | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="pfActiveAmtSrvF"
+                    [useGrouping]="true"
+                    mode="decimal"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999999"
+                    [maxlength]="9"
+                    formControlName="pfActiveAmtSrvF"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'pfActiveAmtSrvF'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="pfActiveAmtSrvT">{{
+                    messageTranslationPrefix + 'PORTFOLIO-ACTIVE-AMOUT-SERVICES-TO-ITEM'
+                      | translate
+                  }}</label>
+                  <p-inputNumber
+                    inputId="pfActiveAmtSrvT"
+                    [useGrouping]="true"
+                    mode="decimal"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="9999999"
+                    [maxlength]="9"
+                    formControlName="pfActiveAmtSrvT"
+                    (onBlur)="ValidateFromAndToValues($event, i)"
+                  ></p-inputNumber>
+                  <lib-form-validation-error
+                    [formInstance]="riskPortfolioForm"
+                    [formArrayInstance]="'data'"
+                    [formControlIndex]="i"
+                    [controlName]="'pfActiveAmtSrvT'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-3 md:col-2 align-self-center">
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-plus"
+                    class="p-button-rounded mx-1 p-button-info p-button-sm"
+                    (click)="addDataArrayItem()"
+                  ></button>
+                  <button
+                    *ngIf="getDataArray().length > 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="removeDataArrayItem(i)"
+                  ></button>
+                  <button
+                    *ngIf="getDataArray() && getDataArray().length <= 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="clearDataArrayItem()"
+                  ></button>
+                </div>
+              </div>
+            </ng-container>
+            <p-divider></p-divider>
+          </ng-container>
+        </ng-container>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [disabled]="this.riskPortfolioForm.invalid"
+        [label]="commonMessages + 'EDIT-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="isModal ? closeModal() : closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

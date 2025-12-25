@@ -1,0 +1,304 @@
+<form [formGroup]="formInstance">
+  <div class="add-slide-modal-wrapper p-fluid grid relative mt-0">
+    <div
+      class="slide-modal-header mb-2 py-3 col-12 flex flex-row justify-content-between align-items-center"
+    >
+      <p class="m-0 text-xl font-bold">
+        {{
+          isEditMode === 'INSERT'
+            ? (messageTranslationPrefix + 'SLIDE-ADD-TEXT' | translate)
+            : isEditMode === 'UPDATE'
+            ? (messageTranslationPrefix + 'SLIDE-UPDATE-TEXT' | translate)
+            : (messageTranslationPrefix + 'SLIDE-VIEW-TEXT' | translate)
+        }}
+      </p>
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="slide-modal-content col-12 grid p-fluid">
+      <div class="sm:col-12 md:col-4 field">
+        <label for="slideCodeId">{{
+          messageTranslationPrefix + 'SLIDE-CODE-TEXT' | translate
+        }}</label>
+        <input
+          pInputText
+          id="slideCodeId"
+          type="text"
+          placeholder="{{ messageTranslationPrefix + 'SLIDE-CODE-TEXT' | translate }}"
+          formControlName="layerCode"
+        />
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="slideNameArId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-NAME-AR-TEXT' | translate
+        }}</label>
+        <input
+          pInputText
+          id="slideNameArId"
+          type="text"
+          placeholder="{{ messageTranslationPrefix + 'SLIDE-NAME-AR-TEXT' | translate }}"
+          formControlName="nameAr"
+        />
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'nameAr'"
+          [validationErrorList]="['required', 'notArabicAlpha', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="slideNameEnId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-NAME-EN-TEXT' | translate
+        }}</label>
+        <input
+          pInputText
+          id="slideNameEnId"
+          type="text"
+          placeholder="{{ messageTranslationPrefix + 'SLIDE-NAME-EN-TEXT' | translate }}"
+          formControlName="nameEn"
+        />
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'nameEn'"
+          [validationErrorList]="['required', 'notEnglishAlpha', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="fromAmtId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-FROM-AMOUNT-TEXT' | translate
+        }}</label>
+        <p-inputNumber
+          inputId="fromAmtId"
+          [useGrouping]="false"
+          class="p-input-number-custom"
+          [min]="0"
+          [max]="9999999"
+          [maxlength]="10"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+          formControlName="fromAmount"
+        ></p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fromAmount'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="toAmtId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-TO-AMOUNT-TEXT' | translate
+        }}</label>
+        <p-inputNumber
+          inputId="toAmtId"
+          [useGrouping]="false"
+          class="p-input-number-custom"
+          [min]="0"
+          [max]="9999999"
+          [maxlength]="10"
+          [minFractionDigits]="2"
+          [maxFractionDigits]="2"
+          formControlName="toAmount"
+        ></p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fromAmount'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="workProcedureId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-WORK-PROCEDURE-NEW-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          inputId="workProcedureId"
+          [options]="workProcedreList"
+          placeholder="{{
+            messageTranslationPrefix + 'SLIDE-WORK-PROCEDURE-NEW-TEXT' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="wfCode"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'wfCode'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="workProcedureId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-WORK-PROCEDURE-RENEW-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          inputId="workProcedureId"
+          [options]="workProcedreList"
+          placeholder="{{
+            messageTranslationPrefix + 'SLIDE-WORK-PROCEDURE-RENEW-TEXT' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="wfCodeRenew"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'wfCodeRenew'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="slideLowPriceId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-LOW-PRICING' | translate
+        }}</label>
+        <p-dropdown
+          inputId="slideLowPriceId"
+          [options]="riskList"
+          placeholder="{{ messageTranslationPrefix + 'SLIDE-LOW-PRICING' | translate }}"
+          optionLabel="intCode"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="intCode"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="lowRiskIntCode"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'lowRiskIntCode'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="slideMediumPriceId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-MEDIUM-PRICING' | translate
+        }}</label>
+        <p-dropdown
+          inputId="slideMediumPriceId"
+          [options]="riskList"
+          placeholder="{{
+            messageTranslationPrefix + 'SLIDE-MEDIUM-PRICING' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="intCode"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="midRiskIntCode"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'midRiskIntCode'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="slideHighPriceId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-HIGH-PRICING' | translate
+        }}</label>
+        <p-dropdown
+          inputId="slideHighPriceId"
+          [options]="riskList"
+          placeholder="{{ messageTranslationPrefix + 'SLIDE-HIGH-PRICING' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="intCode"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="hiRiskIntCode"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'hiRiskIntCode'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="maxNumGuarantId" appIsRequired>{{
+          messageTranslationPrefix + 'SLIDE-MAX-NUMBER-GUARANTORS' | translate
+        }}</label>
+        <p-inputNumber
+          inputId="maxNumGuarantId"
+          [useGrouping]="false"
+          class="p-input-number-custom"
+          [min]="0"
+          [max]="9"
+          [maxlength]="1"
+          formControlName="maxOfGrantors"
+        ></p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'maxOfGrantors'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="iscoreQueryType" appIsRequired>{{
+          messageTranslationPrefix + 'I-SCORE-QUERY-TYPE' | translate
+        }}</label>
+        <p-dropdown
+          inputId="iscoreQueryType"
+          [options]="iScoreQueryTypesList"
+          placeholder="{{ messageTranslationPrefix + 'I-SCORE-QUERY-TYPE' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="iscoreQueryType"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'iscoreQueryType'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-6 md:col-4 field align-self-center">
+        <div class="field-checkbox mt-5">
+          <p-checkbox
+            trueValue="Y"
+            falseValue="N"
+            [binary]="true"
+            inputId="gpsRequired"
+            formControlName="gpsRequired"
+          ></p-checkbox>
+          <label for="gpsRequired" class="mx-2">{{
+            messageTranslationPrefix + 'ALLOW-GPS' | translate
+          }}</label>
+        </div>
+      </div>
+    </div>
+    <div
+      class="slide-modal-footer col-12 flex flex-row justify-content-center align-items-center"
+    >
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-primary w-3"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="addSlide()"
+      ></button>
+    </div>
+  </div>
+</form>

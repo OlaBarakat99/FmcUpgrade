@@ -1,0 +1,244 @@
+<section class="review-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                #sh
+                (input)="dt.filterGlobal(sh.value, 'contains')"
+                type="text"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+          <div class="action-side">
+            <div class="sm:col-12 md:col-12 lg:col-12">
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-search"
+                class="p-button-raised p-button sm:col-12 md:col-12 lg:col-12"
+                (click)="toggleSearchModal()"
+              ></button>
+            </div>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            #dt
+            [globalFilterFields]="[
+              'createdDate',
+              'custName',
+              'bankNameAr',
+              'bankNameEn',
+              'serviceId',
+              'custId'
+            ]"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [(selection)]="selectedTableItems"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="width: 4rem">
+                  <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+                </th>
+                <th pSortableColumn="brcode">
+                  <p-sortIcon field="brcode"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'PREPARE-DATE' | translate }}
+                </th>
+                <th [pSortableColumn]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'">
+                  <p-sortIcon
+                    [field]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  ></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'BANK-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'FUND-NUMBER' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'FUND-PRODUCT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'IDNO-CODE' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'OFFLOADING-TYPES' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'DUE-AMOUNT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  <p-tableCheckbox [value]="data"></p-tableCheckbox>
+                </td>
+                <td>
+                  {{ data?.createdDate }}
+                </td>
+                <td>
+                  {{ data?.custName }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data?.bankNameAr : data?.bankNameEn }}
+                </td>
+                <td>
+                  {{ data?.serviceId }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data?.loanNameAr : data?.loanNameEn }}
+                </td>
+                <td>
+                  {{ data?.custId }}
+                </td>
+                <td>
+                  {{ data?.offloadingTypeDescr }}
+                </td>
+                <td>
+                  {{ data?.currentServiceBal }}
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="footer">
+              <tr style="text-align: center">
+                <td class="footer-cell" colspan="8">
+                  {{ commonMessages + 'TOTAL-TEXT' | translate }}
+                </td>
+                <td class="footer-cell">
+                  {{ totalCurrentServiceBal }}
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="11" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+  <div
+    class="p-2 flex flex-row justify-content-end align-items-center sm:col-12 md:col-12 lg:col-12"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="messageTranslationPrefix + 'SAVE-TEXT' | translate"
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="save()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</section>
+
+<p-dialog [modal]="true" [(visible)]="isSearchModal" [style]="{ width: '50vw' }">
+  <div class="grid p-fluid m-0">
+    <div class="sm:col-12 md:col-12 lg:col-12">
+      <label for="bankno">{{ messageTranslationPrefix + 'BANK-NAME' | translate }}</label>
+      <p-dropdown
+        id="bankno"
+        [options]="banksList"
+        [(ngModel)]="bankno"
+        placeholder="{{ messageTranslationPrefix + 'BANK-NAME' | translate }}"
+        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+        optionValue="codeId"
+        [showClear]="true"
+        [filter]="true"
+        appendTo="body"
+        styleClass="p-dropdown-custom"
+        appRtl
+      ></p-dropdown>
+    </div>
+    <div class="sm:col-12 md:col-6 field">
+      <label for="prodType">{{
+        messageTranslationPrefix + 'FUND-PRODUCT' | translate
+      }}</label>
+      <p-dropdown
+        id="prodType"
+        [options]="productTypeList"
+        [(ngModel)]="prodType"
+        placeholder="{{ messageTranslationPrefix + 'FUND-PRODUCT' | translate }}"
+        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+        optionValue="prodType"
+        [showClear]="false"
+        [filter]="true"
+        appendTo="body"
+        styleClass="p-dropdown-custom"
+        appRtl
+        (onChange)="onProductChange($event)"
+      ></p-dropdown>
+    </div>
+    <div class="sm:col-12 md:col-6 field">
+      <label for="loanType">{{
+        messageTranslationPrefix + 'FUND-LOAN' | translate
+      }}</label>
+      <p-dropdown
+        id="loanType"
+        [options]="loanTypeList"
+        [(ngModel)]="loanType"
+        placeholder="{{ messageTranslationPrefix + 'FUND-LOAN' | translate }}"
+        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+        optionValue="loanType"
+        [showClear]="false"
+        [filter]="true"
+        appendTo="body"
+        styleClass="p-dropdown-custom"
+        appRtl
+      ></p-dropdown>
+    </div>
+  </div>
+  <div class="p-2 flex flex-row justify-content-center align-items-center">
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      class="p-button p-button-raised mx-1 w-2"
+      (click)="filterTableData()"
+    ></button>
+  </div>
+</p-dialog>
+
+<p-confirmDialog></p-confirmDialog>

@@ -1,0 +1,95 @@
+<div class="fund-document-wrapper relative">
+  <div class="grid p-fluid p-0 m-0">
+    <div class="col-12 flex flex-row justify-content-between align-items-center my-2 p-0">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 p-fluid">
+      <p-table
+        #dt
+        [globalFilterFields]="['brcode', 'nameAr', 'nameEn', 'licenseNo']"
+        [value]="tableData"
+        [rows]="pageSize"
+        class="p-datatable-striped p-datatable-custom"
+        responsiveLayout="scroll"
+        [paginator]="true"
+        [totalRecords]="rowTotalCount"
+        [rowsPerPageOptions]="rowsPerPage"
+        appRtl
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-PENALTY-CALC-DATE' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-PENALTY-PREMIUM-DATE' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-PENALTY-AMOUNT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-PENALTY-SET-AMOUNT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-PENALTY-CANCELED-AMOUNT' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-PENALTY-SET-DATE' | translate }}
+            </th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data>
+          <tr>
+            <td>
+              {{ data?.calcDate }}
+            </td>
+            <td>
+              {{ data?.premiumDate }}
+            </td>
+            <td>
+              {{ data?.amt }}
+            </td>
+            <td>
+              {{ data?.setAmt }}
+            </td>
+            <td>
+              {{ data?.canceledAmt }}
+            </td>
+            <td>
+              {{ data?.setDate }}
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%" class="text-center">
+              <ng-container *ngIf="tableData && tableData.length <= 0">
+                <app-table-not-data-found></app-table-not-data-found>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <!-- footer goes here -->
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </div>
+</div>

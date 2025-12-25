@@ -1,0 +1,127 @@
+<div class="branch-exchange-safe-view-wrapper relative">
+  <div class="p-fluid grid">
+    <div class="col-12 flex flex-row justify-content-between align-items-center mb-2">
+      <p class="m-0 text-lg font-bold">
+        {{ messageTranslationPrefix + 'EXCHANGE-VIEW-TITLE' | translate }}
+      </p>
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </div>
+  <div class="col-12 my-2">
+    <p-card>
+      <div class="col-12 grid p-fluid">
+        <div class="md:col-3 sm:col-12 field">
+          <label for="opernoId">{{
+            messageTranslationPrefix + 'EXCHANGE-OPRNO-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+            [(ngModel)]="exchangeObj.oprno"
+            readonly
+          />
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="opernoId">{{
+            messageTranslationPrefix + 'TABLE-SAFE-TYPE-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+            [(ngModel)]="exchangeObj.appdate"
+            readonly
+          />
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="opernoId">{{
+            messageTranslationPrefix + 'TABLE-EXCHANGE-TO-BRANCH-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+           [(ngModel)]="exchangeObj[getLocalizedBranchName()]"
+            readonly
+          />
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="opernoId">{{
+            messageTranslationPrefix + 'TABLE-USER-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+            [(ngModel)]="exchangeObj[getLocalizedUserName()]"
+
+            readonly
+          />
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="amountId">{{
+            messageTranslationPrefix + 'TABLE-EXCHANGE-RATE-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+            [(ngModel)]="exchangeObj.amount"
+            readonly
+          />
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="refdateId">{{
+            messageTranslationPrefix + 'EXCHANGE-REFDATE-TEXT' | translate
+          }}</label>
+          <p-calendar
+            inputId="refdateId"
+            [showIcon]="true"
+            placeholder="{{
+              messageTranslationPrefix + 'EXCHANGE-REFDATE-TEXT' | translate
+            }}"
+            appendTo="body"
+            dateFormat="dd/mm/yy"
+            appRtl
+            class="p-input-calendar-custom"
+            disabled
+            [(ngModel)]="exchangeObj.refdate"
+          ></p-calendar>
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="refnoId">{{
+            messageTranslationPrefix + 'EXCHANGE-REFNO-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+            [(ngModel)]="exchangeObj.refno"
+            readonly
+          />
+        </div>
+        <div class="md:col-3 sm:col-12 field">
+          <label for="toUsernameId">{{
+            messageTranslationPrefix + 'EXCHANGE-TOUSER-TEXT' | translate
+          }}</label>
+          <input
+            type="text"
+            pInputText
+            disabled
+            [(ngModel)]="exchangeObj[getLocalizedToUserName()]"
+
+            readonly
+          />
+        </div>
+      </div>
+    </p-card>
+  </div>
+</div>

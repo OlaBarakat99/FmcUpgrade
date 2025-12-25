@@ -1,0 +1,191 @@
+<p-accordion
+  styleClass="p-accordion-custom"
+  [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+  [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+  appRtl
+>
+  <p-accordionTab
+    [header]="'+  ' + (messageTranslationPrefix + 'ADDED-CONDITION-ITEM' | translate)"
+    [selected]="false"
+  >
+    <form *ngIf="formGroup" [formGroup]="formGroup" class="mt-3">
+      <div class="p-fluid grid">
+        <div class="sm:col-12 md:col-2 field align-self-center">
+          <label for="tabId">{{
+            messageTranslationPrefix + 'TAB-ITEM' | translate
+          }}</label>
+          <p-dropdown
+            (onChange)="markTabAsDirty()"
+            id="tabId"
+            [options]="tabsList"
+            formControlName="tabId"
+            placeholder="{{ messageTranslationPrefix + 'TAB-ITEM' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="codeId"
+            [showClear]="false"
+            [filter]="true"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="formGroup"
+            [controlName]="'tabId'"
+            [validationErrorList]="['required', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-2 field align-self-center">
+          <label for="fieldId">{{
+            messageTranslationPrefix + 'FIELD-ITEM' | translate
+          }}</label>
+          <p-dropdown
+            (onChange)="markFieldAsDirty()"
+            id="fieldId"
+            [options]="formGroup.get('fields')?.value ?? []"
+            formControlName="fieldId"
+            placeholder="{{ messageTranslationPrefix + 'FIELD-ITEM' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="fieldId"
+            [showClear]="false"
+            [filter]="true"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="formGroup"
+            [controlName]="'fieldId'"
+            [validationErrorList]="['required', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-2 field align-self-center">
+          <label for="fieldId">{{
+            messageTranslationPrefix + 'OPERATOR-ITEM' | translate
+          }}</label>
+          <p-dropdown
+            (onChange)="markOperatorAsDirty()"
+            id="fieldId"
+            [options]="formGroup.get('operators')?.value ?? []"
+            formControlName="operatorId"
+            placeholder="{{ messageTranslationPrefix + 'OPERATOR-ITEM' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="opratorId"
+            [showClear]="false"
+            [filter]="true"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="formGroup"
+            [controlName]="'operatorId'"
+            [validationErrorList]="['required', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+        <ng-container *ngIf="!formGroup.get('isList')?.value">
+          <ng-container *ngIf="!formGroup.get('twoInput')?.value">
+            <div class="sm:col-12 md:col-2 field align-self-center">
+              <label for="value1">{{
+                messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="value1"
+                type="number"
+                placeholder="{{
+                  messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate
+                }}"
+                formControlName="value1"
+              />
+              <lib-form-validation-error
+                [formInstance]="formGroup"
+                [controlName]="'value1'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+          </ng-container>
+          <ng-container *ngIf="formGroup.get('twoInput')?.value">
+            <div class="sm:col-12 md:col-2 field align-self-center">
+              <label for="value1">{{
+                messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="value1"
+                type="number"
+                placeholder="{{
+                  messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate
+                }}"
+                formControlName="value1"
+              />
+              <lib-form-validation-error
+                [formInstance]="formGroup"
+                [controlName]="'value1'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-2 field align-self-center">
+              <label for="value2">{{
+                messageTranslationPrefix + 'VALUE-TWO-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="value2"
+                type="number"
+                placeholder="{{
+                  messageTranslationPrefix + 'VALUE-TWO-ITEM' | translate
+                }}"
+                formControlName="value2"
+              />
+              <lib-form-validation-error
+                [formInstance]="formGroup"
+                [controlName]="'value2'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+          </ng-container>
+        </ng-container>
+        <ng-container *ngIf="formGroup.get('isList')?.value">
+          <div class="sm:col-12 md:col-2 field align-self-center">
+            <label for="value1">{{
+              messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate
+            }}</label>
+            <p-multiSelect
+              id="value1"
+              [options]="formGroup.get('list')?.value ?? []"
+              class="p-multiselect-custom"
+              placeholder="{{ messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              placeholder="{{ messageTranslationPrefix + 'VALUE-ONE-ITEM' | translate }}"
+              appendTo="body"
+              appRtl
+              formControlName="value1"
+              display="chip"
+              styleClass="p-dropdown-custom"
+              [showClear]="true"
+            ></p-multiSelect>
+            <lib-form-validation-error
+              [formInstance]="formGroup"
+              [controlName]="'value1'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+        </ng-container>
+
+        <div class="sm:col-12 md:col-1 align-self-center and-or-wrapper">
+          <div class="and-or-options">
+            <p-selectButton
+              [options]="andOrOptions"
+              optionLabel="label"
+              optionValue="value"
+              appRtl
+              formControlName="andOrOperator"
+            >
+            </p-selectButton>
+          </div>
+        </div>
+      </div>
+    </form>
+  </p-accordionTab>
+</p-accordion>

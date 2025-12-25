@@ -1,0 +1,166 @@
+<form [formGroup]="formInstance">
+  <div class="personal-refuse-reason-wrapper grid p-fluid relative">
+    <div class="col-12 flex flex-row justify-content-start align-items-center mb-3 mt-2">
+      <button
+        pButton
+        class="p-button"
+        icon="pi pi-plus"
+        (click)="addRefuseItem()"
+        [disabled]="
+          (buttonTabRoles | checkTabRole : 'RT_REJECTS' : 'enabledTabs') ||
+          rejectionReasonsService.pervState === 'REFUSED'
+        "
+      ></button>
+    </div>
+    <ng-container formArrayName="refuseReasons">
+      <ng-container *ngFor="let item of getRefusseArray.controls; let idx = index">
+        <ng-container [formGroupName]="idx">
+          <div class="col-12 grid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="refuseId">{{
+                messageTranslationPrefix + 'REFUSE-REASON-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                inputId="refuseId"
+                [options]="refuseList"
+                placeholder="{{
+                  messageTranslationPrefix + 'REFUSE-REASON-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                appRtl
+                formControlName="itemId"
+                (onChange)="onChangeItemId($event.value, idx)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [formArrayInstance]="'refuseReasons'"
+                [formControlIndex]="idx"
+                [controlName]="'itemId'"
+                [validationErrorList]="['required']"
+              >
+              </lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="reasonTextId">{{
+                messageTranslationPrefix + 'REFUSE-REASON-DETAIL-ITEM' | translate
+              }}</label>
+              <input
+                id="reasonTextId"
+                pInputText
+                type="text"
+                placeholder="{{
+                  messageTranslationPrefix + 'REFUSE-REASON-DETAIL-ITEM' | translate
+                }}"
+                class="p-input-text-custom"
+                formControlName="rejectedComment"
+              />
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [formArrayInstance]="'refuseReasons'"
+                [formControlIndex]="idx"
+                [controlName]="'rejectedComment'"
+                [validationErrorList]="[
+                  'required',
+                  'startWithSpace',
+                  'firstLetterNotEnglishArabicAlphaNumeric'
+                ]"
+              >
+              </lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-2 field">
+              <label for="status">{{
+                messageTranslationPrefix + 'REFUSE-REASON-STATUS-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                inputId="status"
+                [options]="statusList"
+                placeholder="{{
+                  messageTranslationPrefix + 'REFUSE-REASON-STATUS-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                appRtl
+                formControlName="status"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <ng-container *ngIf="getRefusseArray.value[idx].itemId == 701">
+                <label for="docId">{{
+                  messageTranslationPrefix + 'REFUSE-REASON-DOCS-ITEM' | translate
+                }}</label>
+                <p-multiSelect
+                  id="docId"
+                  [options]="docsList"
+                  class="p-multiselect-custom"
+                  optionLabel="{{ currentLanguage === 'ar' ? 'docNameAr' : 'docNameEn' }}"
+                  optionValue="docId"
+                  placeholder="{{
+                    messageTranslationPrefix + 'REFUSE-REASON-DOCS-ITEM' | translate
+                  }}"
+                  appendTo="body"
+                  appRtl
+                  formControlName="ids"
+                  display="chip"
+                ></p-multiSelect>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [formArrayInstance]="'refuseReasons'"
+                  [formControlIndex]="idx"
+                  [controlName]="'ids'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </ng-container>
+            </div>
+            <div
+              class="col-1 field flex flex-column justify-content-center align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-times"
+                class="p-button-rounded p-button-danger p-button-text mt-2"
+                (click)="removeRefuseItem(idx)"
+                *ngIf="getRefusseArray.length"
+                [disabled]="rejectionReasonsService.pervState === 'REFUSED'"
+              ></button>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        [disabled]="buttonTabRoles | checkTabRole : 'RT_REJECTS' : 'enabledTabs'"
+        *ngIf="fundState !== 'REFUSED'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </div>
+</form>

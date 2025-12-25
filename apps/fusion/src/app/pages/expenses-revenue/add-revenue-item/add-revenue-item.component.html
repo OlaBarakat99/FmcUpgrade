@@ -1,0 +1,240 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="revenueAddForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'REVENUE-SETUP-DATA-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="revCode">{{
+              messageTranslationPrefix + 'REV-CODE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="revCode"
+              [options]="revenueList"
+              formControlName="revCode"
+              placeholder="{{ messageTranslationPrefix + 'REV-CODE-TEXT' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="revCode"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="revenueAddForm"
+              [controlName]="'revCode'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="amount">{{
+              messageTranslationPrefix + 'AMOUNT-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="amount"
+              type="number"
+              placeholder="{{ messageTranslationPrefix + 'AMOUNT-TEXT' | translate }}"
+              formControlName="amount"
+              (ngModelChange)="getNewBalance()"
+            />
+            <lib-form-validation-error
+              [formInstance]="revenueAddForm"
+              [controlName]="'amount'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+              formControlName="notes"
+            />
+            <lib-form-validation-error
+              [formInstance]="revenueAddForm"
+              [controlName]="'notes'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refno">{{
+              messageTranslationPrefix + 'REFERENCE-NUMBER-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="refno"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-NUMBER-TEXT' | translate
+              }}"
+              formControlName="refno"
+            />
+            <lib-form-validation-error
+              [formInstance]="revenueAddForm"
+              [controlName]="'refno'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refdate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-TEXT' | translate
+            }}</label>
+            <p-calendar
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-TEXT' | translate
+              }}"
+              formControlName="refdate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="revenueAddForm"
+              [controlName]="'refdate'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="balance">{{
+              messageTranslationPrefix + 'USR-CURR-BALANCE-TEXT' | translate
+            }}</label>
+            <input pInputText disabled [value]="balance" id="balance" />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="newBalance">{{
+              messageTranslationPrefix + 'USR-NEW-BALANCE-TEXT' | translate
+            }}</label>
+            <input pInputText disabled [value]="newBalance ?? ''" id="newBalance" />
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'REVENUE-DOCUMENTS-TAB' | translate"
+        [selected]="true"
+      >
+        <ng-container formArrayName="documents">
+          <ng-container *ngFor="let paramItem of getDataArray().controls; let i = index">
+            <ng-container [formGroupName]="i">
+              <div class="p-fluid grid">
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="notes">{{
+                    messageTranslationPrefix + 'NOTES-TEXT' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="notes"
+                    type="text"
+                    placeholder="{{
+                      messageTranslationPrefix + 'NOTES-TEXT' | translate
+                    }}"
+                    formControlName="notes"
+                  />
+                  <lib-form-validation-error
+                    [formInstance]="revenueAddForm"
+                    [formArrayInstance]="'documents'"
+                    [formControlIndex]="i"
+                    [controlName]="'notes'"
+                    [validationErrorList]="['required']"
+                  >
+                  </lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="services">{{
+                    messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                  }}</label>
+                  <div
+                    class="border-dashed border-primary border-round w-full relative h-50"
+                  >
+                    <div
+                      class="file-icon-item flex flex-row justify-content-center align-items-center mt-1"
+                    >
+                      <i class="pi pi-upload text-lg text-primary font-bold"></i>
+                      <span class="mx-2">{{
+                        messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                      }}</span>
+                      <input
+                        type="file"
+                        pInputText
+                        class="opacity-0 w-full h-full absolute z-2"
+                        (change)="onUploadFile($event, i)"
+                        accept=".pdf"
+                        #uploadFileItem
+                      />
+                    </div>
+                  </div>
+                </div>
+                <div class="sm:col-3 md:col-3 align-self-center">
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-plus"
+                    class="p-button-rounded mx-1 p-button-info p-button-sm"
+                    (click)="addDataArrayItem()"
+                  ></button>
+                  <button
+                    *ngIf="getDataArray().length > 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="removeDataArrayItem(i)"
+                  ></button>
+                  <button
+                    *ngIf="getDataArray() && getDataArray().length <= 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="clearDataArrayItem()"
+                  ></button>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,13 @@
+version: '3.7'
+services:
+  app:
+    build: .
+    command: sh -c "npm start:fusion"
+    ports:
+      - 5000:5000
+    working_dir: /usr/local/app
+    volumes:
+      - ./:/usr/local/app
+      - node_modules:/usr/local/app/node_modules
+volumes:
+  node_modules:

@@ -1,0 +1,256 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="assignBookItemForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'ASSIGN-BOOKS-TAB' | translate"
+        [selected]="true"
+      >
+        <p-card styleClass="shadow-2 mt-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-6 md:col-4 field">
+              <label for="bookType">{{
+                messageTranslationPrefix + 'BOOK-TYPE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="bookType"
+                [options]="booksTypesList"
+                formControlName="bookType"
+                placeholder="{{
+                  messageTranslationPrefix + 'BOOK-TYPE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-6 md:col-4 field">
+              <label for="fromSerial">{{
+                messageTranslationPrefix + 'FROM-SERIAL-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="fromSerial"
+                type="number"
+                placeholder="{{
+                  messageTranslationPrefix + 'FROM-SERIAL-ITEM' | translate
+                }}"
+                formControlName="fromSerial"
+              />
+            </div>
+            <div class="sm:col-6 md:col-4 field">
+              <label for="toSerial">{{
+                messageTranslationPrefix + 'TO-SERIAL-ITEM' | translate
+              }}</label>
+              <input
+                pInputText
+                id="toSerial"
+                type="number"
+                placeholder="{{
+                  messageTranslationPrefix + 'TO-SERIAL-ITEM' | translate
+                }}"
+                formControlName="toSerial"
+              />
+            </div>
+          </div>
+        </p-card>
+        <p-card styleClass="shadow-2 mt-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-6 md:col-4 field">
+              <label for="assignTo">{{
+                messageTranslationPrefix + 'BOOK-ASSIGN-TO-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="assignTo"
+                [options]="booksAssignToList"
+                formControlName="assignTo"
+                placeholder="{{
+                  messageTranslationPrefix + 'BOOK-ASSIGN-TO-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+                (onChange)="onAssignToChange($event.value)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="assignBookItemForm"
+                [controlName]="'assignTo'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-4 field" *ngIf="branchesFlag">
+              <label for="assignCode">{{
+                messageTranslationPrefix + 'BOOK-ASSIGN-CODE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="assignCode"
+                [options]="branchesList"
+                formControlName="assignCode"
+                placeholder="{{
+                  messageTranslationPrefix + 'BOOK-ASSIGN-CODE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="brcode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="assignBookItemForm"
+                [controlName]="'assignCode'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-4 field" *ngIf="!branchesFlag">
+              <label for="assignCode">{{
+                messageTranslationPrefix + 'BOOK-ASSIGN-CODE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="assignCode"
+                [options]="usersList"
+                formControlName="assignCode"
+                placeholder="{{
+                  messageTranslationPrefix + 'BOOK-ASSIGN-CODE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="usrno"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="assignBookItemForm"
+                [controlName]="'assignCode'"
+                [validationErrorList]="['required', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </p-card>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'FUNDING-PRODUCTS-TAB' | translate"
+        [selected]="true"
+      >
+      <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-plus"
+      class="p-button-rounded mx-1 p-button-info p-button-sm"
+      (click)="addDataArrayItem()"
+    ></button>
+      <ng-container *ngFor="let paramItem of getDataArray().controls; let i = index">
+
+        <ng-container formArrayName="products">
+
+            <ng-container [formGroupName]="i">
+              <div class="p-fluid grid">
+                <div class="sm:col-6 md:col-4 field">
+                  <label for="prodType">{{
+                    messageTranslationPrefix + 'PROD-TYPE-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="prodType"
+                    [options]="prodTypeList"
+                    formControlName="prodType"
+                    placeholder="{{
+                      messageTranslationPrefix + 'PROD-TYPE-ITEM' | translate
+                    }}"
+                    [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                    optionValue="prodType"
+                    [showClear]="false"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                    (onChange)="onProductTypeChange($event, i)"
+                  ></p-dropdown>
+         
+                </div>
+                <div class="sm:col-6 md:col-4 field">
+                  <label for="loanType">{{
+                    messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="loanType"
+                    [options]="paramItem.get('list')?.value ?? []"
+                    formControlName="loanType"
+                    placeholder="{{
+                      messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                    }}"
+                    [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                    optionValue="loanType"
+                    [showClear]="false"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                  ></p-dropdown>
+                </div>
+                <div class="sm:col-3 md:col-1 align-self-center">
+                  <button
+                    *ngIf="getDataArray().length >= 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="removeDataArrayItem(i)"
+                  ></button>
+                  <!-- <button
+                    *ngIf="getDataArray() && getDataArray().length <= 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="clearDataArrayItem()"
+                  ></button> -->
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [disabled]="this.assignBookItemForm.invalid"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="update()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

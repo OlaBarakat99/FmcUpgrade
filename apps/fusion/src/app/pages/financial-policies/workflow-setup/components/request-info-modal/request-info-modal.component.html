@@ -1,0 +1,98 @@
+<form [formGroup]="formInstance">
+  <section class="permission-modal-wrapper relative">
+    <ng-container formArrayName="wfStagesRows">
+      <ng-container
+        *ngFor="let wfItem of getWfStageRowsArray.controls; let rowIdx = index"
+      >
+        <ng-container *ngIf="rowIdx === parentIndex">
+          <ng-container [formGroupName]="rowIdx">
+            <ng-container [formGroupName]="'wfStagesEntity'">
+              <div class="grid p-fluid p-0 m-0" [formGroupName]="'wfStagesTabsEntities'">
+                <div
+                  class="col-12 flex flex-row justify-content-end align-items-center mb-2"
+                >
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-times"
+                    class="p-button-rounded p-button-danger p-button-text"
+                    (click)="closeDialog()"
+                  ></button>
+                </div>
+                <div class="col-12 grid p-fluid my-2 p-0 m-0">
+                  <div class="sm:col-12 md:col-6 field">
+                   <div class="flex flex-row justify-content-between align-items-center">
+                    <label for="visibletabsId">{{
+                      messageTranslationPrefix + 'PROC-VISIBLE-TABS' | translate
+                    }}</label>
+                    <span (click)="copyEnableTabs(rowIdx)"><i class="pi pi-copy"></i></span>
+                   </div>
+                    <p-multiSelect
+                      inputId="visibletabsId"
+                      appRtl
+                      [options]="visibalTabList"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PROC-VISIBLE-TABS' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      display="chip"
+                      formControlName="visibleTabs"
+                      class="p-multiselect-custom"
+                    ></p-multiSelect>
+                    <lib-form-validation-error
+                      [formInstance]="formInstance"
+                      [controlName]="'wfStagesTabsEntities.visibleTabs'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-6 field">
+                    <label for="editTabsId">{{
+                      messageTranslationPrefix + 'PROC-STAGE-TEXT' | translate
+                    }}</label>
+                    <p-multiSelect
+                      inputId="editTabsId"
+                      appRtl
+                      [options]="editableTabsList"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PROC-STAGE-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      display="chip"
+                      formControlName="enabledTabs"
+                      class="p-multiselect-custom"
+                    ></p-multiSelect>
+                    <lib-form-validation-error
+                      [formInstance]="formInstance"
+                      [controlName]="'wfStagesTabsEntities.enabledTabs'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                </div>
+                <div
+                  class="col-12 flex flex-row justify-content-center align-items-center"
+                >
+                  <button
+                    pButton
+                    type="button"
+                    class="p-button w-3"
+                    [label]="commonMessages + 'SAVE-TEXT' | translate"
+                    (click)="save()"
+                  ></button>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+  </section>
+</form>

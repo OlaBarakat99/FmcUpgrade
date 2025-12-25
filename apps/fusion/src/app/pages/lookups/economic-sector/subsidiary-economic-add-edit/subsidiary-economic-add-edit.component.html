@@ -1,0 +1,132 @@
+<div class="subsidiary-economic-add-edit-wrapper">
+  <div
+    class="subsidiary-economic-add-edit-header flex flex-row justify-content-between align-items-center p-2 my-2 border-bottom-1"
+  >
+    <p class="m-0 text-xl font-bold">
+      {{
+        isEditMode === 'INSERT'
+          ? (messageTranslationPrefix + 'ECONOMIC-INSERT-TITLE' | translate)
+          : (messageTranslationPrefix + 'ECONOMIC-UPDATE-TITLE' | translate)
+      }}
+    </p>
+
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+  <form [formGroup]="subsidiaryForm">
+    <div class="subsidiary-economic-add-edit-content p-2 my-2 p-fluid grid">
+      <div class="md:col-4 sm:col-12 field">
+        <label for="economicId">{{
+          messageTranslationPrefix + 'ECONOMIC-SECTOR-FIELD' | translate
+        }}</label>
+        <p-dropdown
+          inputId="economicId"
+          [options]="economicList"
+          formControlName="codeId_1"
+          placeholder="{{
+            messageTranslationPrefix + 'ECONOMIC-SECTOR-FIELD' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId_1"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          (onChange)="onSubsidiaryChange($event)"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="subsidiaryForm"
+          [controlName]="'codeId_1'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="md:col-4 sm:col-12 field">
+        <label for="economicAnayticId">{{
+          messageTranslationPrefix + 'ECONOMIC-ANALYTIC-FIELD' | translate
+        }}</label>
+        <p-dropdown
+          inputId="economicAnayticId"
+          [options]="economicAnalyticList"
+          formControlName="codeId_2"
+          placeholder="{{
+            messageTranslationPrefix + 'ECONOMIC-ANALYTIC-FIELD' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId_2"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="subsidiaryForm"
+          [controlName]="'codeId_2'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="md:col-4 sm:col-12 field">
+        <label for="nameArId">{{
+          messageTranslationPrefix + 'ARABIC-NAME-TEXT' | translate
+        }}</label>
+        <input id="nameArId" pInputText type="text" formControlName="nameAr" />
+        <lib-form-validation-error
+          [formInstance]="subsidiaryForm"
+          [controlName]="'nameAr'"
+          [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="md:col-4 sm:col-12 field">
+        <label for="nameEnId">{{
+          messageTranslationPrefix + 'ENGLISH-NAME-TEXT' | translate
+        }}</label>
+        <input id="nameEnId" pInputText type="text" formControlName="nameEn" />
+        <lib-form-validation-error
+          [formInstance]="subsidiaryForm"
+          [controlName]="'nameEn'"
+          [validationErrorList]="['required', 'startWithSpace', 'notEnglish']"
+        ></lib-form-validation-error>
+      </div>
+    </div>
+    <div
+      class="subsidiary-economic-add-edit-footer p-2 flex sm:flex-column md:flex-row md:justify-content-center md:align-items-center sm:justify-content-center sm:align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised mx-1 sm:w-full md:w-3 sm:w-full sm:mb-1"
+        (click)="isEditMode === 'INSERT' ? save() : update()"
+      ></button>
+      <button
+        *ngIf="false"
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'RESET-TEXT' | translate"
+        class="p-button-raised p-button-warning mx-1 md:w-3 sm:w-full sm:mb-1"
+        (click)="resetForm()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button-raised p-button-danger mx-1 md:w-3 sm:w-full sm:mb-1"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</div>

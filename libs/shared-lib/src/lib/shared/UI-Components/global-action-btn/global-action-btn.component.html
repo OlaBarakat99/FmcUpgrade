@@ -1,0 +1,11 @@
+<div class="global-action-btn-wrapper">
+  <button
+    pButton
+    type="button"
+    class="action-btn"
+    label="{{ 'TABLE.Action' | translate }}"
+    icon="pi pi pi-cog"
+    (click)="onClick(); menu.toggle($event)"
+  ></button>
+  <p-menu #menu [popup]="true" [model]="items" appendTo="body"></p-menu>
+</div>

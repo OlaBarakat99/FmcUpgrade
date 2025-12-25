@@ -1,0 +1,168 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="recieveBookItemForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BOOKS-DATA-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="bookType">{{
+              messageTranslationPrefix + 'BOOK-TYPE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="bookType"
+              [options]="booksTypesList"
+              formControlName="bookType"
+              placeholder="{{ messageTranslationPrefix + 'BOOK-TYPE-ITEM' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="recieveBookItemForm"
+              [controlName]="'bookType'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="recievedBooks">{{
+              messageTranslationPrefix + 'RECIEVED-BOOKS-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="recievedBooks"
+              formControlName="recievedBooks"
+              [min]="0"
+              [max]="100"
+              placeholder="{{
+                messageTranslationPrefix + 'RECIEVED-BOOKS-ITEM' | translate
+              }}"
+              (ngModelChange)="OnFieldsChange()"
+            ></p-inputNumber>
+            <lib-form-validation-error
+            [formInstance]="recieveBookItemForm"
+            [controlName]="'recievedBooks'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="fromSerial">{{
+              messageTranslationPrefix + 'FROM-SERIAL-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="fromSerial"
+              formControlName="fromSerial"
+              [min]="1"
+              [max]="9999999999999999"
+              placeholder="{{
+                messageTranslationPrefix + 'FROM-SERIAL-ITEM' | translate
+              }}"
+              (ngModelChange)="OnFieldsChange()"
+            ></p-inputNumber>
+            <lib-form-validation-error
+            [formInstance]="recieveBookItemForm"
+            [controlName]="'fromSerial'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="recievedPapers">{{
+              messageTranslationPrefix + 'RECIEVED-PAPERS-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="recievedPapers"
+              [min]="1"
+              [max]="9999999999999999"
+              formControlName="recievedPapers"
+              placeholder="{{
+                messageTranslationPrefix + 'RECIEVED-PAPERS-ITEM' | translate
+              }}"
+              (ngModelChange)="OnFieldsChange()"
+            ></p-inputNumber>
+            <lib-form-validation-error
+            [formInstance]="recieveBookItemForm"
+            [controlName]="'recievedPapers'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BOOKS-DETAILS-TAB' | translate"
+        [selected]="true"
+      >
+        <ng-container formArrayName="serials">
+          <ng-container *ngFor="let paramItem of getDataArray().controls; let i = index">
+            <ng-container [formGroupName]="i">
+              <div class="p-fluid grid">
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="fromSerial">{{
+                    messageTranslationPrefix + 'FROM-SERIAL-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="fromSerial"
+                    type="number"
+                    placeholder="{{
+                      messageTranslationPrefix + 'FROM-SERIAL-ITEM' | translate
+                    }}"
+                    formControlName="fromSerial"
+                  />
+                </div>
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="toSerial">{{
+                    messageTranslationPrefix + 'TO-SERIAL-ITEM' | translate
+                  }}</label>
+                  <input
+                    pInputText
+                    id="toSerial"
+                    type="number"
+                    placeholder="{{
+                      messageTranslationPrefix + 'TO-SERIAL-ITEM' | translate
+                    }}"
+                    formControlName="toSerial"
+                  />
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [disabled]="this.recieveBookItemForm.invalid"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="update()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

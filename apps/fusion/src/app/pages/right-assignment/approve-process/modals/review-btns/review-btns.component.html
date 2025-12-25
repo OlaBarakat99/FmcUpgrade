@@ -1,0 +1,44 @@
+<section class="review-modal-wrapper relative">
+  <div class="grid p-fluid p-0 m-0">
+    <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 grid p-fluid my-2 p-0 m-0">
+      <div class="sm:col-12 md:col-12 field">
+        <label for="selectedButtons">{{
+          messageTranslationPrefix + 'STAGE-REQUEST-ORDERS-TEXT' | translate
+        }}</label>
+        <p-multiSelect
+          id="selectedButtons"
+          [options]="stageButtonsList"
+          optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+          optionValue="codeId"
+          placeholder="{{
+            messageTranslationPrefix + 'STAGE-REQUEST-ORDERS-TEXT' | translate
+          }}"
+          appendTo="body"
+          appRtl
+          class="p-multiselect-custom"
+          [(ngModel)]="selectedButtons"
+          display="chip"
+        ></p-multiSelect>
+      </div>
+    </div>
+    <div class="col-12 flex flex-row justify-content-center align-items-center">
+      <button
+        pButton
+        type="button"
+        class="p-button w-3"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="saveData()"
+      ></button>
+    </div>
+  </div>
+</section>

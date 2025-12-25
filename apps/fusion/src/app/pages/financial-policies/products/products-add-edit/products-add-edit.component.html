@@ -1,0 +1,127 @@
+<section class="products-page-wrapper p-fluid grid m-0">
+  <form [formGroup]="productsForm" class="w-full">
+    <div class="products-container-wrapper col-11 mx-auto grid">
+      <div class="col-12">
+        <p-tabView
+          [activeIndex]="activeIndex"
+          [scrollable]="false"
+          [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'"
+          class="p-tab-custom p-tab-custom-center justify-content-center"
+          styleClass="justify-content-center"
+          appRtl
+        >
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'FINANCE-PRODUCT-HEADER' | translate"
+          >
+            <micro-finance-financing-product
+              [formInstance]="productsForm"
+              [isEditMode]="isEditMode"
+            ></micro-finance-financing-product>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'FINANCE-SLIDES-HEADER' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+          >
+            <ng-template pTemplate="content">
+              <micro-finance-financing-slides
+                [formInstance]="productsForm"
+                [isEditMode]="isEditMode"
+                [layersData]="layersData"
+                (copyDataRefresh)="copyDataRefresh($event)"
+              ></micro-finance-financing-slides>
+            </ng-template>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'PAYMENT-PRIORTY-HEADER' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+            [cache]="false"
+          >
+            <ng-template pTemplate="content">
+              <micro-finance-payment-priority
+                [formInstance]="productsForm"
+                [isEditMode]="isEditMode"
+              ></micro-finance-payment-priority
+            ></ng-template>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'LATE-FINNES-HEADER' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+            [cache]="false"
+          >
+            <micro-finance-late-fines
+              [formInstance]="productsForm"
+              [isEditMode]="isEditMode"
+            ></micro-finance-late-fines>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'PERMISSIONS-TEXT' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+          >
+            <ng-template pTemplate="content">
+              <micro-finance-permissions-tab
+                [formInstance]="productsForm"
+                [isEditMode]="isEditMode"
+              ></micro-finance-permissions-tab>
+            </ng-template>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'FINANCIAL-TEXT' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+          >
+            <ng-template pTemplate="content">
+              <micro-finance-financial-accounts
+                [formInstance]="productsForm"
+                [isEditMode]="isEditMode"
+                [financialData]="financialData"
+              ></micro-finance-financial-accounts>
+            </ng-template>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'ADDITIONAL-DATA-TEXT' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+          >
+            <ng-template pTemplate="content">
+              <micro-finance-additional-info
+                [formInstance]="productsForm"
+                [isEditMode]="isEditMode"
+              ></micro-finance-additional-info>
+            </ng-template>
+          </p-tabPanel>
+          <p-tabPanel
+            [header]="messageTranslationPrefix + 'RENEW-RULES-TEXT' | translate"
+            [disabled]="
+              !productsForm.get('prodBasicInfo.prodType').value ||
+              !productsForm.get('prodBasicInfo.loanType').value
+            "
+          >
+            <ng-template pTemplate="content">
+              <micro-finance-renew-terms
+                [formInstance]="productsForm"
+                [isEditMode]="isEditMode"
+                [renewTerms]="renewTerms"
+              ></micro-finance-renew-terms>
+            </ng-template>
+          </p-tabPanel>
+        </p-tabView>
+      </div>
+    </div>
+  </form>
+</section>

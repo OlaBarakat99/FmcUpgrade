@@ -1,0 +1,129 @@
+<section class="update-user-data-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="updateUserDataForm">
+        <div class="update-user-data-content p-2 my-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-6 field p-col-custom">
+              <label for="brcode">{{
+                messageTranslationPrefix + 'BRANCH' | translate
+              }}</label>
+              <p-dropdown
+                [options]="branchesList"
+                placeholder="{{
+                  messageTranslationPrefix + 'BRANCH-SELECT-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="brcode"
+                [showClear]="false"
+                [filter]="true"
+                styleClass="p-dropdown-custom"
+                (onChange)="onBranceChange($event)"
+                formControlName="brCode"
+                appendTo="body"
+                appRtl
+              >
+              </p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-6 field p-col-custom">
+              <label for="usrno">{{
+                messageTranslationPrefix + 'USER' | translate
+              }}</label>
+              <p-dropdown
+                [options]="usersList"
+                placeholder="{{
+                  messageTranslationPrefix + 'USER-SELECT-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+                optionValue="usrno"
+                [showClear]="false"
+                [filter]="true"
+                styleClass="p-dropdown-custom"
+                (onChange)="onUserChange($event)"
+                formControlName="usrno"
+                appendTo="body"
+                appRtl
+              >
+              </p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="userId">{{
+                messageTranslationPrefix + 'USER-CODE' | translate
+              }}</label>
+              <input
+                pInputText
+                id="userId"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'USER-CODE' | translate }}"
+                formControlName="userId"
+              />
+              <lib-form-validation-error
+                [formInstance]="updateUserDataForm"
+                [controlName]="'userId'"
+                [validationErrorList]="['required']"
+              >
+              </lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-12 md:col-3 field p-col-custom">
+              <label for="pw">{{
+                messageTranslationPrefix + 'USER-NEW-PASSWORD' | translate
+              }}</label>
+              <p-password
+                appRtl
+                id="pw"
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full"
+                class="w-full passwrod"
+                formControlName="pw"
+              >
+              </p-password>
+              <lib-form-validation-error
+                [formInstance]="updateUserDataForm"
+                [controlName]="'pw'"
+                [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+              >
+              </lib-form-validation-error>
+            </div>
+            <div class="sm:col-4 md:col-3 field">
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="messageTranslationPrefix + 'RANDOM-PASSWORD' | translate"
+                class="p-button-outlined my-4"
+                (click)="randomPassword()"
+              ></button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="update-password-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            [disabled]="this.updateUserDataForm.invalid"
+            [label]="commonMessages + 'SAVE-TEXT' | translate"
+            class="p-button-raised p-button-raised-custom mx-1 md:w-2 sm:w-6"
+            (click)="save()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

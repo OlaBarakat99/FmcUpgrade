@@ -1,0 +1,55 @@
+<div
+  class="flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden login-page-wrapper"
+>
+  <div class="grid justify-content-center p-2 lg:p-0" style="min-width: 50%">
+    <div class="sm:col-12 md:col-10 md:mx-auto p-1 border-round-sm">
+      <div
+        class="h-full w-full m-0 py-4 px-1 main-box-wrapper"
+        style="border-radius: 40px"
+      >
+        <div class="col-12 mt-1 xl:mt-0 text-center">
+          <img
+            src="assets/images/{{
+              layoutService.config.colorScheme === 'light' ? 'Artboard' : 'Artboard'
+            }}.png"
+            alt="fusion logo"
+            class="mb-1"
+            style="width: 150px"
+          />
+          <p class="m-0 text-lg font-bold text-orange-500">
+            {{ messageTranslationPrefix + 'SELECT-WROK-ROLES-TEXT' | translate }}
+          </p>
+        </div>
+
+        <!-- select permission model -->
+
+        <div
+          class="w-full p-3 flex flex-column justify-content-center align-items-center p-fluid"
+        >
+          <div class="col-8 mx-auto field">
+            <label for="selectRoleId">{{
+              messageTranslationPrefix + 'SELECT-WROK-ROLES-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              itemid="selectRoleId"
+              [options]="availableRolesList"
+              [(ngModel)]="selectedRoles"
+              placeholder="{{
+                (messageTranslationPrefix + 'SELECT-WROK-ROLES-TEXT' | translate) ||
+                  'إختيار الصلاحية'
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'roleNameAr' : 'roleNameEn'"
+              optionValue="roleId"
+              [showClear]="false"
+              [filter]="false"
+              appendTo="body"
+              class="p-dropdown-custom"
+              (onChange)="onRolesChanges($event)"
+              appRtl
+            ></p-dropdown>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

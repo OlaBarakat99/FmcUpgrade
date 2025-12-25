@@ -1,0 +1,203 @@
+  <section class="gl-cash-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="glCashForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="brCode">{{
+              messageTranslationPrefix + 'GL-CASH-BRANCH-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="brCode"
+              [options]="branchList"
+              formControlName="brCode"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-BRANCH-TEXT' | translate
+              }}"
+              [optionLabel]="glCashLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="brcode"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="glCashForm"
+              [controlName]="'brCode'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="usrNo">{{
+              messageTranslationPrefix + 'GL-CASH-USER-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="usrNo"
+              [options]="parentList"
+              formControlName="usrNo"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-USER-TEXT' | translate
+              }}"
+              [optionLabel]="glCashLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+              optionValue="usrno"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="glCashForm"
+              [controlName]="'usrNo'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="boxType">{{
+              messageTranslationPrefix + 'GL-CASH-TYPE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="boxType"
+              [options]="glBoxTypesList"
+              formControlName="boxType"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-TYPE-TEXT' | translate
+              }}"
+              [optionLabel]="glCashLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="glCashForm"
+              [controlName]="'boxType'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="curCode">{{
+              messageTranslationPrefix + 'GL-CASH-CURRENCY-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              inputId="curCode"
+              [options]="currencyList"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-CURRENCY-TEXT' | translate
+              }}"
+              [optionLabel]="glCashLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="curcode"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              class="p-dropdown-custom"
+              formControlName="curCode"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="glCashForm"
+              [controlName]="'curCode'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="glNo">{{
+              messageTranslationPrefix + 'GL-CASH-DERINTGLNO-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              inputId="glNo"
+              [options]="glNumberList"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-DERINTGLNO-ITEM' | translate
+              }}"
+              [optionLabel]="glCashLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="glno"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              class="p-dropdown-custom"
+              formControlName="glNo"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="glCashForm"
+              [controlName]="'glNo'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="subGl">{{
+              messageTranslationPrefix + 'GL-CASH-DERINTGLNOSUB-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="subGl"
+              [options]="SubglList"
+              formControlName="subGl"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-DERINTGLNOSUB-ITEM' | translate
+              }}"
+              [optionLabel]="glCashLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="subgl"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="balance">{{
+              messageTranslationPrefix + 'GL-CASH-BALANCE-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              inputId="balance"
+              [min]="0"
+              [max]="200"
+              placeholder="{{
+                messageTranslationPrefix + 'GL-CASH-BALANCE-TEXT' | translate
+              }}"
+              formControlName="balance"
+            ></p-inputNumber>
+          </div>
+        </div>
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <ng-container *ngIf="isEditMode !== 'VIEW'">
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="
+                isEditMode === 'INSERT'
+                  ? (commonMessages + 'SAVE-TEXT' | translate)
+                  : (commonMessages + 'EDIT-TEXT' | translate)
+              "
+              class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+              (click)="save()"
+            ></button>
+          </ng-container>
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+            (click)="closeDialog()"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

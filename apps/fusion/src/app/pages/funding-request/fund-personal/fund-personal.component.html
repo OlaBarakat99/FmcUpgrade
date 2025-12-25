@@ -1,0 +1,190 @@
+<section class="fund-personal-wrapper relative p-fluid grid m-0">
+  <div class="col-11 mx-auto">
+    <div
+      class="personal-action-wrapper mb-4 mt-1 p-y flex flex-row justify-content-start align-items-center"
+    >
+      <button
+        type="button"
+        pButton
+        icon="pi pi-cog mx-1"
+        class="mx-2"
+        (click)="toggleMenu($event)"
+        [disabled]="!fundPersonalForm.get('fundInfo.serviceId').value"
+        [pTooltip]="messageTranslationPrefix + 'ACTION-ORDER-HANDLE-BTN' | translate"
+        tooltipPosition="top"
+      ></button>
+      <p-menu
+        #orderMenu
+        [popup]="true"
+        [model]="requestOrderMenu"
+        appendTo="body"
+      ></p-menu>
+      <button
+        type="button"
+        pButton
+        icon="pi pi-print mx-1"
+        class="mx-2 p-button-outlined"
+        (click)="toggleReportsMenu($event)"
+        [pTooltip]="messageTranslationPrefix + 'ACTION-OVERVIEW-BTN' | translate"
+        tooltipPosition="top"
+      ></button>
+      <p-menu
+        #reportMenu
+        [popup]="true"
+        [model]="reportsOrderMenu"
+        appendTo="body"
+      ></p-menu>
+      <button
+        type="button"
+        pButton
+        icon="pi pi-eye mx-1"
+        class="mx-2 p-button-outlined"
+        [pTooltip]="messageTranslationPrefix + 'ACTION-CHANGE-VIEW-BTN' | translate"
+        tooltipPosition="top"
+      ></button>
+    </div>
+    <form [formGroup]="fundPersonalForm">
+      <div class="fund-personal-content grid p-fluid card bg-gray-50 shadow-1">
+        <div class="col-12">
+          <p-tabView
+            [activeIndex]="activeIndex"
+            [scrollable]="false"
+            [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'"
+            class="p-tab-custom p-tab-custom-center justify-content-center"
+            styleClass="justify-content-center"
+            (activeIndexChange)="onActiveIndexChangeRole($event)"
+            appRtl
+          >
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-FUND-DATA-HEADER' | translate"
+            >
+              <micro-finance-fund-personal-data
+                [formInstance]="fundPersonalForm"
+                [fundUpdateObj]="fundUpdateObj"
+                [buttonTabs]="fundTabsButtonsRoles"
+              ></micro-finance-fund-personal-data>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-WARRANTIES-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_GRANTS'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-warranties
+                  [formInstance]="fundPersonalForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-warranties>
+              </ng-template>
+            </p-tabPanel>
+
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-DOCUMENTS-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_DOCS'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-documents
+                  [formInstance]="fundPersonalForm"
+                  [updateObj]="fundUpdateObj"
+                  [isEditMode]="isEditMode"
+                  [currGuarName]="firstGuarName"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-documents>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-VISITS-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_CUST_VISIT'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-field-visit
+                  [formInstance]="fundPersonalForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-field-visit>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-GUAR-VISIT-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_GUARANTOR_VISIT'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-guar-visit
+                  *ngIf="activeIndex === 4"
+                  [formInstance]="fundPersonalForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-guar-visit>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="
+                messageTranslationPrefix + 'TAB-REFUSE-REASONS-HEADER' | translate
+              "
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_REJECTS'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-refuse-reasons
+                  [formInstance]="fundPersonalForm"
+                  [updateObj]="fundUpdateObj"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-refuse-reasons>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-FOLLOW-UP-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_FOLLOW_UP'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-follow-up
+                  [formInstance]="fundPersonalForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                >
+                </micro-finance-fund-personal-follow-up>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="
+                messageTranslationPrefix + 'TAB-FINAL-APPROVAL-HEADER' | translate
+              "
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_FINAL'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-final-approval
+                  [formInstance]="fundPersonalForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-final-approval>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-SEGEMNTATION-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_SEGMENTS'"
+              *ngIf="fundTabsButtonsRoles?.segmentationFlag == 'Y'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-personal-segmentation
+                  [formInstance]="fundPersonalForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-personal-segmentation>
+              </ng-template>
+            </p-tabPanel>
+          </p-tabView>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- save temp request modal -->
+
+<!-- header pdf action template -->
+<ng-template #headerActionTemp>
+  <div class="p-fluid grid">
+    <div class="col-12 mt-2">
+      <p class="m-0 text=base font-bold">Overview Report</p>
+    </div>
+  </div>
+</ng-template>

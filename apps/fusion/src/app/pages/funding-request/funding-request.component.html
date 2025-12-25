@@ -1,0 +1,272 @@
+<section class="funding-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                #sh
+                (input)="filterTableData(sh.value, 'contains')"
+                type="text"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+          <div class="action-side">
+            <p-splitButton
+              appRtl
+              icon="pi pi-refresh mx-1"
+              [model]="headerItems"
+              class="p-splitbutton-custom h-2"
+              (onClick)="refreshTable()"
+            ></p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            #dt
+            [globalFilterFields]="[
+              'custName',
+              'custId',
+              'serviceId',
+              'loanTypeNameAr',
+              'loanTypeNameEn',
+              'createdBrNameAr',
+              'createdBrNameEn'
+            ]"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            dataKey="serviceId"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="serviceId">
+                  <p-sortIcon field="serviceId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'ORDER-CODE' | translate }}
+                </th>
+                <th pSortableColumn="custId">
+                  <p-sortIcon field="custId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-ID' | translate }}
+                </th>
+                <th pSortableColumn="custName">
+                  <p-sortIcon field="custName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CLIENT-NAME' | translate }}
+                </th>
+                <th pSortableColumn="requiredValue">
+                  <p-sortIcon field="requiredValue"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'REQUIRED-AMT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'ORDER-STATUS' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'FUNDING-TYPE' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'BRANCH-NAME' | translate }}
+                </th>
+                <th>
+                  {{ commonMessages + 'SETTING-TEXT' | translate }}
+                </th>
+                <th></th>
+                <th></th>
+              </tr>
+            </ng-template>
+            <ng-template
+              pTemplate="body"
+              let-data
+              let-idx="rowIndex"
+              let-expanded="expanded"
+            >
+              <tr>
+                <td>
+                  {{ data?.serviceId }}
+                </td>
+                <td>
+                  {{ data?.custId }}
+                </td>
+                <td>
+                  {{ data?.custName ?? '' }}
+                </td>
+                <td>
+                  {{ data?.requiredValue ?? 0 }}
+                </td>
+                <td>
+                  <p-chip
+                    label="{{
+                      currentLanguage === 'ar'
+                        ? data.previousStatusNameAr ?? '-----'
+                        : data.previousStatusNameEn ?? '-----'
+                    }}"
+                    [styleClass]="
+                      data.details.previousStatus === 'SAVED'
+                        ? 'bg-yellow-100'
+                        : data.details.previousStatus === 'APPROVED'
+                        ? 'bg-green-100'
+                        : data.details.previousStatus === 'REFUSED'
+                        ? 'bg-red-100'
+                        : 'bg-orange-100'
+                    "
+                  ></p-chip>
+                </td>
+                <td>
+                  {{
+                    currentLanguage === 'ar' ? data.loanTypeNameAr : data.loanTypeNameEn
+                  }}
+                </td>
+                <td>
+                  {{
+                    currentLanguage === 'ar' ? data.createdBrNameAr : data.createdBrNameEn
+                  }}
+                </td>
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"
+                  ></button>
+                  <p-menu
+                    #tableMenu
+                    [popup]="true"
+                    [model]="tableMenuActions"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td>
+                <td></td>
+                <td>
+                  <button
+                    type="button"
+                    pButton
+                    pRipple
+                    [pRowToggler]="data"
+                    class="p-button-text p-button-rounded p-button-plain"
+                    [icon]="
+                      expanded
+                        ? 'pi pi-chevron-up text-2xl text-primary'
+                        : 'pi pi-chevron-down text-2xl text-primary'
+                    "
+                  ></button>
+                </td>
+              </tr>
+            </ng-template>
+            <!-- start epanded row-->
+            <ng-template pTemplate="rowexpansion" let-data let-nestIdx="rowIndex">
+              <tr>
+                <td colspan="10">
+                  <div class="p-3">
+                    <p-table [value]="getFilteredRows(nestIdx)">
+                      <ng-template pTemplate="header">
+                        <tr>
+                          <th>
+                            {{ messageTranslationPrefix + 'FUNDING-PERSON' | translate }}
+                          </th>
+                          <th>
+                            {{ messageTranslationPrefix + 'SENT-BY-USER' | translate }}
+                          </th>
+                          <th>
+                            {{ messageTranslationPrefix + 'PREVIOUS-ACTION' | translate }}
+                          </th>
+                          <th>
+                            {{
+                              messageTranslationPrefix + 'COMMENT-FROM-USERS' | translate
+                            }}
+                          </th>
+                          <!-- <th>
+                            {{
+                              messageTranslationPrefix + 'LAST-USER-VALIDTE' | translate
+                            }}
+                          </th> -->
+                          <th>
+                            {{ messageTranslationPrefix + 'DATE-CREATED' | translate }}
+                          </th>
+                          <th></th>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="body" let-order>
+                        <tr>
+                          <td>
+                            {{
+                              currentLanguage === 'ar'
+                                ? order.createdUsrNameAr
+                                : order.createdUsrNameEn
+                            }}
+                          </td>
+                          <td>
+                            {{
+                              currentLanguage === 'ar'
+                                ? order?.previousUsrNameAr ?? '-----'
+                                : order?.previousUsrNameEn ?? '-----'
+                            }}
+                          </td>
+                          <td>
+                            {{
+                              currentLanguage === 'ar'
+                                ? order?.previousRoleNameAr ?? '-----'
+                                : order?.previousRoleNameEn ?? '-----'
+                            }}
+                          </td>
+                          <td>
+                            {{ order.previousComment ?? '-----' }}
+                          </td>
+                          <td>{{ order?.createdDate }}</td>
+                          <td></td>
+                        </tr>
+                      </ng-template>
+                      <ng-template pTemplate="emptymessage">
+                        <tr>
+                          <td [colSpan]="10" class="text-center">
+                            <ng-container *ngIf="tableData && tableData.length <= 0">
+                              <app-table-not-data-found></app-table-not-data-found>
+                            </ng-container>
+                          </td>
+                        </tr>
+                      </ng-template>
+                    </p-table>
+                  </div>
+                </td>
+              </tr>
+            </ng-template>
+            <!-- end epanded row-->
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="10" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+<p-confirmDialog></p-confirmDialog>

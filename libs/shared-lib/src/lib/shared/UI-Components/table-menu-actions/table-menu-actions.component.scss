@@ -1,0 +1,33 @@
+@import "apps/fusion/src/assets/scss/customer-app.scss";
+.table-action-wrapper {
+  position: relative;
+  .table-action__menu {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    top: 101%;
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+    z-index: 999;
+    opacity: 0;
+    background: $white !important;
+    width: 135px;
+    min-height: 150px;
+    max-height: 225px;
+    padding: 3px;
+    transform: translateX(-50%);
+    border-radius: 5px;
+    border: 1px solid #dae2ec;
+    box-shadow: 0 5px 15px rgb(0 0 0 / 10%);
+    &--open {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+  &__icon > i {
+    position: relative;
+    top: 0px;
+    left: 24px;
+  }
+}

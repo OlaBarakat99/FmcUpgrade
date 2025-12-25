@@ -1,0 +1,151 @@
+<form [formGroup]="formInstance">
+  <div class="add-slide-modal-wrapper p-fluid grid relative mt-0">
+    <div
+      class="slide-modal-header mb-2 py-3 col-12 flex flex-row justify-content-between align-items-center"
+    ></div>
+    <div class="slide-modal-content col-12 grid p-fluid">
+      <div class="sm:col-12 md:col-4 field">
+        <label for="issueSourceCode">{{
+          messageTranslationPrefix + 'EXCHANGE-SOURCE-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          id="issueSourceCode"
+          [options]="issueSoruceList"
+          formControlName="issueSourceCode"
+          placeholder="{{
+            messageTranslationPrefix + 'EXCHANGE-SOURCE-TEXT' | translate
+          }}"
+          [optionLabel]="
+            currentLanguage === 'ar' ? 'sourceCodeNameAr' : 'sourceCodeNameEn'
+          "
+          optionValue="sourceCode"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'issueSourceCode'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="payKst">{{
+          messageTranslationPrefix + 'COLLECT-FIRST-INSTALLMENT-TEXT' | translate
+        }}</label>
+        <p-dropdown
+          id="payKst"
+          [options]="yesORnoList"
+          formControlName="payKst"
+          placeholder="{{
+            messageTranslationPrefix + 'COLLECT-FIRST-INSTALLMENT-TEXT' | translate
+          }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+          styleClass="p-dropdown-custom"
+          appRtl
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'payKst'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="refNo">{{
+          messageTranslationPrefix + 'REFERENCE-CODE-ITEM' | translate
+        }}</label>
+        <p-inputNumber
+          [useGrouping]="false"
+          inputId="refNo"
+          [min]="0"
+          [max]="200"
+          placeholder="{{ messageTranslationPrefix + 'REFERENCE-CODE-ITEM' | translate }}"
+          formControlName="refNo"
+        ></p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'refNo'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="refDate">{{
+          messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+        }}</label>
+        <p-calendar
+          placeholder="{{ messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate }}"
+          [showIcon]="true"
+          dateFormat="dd/mm/yy"
+          class="p-input-calendar-custom"
+          formControlName="refDate"
+          appendTo="body"
+          appRtl
+        ></p-calendar>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'refDate'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="notes">{{
+          messageTranslationPrefix + 'NOTES-ITEM' | translate
+        }}</label>
+        <input
+          pInputText
+          id="notes"
+          formControlName="notes"
+          type="text"
+          placeholder="{{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}"
+        />
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'notes'"
+          [validationErrorList]="['required', 'startWithSpace']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="totalAmount">{{
+          messageTranslationPrefix + 'TOTAL-ORDER-VALUE-ITEM' | translate
+        }}</label>
+        <p-inputNumber
+          [useGrouping]="false"
+          inputId="totalAmount"
+          [min]="0"
+          [max]="200"
+          placeholder="{{
+            messageTranslationPrefix + 'TOTAL-ORDER-VALUE-ITEM' | translate
+          }}"
+          [(ngModel)]="totalAmount"
+          [ngModelOptions]="{ standalone: true }"
+          [disabled]="true"
+        ></p-inputNumber>
+      </div>
+    </div>
+    <div
+      class="slide-modal-footer col-12 flex flex-row justify-content-center align-items-center"
+    >
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-primary w-2"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="addSlide()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-2 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </div>
+</form>

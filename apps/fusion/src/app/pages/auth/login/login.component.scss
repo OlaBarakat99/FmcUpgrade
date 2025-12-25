@@ -1,0 +1,49 @@
+@import '/src/assets/scss/customer-app.scss';
+
+.login-page-wrapper {
+  position: absolute;
+  top: 0;
+  background-image: url('../../../../assets/images/login-bg.svg') !important;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  #password1 {
+    .p-input-icon-right > i:last-of-type {
+      left: unset;
+      right: 8px;
+    }
+
+    .p-input-icon-right > .p-inputtext {
+      width: 100%;
+    }
+
+    &.rtl {
+      // .w-full {
+      //   position: relative;
+      //   width: 100% !important;
+      //   display: flex;
+      //   i:last-of-type {
+      //     left: 8px;
+      //     right: unset;
+      //   }
+      // }
+      .p-input-icon-right > i:last-of-type {
+        left: 8px;
+        right: unset;
+      }
+    }
+
+    .p-inputtext {
+      border: 0;
+    }
+  }
+
+  .main-box-wrapper {
+    background: linear-gradient(
+      141.51deg,
+      rgba(255, 255, 255, 0.8) 22.15%,
+      rgba(255, 255, 255, 0.736) 95.4%
+    );
+  }
+}

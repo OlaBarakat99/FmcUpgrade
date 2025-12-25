@@ -1,0 +1,39 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="formGroup" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <micro-finance-add-edit-credit-scoring-tabs
+        [formGroup]="creditScoringFormArrayControls[0]"
+        [tabsList]="tabsList"
+        [data]="data[0]"
+        [pageTitle]="pageTitle"
+      ></micro-finance-add-edit-credit-scoring-tabs>
+    </p-accordion>
+    <div
+      class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'EDIT-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

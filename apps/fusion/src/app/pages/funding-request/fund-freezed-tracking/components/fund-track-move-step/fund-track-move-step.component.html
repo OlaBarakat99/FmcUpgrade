@@ -1,0 +1,62 @@
+<section class="fund-track-move-step-wrapper relative">
+  <div class="grid p-fluid m-0 p-0 border-round-md">
+    <div
+      class="col-12 flex flex-row justify-content-between align-items-center mb-2"
+      style="border: 0px"
+    >
+      <div class="col-8 flex flex-row justify-content-end mb-2">
+        <p class="m-0 text-xl text-blue-700 font-semibold">
+          {{ messageTranslationPrefix + 'FUND-MOVE-TO-SPEC-STEP' | translate }}
+        </p>
+      </div>
+
+      <button
+        pButton
+        pRipple
+        style="border: 0px"
+        class="border-circle p-0 w-2rem h-2rem m-1 surface-400 text-white font-semibold flex align-items-center justify-content-center"
+        icon="pi pi-times"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 grid p-fluid my-2">
+      <div class="col-6 field">
+        <label for="stepId">{{
+          messageTranslationPrefix + 'SLIDE-STEP-CODE-ITEM' | translate
+        }}</label>
+        <p-dropdown
+          class="bg-blue-100"
+          [options]="stepsList"
+          [(ngModel)]="stageIdModel"
+          [placeholder]="messageTranslationPrefix + 'SLIDE-STEP-CODE-ITEM' | translate"
+          [optionLabel]="currentLanguage === 'ar' ? 'stageNameAr' : 'stageNameEn'"
+          optionValue="stageId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+        ></p-dropdown>
+      </div>
+      <div class="col-6 field">
+        <label for="stepId">{{
+          messageTranslationPrefix + 'SLIDE-STEP-NOTE-ITEM' | translate
+        }}</label>
+        <textarea
+          pInputTextarea
+          rows="1"
+          cols="30"
+          class="p-textarea-custom"
+          [(ngModel)]="commentModel"
+        ></textarea>
+      </div>
+    </div>
+    <div class="col-12 flex flex-row justify-content-end">
+      <button
+        pButton
+        type="button"
+        class="p-button w-2"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="saveMoveStep()"
+      ></button>
+    </div>
+  </div>
+</section>

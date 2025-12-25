@@ -1,0 +1,187 @@
+<form [formGroup]="formInstance">
+  <div class="slide-request-doc-modal-wrapper p-fluid grid relative mt-0">
+    <div
+      class="slide-modal-header mb-2 py-3 col-12 flex flex-row justify-content-between align-items-center"
+    >
+      <p class="m-0 text-xl font-bold">
+        {{ messageTranslationPrefix + 'SLIDE-FINANCE-DOCS-TEXT' | translate }}
+      </p>
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 flex flex-row justify-content-end align-items-center">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-plus"
+        class="p-button-raised border-none outline-none"
+        (click)="addDocItem()"
+      ></button>
+    </div>
+    <ng-container formArrayName="productsDocsDatas">
+      <ng-container *ngFor="let item of getDocArray.controls; let idx = index">
+        <ng-container [formGroupName]="idx">
+          <div class="slide-modal-content card bg-gray-50 mt-2 col-12 grid p-fluid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="docTypeId">{{
+                messageTranslationPrefix + 'SLIDE-DOC-TYPE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                inputId="docTypeId"
+                [options]="docTypeList"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-DOC-TYPE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="docType"
+                (onChange)="onDocTypeChange($event, idx)"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'docType'"
+                [formArrayInstance]="'productsDocsDatas'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="docTypeId">{{
+                messageTranslationPrefix + 'SLIDE-DOC-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                inputId="docTypeId"
+                [options]="item.get('docList')?.value ?? []"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-DOC-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="docId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="docId"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'docId'"
+                [formArrayInstance]="'productsDocsDatas'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field align-self-center">
+              <div class="field-checkbox mt-5">
+                <label for="financeCompId" class="mx-2">{{
+                  messageTranslationPrefix + 'SLIDE-FORCED-ITEM' | translate
+                }}</label>
+                <p-inputSwitch
+                  [trueValue]="'Y'"
+                  [falseValue]="'N'"
+                  inputId="financeCompId"
+                  formControlName="requiredFlag"
+                ></p-inputSwitch>
+              </div>
+            </div>
+            <div
+              class="sm:col-2 md:col-1 flex flex-row justify-content-center align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-times"
+                class="p-button-raised p-button-danger border-none outline-none mt-4"
+                (click)="removeDocItem(idx)"
+                *ngIf="getDocArray.length > 1"
+              ></button>
+            </div>
+            <div class="sm:col-12 md:col-6 field">
+              <label for="stepCodeId">{{
+                messageTranslationPrefix + 'SLIDE-VISIBLE-STEP-CODE-ITEM' | translate
+              }}</label>
+              <p-multiSelect
+                inputId="stepCodeId"
+                [options]="workflowStage"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-VISIBLE-STEP-CODE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'stageNameAr' : 'stageNameEn'"
+                optionValue="stageId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                display="chip"
+                class="p-multiselect-custom"
+                appRtl
+                [panelStyle]="{ minWidth: '300PX' }"
+                formControlName="visibleStages"
+              ></p-multiSelect>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'visibleStages'"
+                [formArrayInstance]="'productsDocsDatas'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-6 field">
+              <label for="stepCodeId">{{
+                messageTranslationPrefix + 'SLIDE-ENABLE-STEP-CODE-ITEM' | translate
+              }}</label>
+              <p-multiSelect
+                inputId="stepCodeId"
+                [options]="workflowStage"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-ENABLE-STEP-CODE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'stageNameAr' : 'stageNameEn'"
+                optionValue="stageId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                display="chip"
+                class="p-multiselect-custom"
+                appRtl
+                [panelStyle]="{ minWidth: '300PX' }"
+                formControlName="enabledStages"
+              ></p-multiSelect>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'enabledStages'"
+                [formArrayInstance]="'productsDocsDatas'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <div
+      class="slide-modal-footer col-12 flex flex-row justify-content-center align-items-center"
+    >
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-primary w-3"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="save()"
+      ></button>
+    </div>
+  </div>
+</form>

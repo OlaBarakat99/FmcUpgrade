@@ -1,0 +1,135 @@
+<form [formGroup]="formInstance" class="mt-3" *ngIf="controlsArray && functionsObj">
+  <div class="p-fluid grid">
+    <ng-container *ngFor="let item of controlsArray">
+      <ng-container *ngIf="item.controlType === 'idNumber'">
+        <div
+          class="sm:col-12 field"
+          [ngClass]="'md:col-' + item.styleWidth"
+          *ngIf="item.condition !== false"
+        >
+          <label for="{{ item.id }}">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <micro-finance-id-number-component
+            [placeholder]="messageTranslationPrefix + item.translationKey"
+            [formInstance]="formInstance"
+            [controlName]="item.formControlName"
+            [controlNameFullPath]="item.formControlName"
+            (ngModelChange)="item.functionName ? functionsObj[item.functionName]() : ''"
+            [validationErrorList]="['required', 'notValidNationalId']"
+          ></micro-finance-id-number-component>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="item.controlType === 'input'">
+        <div
+          class="sm:col-12 field"
+          [ngClass]="'md:col-' + item.styleWidth"
+          *ngIf="item.condition !== false"
+        >
+          <label for="{{ item.id }}">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <input
+            pInputText
+            id="{{ item.id }}"
+            [type]="item.dataType"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            formControlName="{{ item.formControlName }}"
+            (blur)="item.functionName ? functionsObj[item.functionName]() : ''"
+            [maxlength]="item.maxLength || 999"
+          />
+          <lib-form-validation-error
+            [formInstance]="formInstance"
+            [controlName]="item.formControlName"
+            [validationErrorList]="item.validationErrorList"
+          ></lib-form-validation-error>
+        </div>
+      </ng-container>
+      <ng-container
+        *ngIf="item.controlType === 'dropDown' && item.optionValue && item.optionList"
+      >
+        <div
+          class="sm:col-12 field p-col-custom"
+          [ngClass]="'md:col-' + item.styleWidth"
+          *ngIf="item.condition !== false"
+        >
+          <label [for]="item.id">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <p-dropdown
+            [id]="item.id"
+            [options]="lookupsArray[item.optionList]"
+            [formControlName]="item.formControlName"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            [optionValue]="item.optionValue"
+            [filter]="true"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            (onChange)="item.functionName ? functionsObj[item.functionName]() : ''"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="formInstance"
+            [controlName]="item.formControlName"
+            [validationErrorList]="item.validationErrorList"
+          ></lib-form-validation-error>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="item.controlType === 'date'">
+        <div
+          class="sm:col-12 field"
+          [ngClass]="'md:col-' + item.styleWidth"
+          *ngIf="item.condition !== false"
+        >
+          <label for="refDate">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <!-- for calendar with max Date -->
+          <p-calendar
+            *ngIf="item.maxDate"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            [formControlName]="item.formControlName"
+            [showIcon]="true"
+            [maxDate]="item.maxDate"
+            dateFormat="dd/mm/yy"
+            class="p-input-calendar-custom"
+            appRtl
+          ></p-calendar>
+          <!-- for calendar without max Date -->
+          <p-calendar
+            *ngIf="!item.maxDate"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            [formControlName]="item.formControlName"
+            [showIcon]="true"
+            dateFormat="dd/mm/yy"
+            class="p-input-calendar-custom"
+            appRtl
+          ></p-calendar>
+          <lib-form-validation-error
+            [formInstance]="formInstance"
+            [controlName]="item.formControlName"
+            [validationErrorList]="item.validationErrorList"
+          ></lib-form-validation-error>
+        </div>
+      </ng-container>
+      <ng-container *ngIf="item.controlType === 'switch'">
+        <div
+          class="sm:col-12 field flex align-items-start"
+          [ngClass]="'md:col-' + item.styleWidth"
+          *ngIf="item.condition !== false"
+        >
+          <p-inputSwitch
+            trueValue="Y"
+            falseValue="N"
+            [inputId]="item.id"
+            [formControlName]="item.formControlName"
+          ></p-inputSwitch>
+          <label [for]="item.id" class="ml-2 mr-2">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+        </div>
+      </ng-container>
+    </ng-container>
+  </div>
+</form>

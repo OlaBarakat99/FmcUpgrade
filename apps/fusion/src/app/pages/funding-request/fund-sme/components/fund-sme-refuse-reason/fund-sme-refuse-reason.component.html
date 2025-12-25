@@ -1,0 +1,114 @@
+<form [formGroup]="formInstance">
+  <div class="sme-refuse-reason-wrapper grid p-fluid relative">
+    <div class="col-12 flex flex-row justify-content-start align-items-center mb-3 mt-2">
+      <button
+        pButton
+        class="p-button"
+        icon="pi pi-plus"
+        (click)="addRefuseItem()"
+      ></button>
+    </div>
+    <div class="col-12">
+      <div class="card grid p-fluid bg-gray-100">
+        <div class="col-12">
+          <ng-container formArrayName="refuseReasons">
+            <ng-container *ngFor="let item of getRefusseArray.controls; let idx = index">
+              <ng-container [formGroupName]="idx">
+                <div class="col-12 grid">
+                  <div class="sm:col-12 md:col-5 field">
+                    <label for="refuseId">{{
+                      messageTranslationPrefix + 'REFUSE-REASON-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      inputId="refuseId"
+                      [options]="refuseList"
+                      placeholder="{{
+                        messageTranslationPrefix + 'REFUSE-REASON-ITEM' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      [virtualScroll]="true"
+                      [virtualScrollItemSize]="35"
+                      appRtl
+                      formControlName="itemId"
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="formInstance"
+                      [formArrayInstance]="'refuseReasons'"
+                      [formControlIndex]="idx"
+                      [controlName]="'itemId'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-5 field">
+                    <label for="reasonTextId">{{
+                      messageTranslationPrefix + 'REFUSE-REASON-DETAIL-ITEM' | translate
+                    }}</label>
+                    <input
+                      id="reasonTextId"
+                      pInputText
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'REFUSE-REASON-DETAIL-ITEM' | translate
+                      }}"
+                      class="p-input-text-custom"
+                      formControlName="rejectedComment"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="formInstance"
+                      [formArrayInstance]="'refuseReasons'"
+                      [formControlIndex]="idx"
+                      [controlName]="'rejectedComment'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div
+                    class="col-2 field flex flex-column justify-content-center align-items-center"
+                  >
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-times"
+                      class="p-button-rounded p-button-danger p-button-text mt-2"
+                      (click)="removeRefuseItem(idx)"
+                      *ngIf="getRefusseArray.length > 1"
+                    ></button>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        [disabled]="buttonTabRoles | checkTabRole : 'RT_REJECTS' : 'enabledTabs'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,153 @@
+<section class="funding-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3">
+          <div class="header-side flex-1 mx-1">
+            <div class="flex">
+              <div class="col-6">
+                <input pInputText id="custId" type="text"
+                  placeholder="{{ messageTranslationPrefix + 'CUSTOMER-ID-NUMBER' | translate }}" [(ngModel)]="custId" />
+              </div>
+              <div class="col-6">
+                <input pInputText id="serviceId" type="text"
+                  placeholder="{{ messageTranslationPrefix + 'SEVICE-ID-TEXT' | translate }}" [(ngModel)]="serviceId" />
+              </div>
+            </div>
+          </div>
+          <div class="action-side flex flex-row mx-2">
+            <button
+                pButton
+                icon="pi pi-search"
+                [classList]="currentLanguage === 'ar' ? 'p-button-sm p-button ml-1' : 'p-button-sm p-button mr-1'"  
+                (click)="search()"                  
+              ></button>
+            <!-- <button 
+                pButton 
+                icon="pi pi-filter"
+                class="p-button-sm p-button"
+                (onClick)="showQueryDialog()"></button> -->
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table #dt [globalFilterFields]="[
+              'custName',
+              'custId',
+              'serviceId',
+              'loanTypeNameAr',
+              'loanTypeNameEn',
+              'createdBrNameAr',
+              'createdBrNameEn'
+            ]" [value]="tableData" [rows]="pageSize" class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll" [paginator]="true" [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage" dataKey="serviceId" appRtl>
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th pSortableColumn="serviceId">
+                  <p-sortIcon field="serviceId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'ORDER-CODE' | translate }}
+                </th>
+                <th pSortableColumn="custName">
+                  <p-sortIcon field="custName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CLIENT-NAME' | translate }}
+                </th>
+                <th pSortableColumn="custId">
+                  <p-sortIcon field="custId"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'CUSTOMER-ID' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'ORDER-STATUS' | translate }}
+                </th>
+                <th pSortableColumn="loCodeName">
+                  <p-sortIcon field="loCodeName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'LOAN-CODE-NAME' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'BRANCH-NAME' | translate }}
+                </th>
+                <th>
+                  {{ commonMessages + 'SETTING-TEXT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-idx="rowIndex" let-expanded="expanded">
+              <tr>
+                <td>
+                  {{ data?.serviceId }}
+                </td>
+                <td>
+                  {{ data?.custName ?? '' }}
+                </td>
+                <td>
+                  {{ data?.custId }}
+                </td>
+
+                <td>
+                  {{ data.srvStatusName }}
+                </td>
+                <td>
+                  {{ data.loCodeName }}
+                </td>
+                <td>
+                  {{ data.branchName }}
+                </td>
+                <td>
+                  <button pButton pRipple type="button" icon="pi pi-ellipsis-h" class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"></button>
+                  <p-menu #tableMenu [popup]="true" [model]="tableMenuActions" styleClass="shadow-2 w-2"
+                    appendTo="body">
+                  </p-menu>
+                </td>
+              </tr>
+            </ng-template>
+
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="10" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+
+<ng-container *ngIf="LoanOfficerDialog">
+  <p-dialog [modal]="true" [(visible)]="LoanOfficerDialog" [style]="{ width: '70vw' }" [closable]="true">
+    <div class="p-fluid grid">
+      <div class="sm:col-6 md:col-6 field">
+        <label for="currentLoanOfficer">{{
+          messageTranslationPrefix + 'CURRENT-LONA-OFFICER' | translate
+          }}</label>
+        <input pInputText id="currentLoanOfficer" type="text" class="p-input-text-custom" [disabled]="true"
+          placeholder="{{ messageTranslationPrefix + 'CURRENT-LONA-OFFICER' | translate }}"
+          [(ngModel)]="currentLoanOfficer" />
+      </div>
+      <div class="sm:col-6 md:col-6 field">
+        <label for="action">{{
+          messageTranslationPrefix + 'NEW-LONA-OFFICER' | translate
+          }}</label>
+        <p-dropdown id="action" [options]="loanOfficersList" [(ngModel)]="newLoUsrNo"
+          placeholder="{{ messageTranslationPrefix + 'NEW-LONA-OFFICER' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'" optionValue="usrno" [showClear]="false"
+          [filter]="true" appendTo="body" styleClass="p-dropdown-custom" appRtl></p-dropdown>
+      </div>
+    </div>
+    <div class="customer-add-edit-footer p-2 flex flex-row justify-content-center align-items-center">
+      <button pButton pRipple type="button" [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2" (click)="changeLoUser()"></button>
+    </div>
+
+  </p-dialog>
+</ng-container>
+
+<p-confirmDialog></p-confirmDialog>

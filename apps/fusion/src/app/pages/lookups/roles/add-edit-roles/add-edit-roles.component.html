@@ -1,0 +1,276 @@
+<section class="roles-add-edit-wrapper">
+  <form [formGroup]="rolesForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'ROLES-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <ng-container formGroupName="adminDomain">
+            <div class="sm:col-6 md:col-4 field">
+              <label for="codeId">{{
+                messageTranslationPrefix + 'ROLE-CODE' | translate
+              }}</label>
+              <input
+                pInputText
+                id="codeId"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'ROLE-CODE' | translate }}"
+                formControlName="codeId"
+              />
+              <lib-form-validation-error
+                [formInstance]="rolesForm"
+                [controlName]="'codeId'"
+                [validationErrorList]="[]"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-4 field">
+              <label for="arabicName">{{
+                messageTranslationPrefix + 'ROLE-NAME-ARABIC' | translate
+              }}</label>
+              <input
+                pInputText
+                id="arabicName"
+                type="text"
+                placeholder="{{
+                  messageTranslationPrefix + 'ROLE-NAME-ARABIC' | translate
+                }}"
+                formControlName="nameAr"
+              />
+              <lib-form-validation-error
+                [formInstance]="rolesForm"
+                [controlName]="'adminDomain.nameAr'"
+                [validationErrorList]="['required', 'startWithSpace', 'notArabic', 'notStartWithSpecialCharacter']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-4 field">
+              <label for="englishName">{{
+                messageTranslationPrefix + 'ROLE-NAME-ENGLISH' | translate
+              }}</label>
+              <input
+                pInputText
+                id="englishName"
+                type="text"
+                placeholder="{{
+                  messageTranslationPrefix + 'ROLE-NAME-ENGLISH' | translate
+                }}"
+                formControlName="nameEn"
+              />
+              <lib-form-validation-error
+                [formInstance]="rolesForm"
+                [controlName]="'adminDomain.nameEn'"
+                [validationErrorList]="['required', 'startWithSpace', 'notEnglish', 'notStartWithSpecialCharacter']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-12 field">
+              <label for="notes">{{
+                messageTranslationPrefix + 'NOTES' | translate
+              }}</label>
+              <textarea
+                [rows]="3"
+                pInputTextarea
+                [autoResize]="true"
+                id="notes"
+                type="text"
+                placeholder="{{ messageTranslationPrefix + 'NOTES' | translate }}"
+                formControlName="notes"
+              ></textarea>
+              <lib-form-validation-error
+                [formInstance]="rolesForm"
+                [controlName]="'adminDomain.notes'"
+                [validationErrorList]="['required', 'notStartWithSpecialCharacter', 'startWithSpace']"
+              ></lib-form-validation-error>
+            </div>
+          </ng-container>
+        </div>
+      </p-accordionTab>
+        <p-accordionTab
+          [header]="messageTranslationPrefix + 'PROGRAMS-TAB-TEXT' | translate"
+          [selected]="true"
+        >
+          <div class="role-add-edit-content p-2 my-2">
+            <div class="p-fluid grid p-2">
+              <ng-container formArrayName="pagesRoles">
+                <ng-container
+                  *ngFor="let paramItem of getPagesDataArray().controls; let i = index"
+                >
+                  <div class="card bg-gray-100 col-12 grid p-fluid">
+                    <ng-container [formGroupName]="i">
+                      <div class="sm:col-12 md:col-5 field">
+                        <label for="pageId">{{
+                          messageTranslationPrefix + 'PAGE-ID' | translate
+                        }}</label>
+                        <p-dropdown
+                          id="pageId"
+                          [options]="pagesList"
+                          formControlName="pageId"
+                          placeholder="{{
+                            messageTranslationPrefix + 'PAGE-ID' | translate
+                          }}"
+                          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                          optionValue="pageId"
+                          [showClear]="false"
+                          [filter]="true"
+                          appendTo="body"
+                          styleClass="p-dropdown-custom"
+                          (onChange)="getPageFunctions($event.value, i)"
+                          appRtl
+                        ></p-dropdown>
+
+                        <lib-form-validation-error
+                          [formInstance]="rolesForm"
+                          [formArrayInstance]="'pagesRoles'"
+                          [controlName]="'pageId'"
+                          [formControlIndex]="i"
+                          [validationErrorList]="['required']"
+
+                        ></lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-5 field">
+                        <label for="functionId">{{
+                          messageTranslationPrefix + 'FUNCTION-ID' | translate
+                        }}</label>
+                        <p-multiSelect
+                          id="functionId"
+                          [options]="pageFunctionsObjTree[i] || []"
+                          formControlName="functionId"
+                          placeholder="{{
+                            messageTranslationPrefix + 'FUNCTION-ID' | translate
+                          }}"
+                          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                          optionValue="functionId"
+                          [showClear]="false"
+                          [filter]="true"
+                          appendTo="body"
+                          styleClass="p-multiselect-custom"
+                          appRtl
+                          display="chip"
+                        ></p-multiSelect>
+
+                        <lib-form-validation-error
+                          [formInstance]="rolesForm"
+                          [formArrayInstance]="'pagesRoles'"
+                          [controlName]="'functionId'"
+                          [formControlIndex]="i"
+                          [validationErrorList]="['required']"
+
+                        ></lib-form-validation-error>
+                      </div>
+
+                    <div class="sm:col-3 md:col-1 align-self-center">
+                      <button
+                        *ngIf="getPagesDataArray().length > 1"
+                        pButton
+                        pRipple
+                        [disabled]="isEditMode === 'VIEW'"
+                        type="button"
+                        icon="pi pi-times"
+                        class="p-button-rounded p-button-danger p-button-outlined mx-1 p-button-sm"
+                        (click)="removeBasicDataArrayItem(i)"
+                      ></button>
+                    </div>
+                  </ng-container>
+                </div>
+              </ng-container>
+            </ng-container>
+          </div>
+          <ng-container
+            *ngIf="
+              getPagesDataArray().controls && getPagesDataArray().controls.length <= 0
+            "
+          >
+            <app-table-not-data-found></app-table-not-data-found>
+          </ng-container>
+        </div>
+        <div class="p-fluid flex justify-content-end">
+          <button
+            pButton
+            pRipple
+            type="button"
+            icon="pi pi-plus"
+            class="p-button-raised p-button mx-5 w-1 p-button-raised-custom"
+            (click)="addPagesDataArrayItem()"
+          ></button>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'REPORTS-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="role-add-edit-content p-2 my-2">
+          <div class="grid p-fluid p-2 justify-content-start">
+            <div class="sm:col-12 md:col-8 field">
+              <!-- <p-listbox
+                [checkbox]="true"
+                [multiple]="true"
+                [listStyle]="{ 'max-height': '250px' }"
+                [filter]="true"
+                [options]="reportsList"
+                formControlName="repCode"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="repCode"
+              ></p-listbox> -->
+              <p-multiSelect
+                id="repCode"
+                [options]="reportsList"
+                styleClass="p-multiselect-custom"
+                optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+                optionValue="repCode"
+                placeholder="{{
+                  messageTranslationPrefix + 'REPORTS-TAB-TEXT' | translate
+                }}"
+                appendTo="body"
+                appRtl
+                formControlName="repCode"
+                display="chip"
+              ></p-multiSelect>
+              <!-- <ng-container formArrayName="productsBr">
+                    <ng-container
+                      *ngFor="
+                        let  of getReportsArray().controls;
+                        let idx = index
+                      "
+                    >
+                      <ng-container [formGroupName]="idx">
+                      </ng-container>
+                    </ng-container>
+                </ng-container> -->
+            </div>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <ng-container *ngIf="isEditMode !== 'VIEW'">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+          (click)="isEditMode === 'INSERT' ? save() : update()"
+        ></button>
+      </ng-container>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

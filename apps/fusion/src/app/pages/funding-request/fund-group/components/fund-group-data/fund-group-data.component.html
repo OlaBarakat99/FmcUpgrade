@@ -1,0 +1,268 @@
+<form [formGroup]="formInstance">
+  <section class="fund-sme-info wrapper grid p-fluid" [formGroupName]="'fundInfo'">
+    <div class="col-12 grid m-0 p-0">
+      <div class="sm:col-12 md:col-2 field">
+        <label for="orderIdText">{{
+          messageTranslationPrefix + 'GROUP-NUMBER-TEXT' | translate
+        }}</label>
+        <input
+          pInputText
+          id="orderIdText"
+          type="text"
+          class="p-input-text-custom"
+          placeholder="{{ messageTranslationPrefix + 'GROUP-NUMBER-TEXT' | translate }}"
+          formControlName="groupId"
+        />
+      </div>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="loanType">{{
+        messageTranslationPrefix + 'FINANCE-PRODUCT-TEXT' | translate
+      }}</label>
+      <p-dropdown
+        inputId="loanType"
+        [options]="productTypeList"
+        placeholder="{{ messageTranslationPrefix + 'FINANCE-PRODUCT-TEXT' | translate }}"
+        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+        optionValue="loanType"
+        [showClear]="false"
+        [filter]="true"
+        class="p-dropdown-custom"
+        appendTo="body"
+        appRtl
+        formControlName="loanType"
+      ></p-dropdown>
+      <lib-form-validation-error
+        [formInstance]="formInstance"
+        [controlName]="'fundInfo.loanType'"
+        [validationErrorList]="['required']"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="reqNoOfksts">{{
+        messageTranslationPrefix + 'INSTALLMENT-COUNT-TEXT' | translate
+      }}</label>
+      <p-inputNumber
+        inputId="reqNoOfksts"
+        [useGrouping]="false"
+        [min]="0"
+        [max]="999"
+        [maxlength]="3"
+        appRtl
+        class="p-input-number-custom"
+        formControlName="reqNoOfksts"
+      ></p-inputNumber>
+      <lib-form-validation-error
+        [formInstance]="formInstance"
+        [controlName]="'fundInfo.reqNoOfksts'"
+        [validationErrorList]="['required']"
+      ></lib-form-validation-error>
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="requiredValue"
+        >{{ messageTranslationPrefix + 'REQUIRED-AMOUT-ITEM' | translate }}
+      </label>
+      <input
+        pInputText
+        id="requiredValue"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'REQUIRED-AMOUT-ITEM' | translate }}"
+        formControlName="requiredValue"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="kstAmt"
+        >{{ messageTranslationPrefix + 'INSTALLMENT-VALUE-TEXT' | translate }}
+      </label>
+      <input
+        pInputText
+        id="kstAmt"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{
+          messageTranslationPrefix + 'INSTALLMENT-VALUE-TEXT' | translate
+        }}"
+        formControlName="kstAmt"
+      />
+    </div>
+    <div class="sm:col-12 md:col-4 field">
+      <label for="noOfMonth"
+        >{{ messageTranslationPrefix + 'MONTHS-NO-TEXT' | translate }}
+      </label>
+      <input
+        pInputText
+        id="noOfMonth"
+        type="text"
+        class="p-input-text-custom"
+        placeholder="{{ messageTranslationPrefix + 'MONTHS-NO-TEXT' | translate }}"
+        formControlName="noOfMonth"
+      />
+    </div>
+  </section>
+  <section
+    class="provision-layers-page-wrapper p-fluid grid"
+    [formGroupName]="'fundInfo'"
+  >
+    <div class="sm:col-12 md:col-12 lg:col-12">
+      <p-card styleClass="shadow-2">
+        <p-header>
+          <div
+            class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3"
+          >
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'CUSTOMER-DATA-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+        <div class="p-fluid grid">
+          <p-table
+            #dt
+            [globalFilterFields]="['nameAr', 'nameEn']"
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom sm:col-12 md:col-12 lg:col-12"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            responsiveLayout="scroll"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'GROUP-LEADER-TEXT' | translate }}
+                </th>
+                <th pSortableColumn="idno">
+                  <p-sortIcon field="idno"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'ID-NUMBER-TEXT' | translate }}
+                </th>
+                <th pSortableColumn="custName">
+                  <p-sortIcon field="custName"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'APPROVE-CUST-NAME' | translate }}
+                </th>
+                <th pSortableColumn="approvedAmount">
+                  <p-sortIcon field="approvedAmount"></p-sortIcon>
+                  {{ messageTranslationPrefix + 'REQUIRED-AMT-TEXT' | translate }}
+                </th>
+                <th>
+                  <button
+                    pButton
+                    icon="pi pi-plus"
+                    (click)="addCustomersDataArrayItem()"
+                    class="p-button"
+                  ></button>
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data let-index="rowIndex">
+              <ng-container formArrayName="customers">
+                <ng-container [formGroupName]="index">
+                  <tr>
+                    <td>
+                      <p-checkbox
+                        trueValue="Y"
+                        falseValue="N"
+                        [binary]="true"
+                        inputId="keyPersonFlag"
+                        formControlName="keyPersonFlag"
+                      ></p-checkbox>
+                    </td>
+                    <td>
+                      <div class="col-12">
+                        <input
+                          pInputText
+                          id="idno"
+                          type="number"
+                          placeholder="{{
+                            messageTranslationPrefix + 'ID-NUMBER-TEXT' | translate
+                          }}"
+                          formControlName="idno"
+                          (change)="changeCustId($event, index)"
+                        />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="col-12">
+                        <input
+                          pInputText
+                          id="custName"
+                          type="text"
+                          placeholder="{{
+                            messageTranslationPrefix + 'APPROVE-CUST-NAME' | translate
+                          }}"
+                          formControlName="custName"
+                        />
+                      </div>
+                    </td>
+                    <td>
+                      <div class="col-12">
+                        <input
+                          pInputText
+                          id="reqAmount"
+                          type="number"
+                          placeholder="{{
+                            messageTranslationPrefix + 'REQUIRED-AMT-TEXT' | translate
+                          }}"
+                          formControlName="reqAmount"
+                        />
+                      </div>
+                    </td>
+                    <td>
+                      <button
+                        *ngIf="getCustomersArray().length > 1"
+                        pButton
+                        icon="pi pi-trash"
+                        (click)="removeCustomersDataArrayItem(index)"
+                        class="p-button p-button-danger"
+                      ></button>
+                    </td>
+                  </tr>
+                </ng-container>
+              </ng-container>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td [colSpan]="20" class="text-center col-12">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </p-card>
+    </div>
+  </section>
+  <div
+    class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="messageTranslationPrefix + 'CHECK-BTN' | translate"
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="checkRequest()"
+      *ngIf="buttonTabs | checkTabRole : 'RT_LOAN' : 'enabledTabs'"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="messageTranslationPrefix + 'CHECK-BTN' | translate"
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="checkRequest()"
+      *ngIf="!(buttonTabs | checkTabRole : 'RT_LOAN' : 'enabledTabs')"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      [routerLink]="['/funding-requests']"
+    ></button>
+  </div>
+</form>

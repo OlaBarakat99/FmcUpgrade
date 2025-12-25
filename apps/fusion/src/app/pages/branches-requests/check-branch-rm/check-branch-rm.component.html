@@ -1,0 +1,145 @@
+<section class="products-page-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <form [formGroup]="searchForm">
+          <div
+            class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+          >
+            <div class="search-items-wrapper flex-1 flex flex-row">
+              <div class="header-side mx-2 flex-1">
+                <span
+                  class="p-input-icon-left"
+                  [ngClass]="{
+                    'p-input-icon-right': currentLanguage === 'en',
+                    'p-input-icon-left': currentLanguage === 'ar'
+                  }"
+                >
+                  <i class="pi pi-search"></i>
+                  <input
+                    type="text"
+                    pInputText
+                    placeholder="{{
+                      messageTranslationPrefix + 'CUSTID-ITEM' | translate
+                    }}"
+                    class="p-input-text-custom"
+                    [maxlength]="14"
+                    formControlName="custIdno"
+                  />
+                </span>
+              </div>
+            </div>
+            <div class="action-side flex flex-row mx-2">
+              <button
+                pButton
+                icon="pi pi-search"
+                class="p-button-sm p-button mx-2"
+                (click)="startSearach()"
+              ></button>
+              <p-splitButton
+                appRtl
+                [model]="headerItems"
+                class="p-splitbutton-custom"
+              ></p-splitButton>
+            </div>
+          </div>
+        </form>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            #dt
+            class="p-datatable-striped p-datatable-custom"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            [globalFilterFields]="['rmCode', 'custName', 'custId']"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'RMCODE-ITEM' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'BRANCH-NAME-ITEM' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'RMTYPEDESCR-ITEM' | translate }}
+                </th>
+
+                <th>
+                  {{ messageTranslationPrefix + 'SERVICE-ID-ITEM' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'CUSTID-ITEM' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'CUSTNAME-ITEM' | translate }}
+                </th>
+                <th>
+                  {{ commonMessages + 'SETTING-TEXT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data?.rmCode }}
+                </td>
+                <td>
+                  {{ data.branchName }}
+                </td>
+                <td>
+                  {{ data.rmTypeDescr }}
+                </td>
+                <td>
+                  {{ data.serviceId }}
+                </td>
+                <td>
+                  {{ data.custId }}
+                </td>
+                <td>
+                  {{ data.custName }}
+                </td>
+
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"
+                  ></button>
+                  <p-menu
+                    #tableMenu
+                    [popup]="true"
+                    [model]="tableMenuActions"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  >
+                  </p-menu>
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+<p-confirmDialog></p-confirmDialog>

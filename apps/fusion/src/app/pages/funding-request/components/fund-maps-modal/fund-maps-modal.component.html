@@ -1,0 +1,34 @@
+<section class="fund-map-modal grid p-fluid">
+  <div class="col-12 flex flex-row justify-content-end align-items-center">
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+  <div class="col-12 text-center mb-3">
+    <h1 class="m-0 text-2xl text-primary font-bold">
+      {{ messageTranslationPrefix + 'SELECT-LOCATION-TEXT' | translate }}
+    </h1>
+  </div>
+  <div class="col-12">
+    <!-- <p-gmap
+      #gmap
+      [options]="options"
+      [style]="{ width: '100%', height: '100%' }"
+      (onMapReady)="setMap($event)"
+    ></p-gmap> -->
+  </div>
+  <div class="col-12 flex flex-row justify-content-center align-items-center my-3">
+    <button
+      type="button"
+      pButton
+      class="p-button p-button-raised w-3"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</section>

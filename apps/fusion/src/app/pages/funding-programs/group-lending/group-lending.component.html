@@ -1,0 +1,325 @@
+<section class="insurance-companies-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="groupLendingForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="groupId">{{
+              messageTranslationPrefix + 'GROUP-NUMBER-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="groupId"
+              type="text"
+              required
+              placeholder="{{
+                messageTranslationPrefix + 'GROUP-NUMBER-TEXT' | translate
+              }}"
+              formControlName="groupId"
+              (blur)="getDataByGroupId()"
+            />
+            <lib-form-validation-error
+              [formInstance]="groupLendingForm"
+              [controlName]="'groupId'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="branchName">{{
+              messageTranslationPrefix + 'FUND-BRANCH-NAME' | translate
+            }}</label>
+            <input
+              pInputText
+              id="branchName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'FUND-BRANCH-NAME' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="branchName"
+            />
+            <lib-form-validation-error
+              [formInstance]="groupLendingForm"
+              [controlName]="'branchName'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="loanName">{{
+              messageTranslationPrefix + 'TABLE-PROD-NAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="loanName"
+              type="text"
+              required
+              placeholder="{{
+                messageTranslationPrefix + 'TABLE-PROD-NAME-TEXT' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="loanName"
+            />
+            <lib-form-validation-error
+              [formInstance]="groupLendingForm"
+              [controlName]="'loanName'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="totalDebts">{{
+              messageTranslationPrefix + 'TOTAL-INDEBTEDNESS-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="totalDebts"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'TOTAL-INDEBTEDNESS-ITEM' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="totalDebts"
+            />
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="debtDues">{{
+              messageTranslationPrefix + 'QUERY-CREDIT-RIGHT-AMT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="debtDues"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'QUERY-CREDIT-RIGHT-AMT' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="debtDues"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="earlyPaymentRequired">{{
+              messageTranslationPrefix + 'EARLY-REPAYMENT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="earlyPaymentRequired"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'EARLY-REPAYMENT' | translate }}"
+              class="p-disabled-custom"
+              formControlName="earlyPaymentRequired"
+            />
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="kstAmt">{{
+              messageTranslationPrefix + 'TABLE-VALUE-INSTALLMENT-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="kstAmt"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'TABLE-VALUE-INSTALLMENT-ITEM' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="kstAmt"
+            />
+            <lib-form-validation-error
+              [formInstance]="groupLendingForm"
+              [controlName]="'kstAmt'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="noOfKsts">{{
+              messageTranslationPrefix + 'NUMBER-OF-INSTALLMENT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="noOfKsts"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'NUMBER-OF-INSTALLMENT' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="noOfKsts"
+            />
+            <lib-form-validation-error
+              [formInstance]="groupLendingForm"
+              [controlName]="'newNoOfKst'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <!--  -->
+          <div class="sm:col-12 md:col-4 field">
+            <label for="remNoOfKst">{{
+              messageTranslationPrefix + 'NUMBER-OF-REM-INSTALLMENT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="remNoOfKst"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'NUMBER-OF-REM-INSTALLMENT' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="remNoOfKst"
+            />
+            <lib-form-validation-error
+              [formInstance]="groupLendingForm"
+              [controlName]="'remNoOfKst'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="col-12 main-content p-fluid grid">
+            <div
+              class="col-12 role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="messageTranslationPrefix + 'ADD-LOAN-TO-GROUP' | translate"
+                class="p-button-raised p-button mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+                (click)="addNewSlide()"
+                [disabled]="groupList.length <= 0"
+              >
+                <i class="pi pi-plus"></i>
+              </button>
+            </div>
+            <div class="col-12">
+              <p-table
+                #dt
+                [value]="groupList"
+                [rows]="pageSize"
+                class="p-datatable-striped p-datatable-custom"
+                [paginator]="true"
+                responsiveLayout="scroll"
+                [totalRecords]="rowTotalCount"
+                [rowsPerPageOptions]="rowsPerPage"
+                appRtl
+                [globalFilterFields]="['nameAr', 'nameEn']"
+              >
+                <ng-template pTemplate="header">
+                  <tr>
+                    <th>
+                      {{ messageTranslationPrefix + 'GROUP-LEADER-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'TABLE-FOUNDING-NUMBER' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'COMM-ID-NO-TEXT' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'QUERY-CURRENT-AMT' | translate }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'QUERY-CREDIT-RIGHT-AMT' | translate
+                      }}
+                    </th>
+                    <th>
+                      {{
+                        messageTranslationPrefix + 'TABLE-VALUE-INSTALLMENT-ITEM'
+                          | translate
+                      }}
+                    </th>
+                    <th>
+                      {{ messageTranslationPrefix + 'TABLE-SETTINGS-ITEM' | translate }}
+                    </th>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="body" let-data let-index="rowIndex">
+                  <tr>
+                    <td>
+                      <p-checkbox
+                        trueValue="Y"
+                        falseValue="N"
+                        [binary]="true"
+                        inputId="groupKeyPerson"
+                        [(ngModel)]="data.groupKeyPerson"
+                        [ngModelOptions]="{ standalone: true }"
+                      ></p-checkbox>
+                    </td>
+                    <td>
+                      {{ data.serviceId }}
+                    </td>
+                    <td>
+                      {{ data.custId }}
+                    </td>
+                    <td>
+                      {{ data.custName }}
+                    </td>
+
+                    <td>
+                      {{ data.balValue }}
+                    </td>
+                    <td>
+                      {{ data.debtDues }}
+                    </td>
+                    <td>
+                      {{ data.kstAmt }}
+                    </td>
+                    <td>
+                      <button
+                        *ngIf="groupList.length > 0"
+                        pButton
+                        icon="pi pi-trash"
+                        (click)="deleteGroupList(index)"
+                        class="p-button p-button-danger mx-2 px-2"
+                      ></button>
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template pTemplate="emptymessage">
+                  <tr>
+                    <td [colSpan]="11" class="text-center">
+                      <ng-container *ngIf="groupList && groupList.length <= 0">
+                        <app-table-not-data-found></app-table-not-data-found>
+                      </ng-container>
+                    </td>
+                  </tr>
+                </ng-template>
+              </p-table>
+            </div>
+          </div>
+          <div
+            class="col-12 role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+          >
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'SAVE-TEXT' | translate"
+              class="p-button-raised p-button mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+              (click)="save()"
+            ></button>
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'BACK-TEXT' | translate"
+              class="p-button p-button-outlined mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+              (click)="back()"
+            ></button>
+          </div>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

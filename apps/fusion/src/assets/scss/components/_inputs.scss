@@ -1,0 +1,63 @@
+.ngx-otp-input {
+  width: 60px !important;
+  height: 60px !important;
+  font-size: 17px !important;
+  border-radius: 6px !important;
+}
+
+.ngx-otp-input-box{
+  margin: 0 5px;
+}
+
+
+.rtl, html[dir*="rtl"]{
+  .ngx-otp-input-box{
+    margin-left: 8px !important;
+    margin-right: 0 !important;
+  }
+}
+
+.mt-44
+{
+  margin-top: 44px;
+}
+
+
+@media screen and (max-width: 39.938em) {
+  .otp-wrapper
+  {
+    .pm-text-h1
+    {
+      font-size: 25px;
+    }
+
+
+
+
+
+    .min-width-400 {
+      min-width: 0 !important;
+    }
+
+    .ngx-otp-input-box
+      {
+        margin: 0 !important;
+        .ngx-otp-input
+        {
+          width: 50px !important;
+          height: 50px !important;
+          margin: 0 3px !important;
+        }
+      }
+  }
+
+  .rtl, html[dir*="rtl"]{
+    .ngx-otp-input-box{
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+  }
+
+
+
+  }

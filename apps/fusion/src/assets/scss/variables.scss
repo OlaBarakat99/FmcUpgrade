@@ -1,0 +1,49 @@
+$primary: #032F64;
+$primary-accent: #E8F0F9;
+$secondary: #F25019;
+$secondary-accent: #F6DDDD;
+$danger: #EF1E41;
+$danger-accent: #F6DDDD;
+$success: #119146;
+$success-accent: #DEF8E9;
+$warning: #fffae6;
+$info: #03163f;
+$black: black;
+$white: white;
+
+$gray1: #f6f6f6;
+$gray2: #fafafa;
+$gray3: #f9f9f9;
+$gray4: #f2f2f2;
+$gray5: #dcdcdc;
+$gray6: #cccccc;
+$gray7: #b9b9b9;
+$gray8: #949494;
+$gray9: #777777;
+$gray10: #5f5f5f;
+
+
+$fonts-base: (h1: 32px,
+  h2: 28px,
+  h3: 24px,
+  h4: 20px,
+  h5: 18px,
+  h6: 14px,
+);
+$red-color: (50: #ffebee,
+  100: #ffcdd2,
+  200: #ef9a9a,
+  300: #e57373,
+  400: #ef5350,
+  500: #f44336,
+  600: #e53935,
+  700: #d32f2f,
+  800: #c62828,
+  900: #b71c1c,
+);
+
+$borderRadius: 6px !default;
+// input
+$pInputReadOnlyColor:#c0c0c0;
+$pInputDisabledColor:#c0c0c0;
+$pInputBorderColor:#c0c0c0;

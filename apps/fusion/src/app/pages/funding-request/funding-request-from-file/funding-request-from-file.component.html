@@ -1,0 +1,191 @@
+<div class="prepare-write-off-wrapper relative">
+  <div class="grid p-fluid">
+    <div class="col-12">
+      <p-card>
+        <p-header>
+          <div
+            class="flex flex-row justify-content-start align-items-center bg-primary-50 px-2 py-3"
+          >
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+        <form [formGroup]="fundingForm" class="mt-3">
+          <div class="p-fluid grid">
+            <div class="sm:col-6 md:col-3 field">
+              <label for="prodType">{{
+                messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="prodType"
+                [options]="prodTypeList"
+                formControlName="prodType"
+                placeholder="{{
+                  messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="prodType"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                (onChange)="onProductTypeChange($event.value)"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="fundingForm"
+                [controlName]="'prodType'"
+                [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-3 field">
+              <label for="loanType">{{
+                messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="loanType"
+                [options]="loanTypeList"
+                formControlName="loanType"
+                placeholder="{{
+                  messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="loanType"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                (onChange)="onLoanTypeChange($event.value)"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="fundingForm"
+                [controlName]="'loanType'"
+                [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-6 md:col-3 field">
+              <label for="merchantCode">{{
+                messageTranslationPrefix + 'MERCHANT-CODE-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="merchantCode"
+                [options]="merchantCodeList"
+                formControlName="merchantCode"
+                placeholder="{{
+                  messageTranslationPrefix + 'MERCHANT-CODE-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="merchantCode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-3 field">
+              <label for="services">{{
+                messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+              }}</label>
+              <div class="border-dashed border-primary border-round w-full relative h-50">
+                <div
+                  class="file-icon-item flex flex-row justify-content-center align-items-center mt-1"
+                >
+                  <i class="pi pi-upload text-lg text-primary font-bold"></i>
+                  <span class="mx-2">{{
+                    messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                  }}</span>
+                  <input
+                    type="file"
+                    pInputText
+                    class="opacity-0 w-full h-full absolute z-2"
+                    (change)="onUploadFile($event)"
+                    accept=".xlsx"
+                    #uploadFileItem
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </p-card>
+      <div
+        class="expenses-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+        ></button>
+      </div>
+
+      <p-dialog [modal]="true" [(visible)]="ShowDataDialog" [style]="{ width: '80vw' }">
+        <div class="p-2 flex flex-row justify-content-center align-items-center">
+          <div class="col-12">
+            <p-table
+              #dt
+              [value]="tableData"
+              [rows]="pageSize"
+              class="p-datatable-striped p-datatable-custom"
+              responsiveLayout="scroll"
+              [paginator]="true"
+              [totalRecords]="rowTotalCount"
+              [rowsPerPageOptions]="rowsPerPage"
+              appRtl
+            >
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>
+                    {{ messageTranslationPrefix + 'CUSTOMER-ID-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'REQUEST-AMOUNT-ITEM' | translate }}
+                  </th>
+                  <th>
+                    {{
+                      messageTranslationPrefix + 'REQUEST-NUMBER-OF-KSTS-ITEM' | translate
+                    }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}
+                  </th>
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{ data?.idNo }}
+                  </td>
+                  <td>
+                    {{ data?.reqAmount }}
+                  </td>
+                  <td>
+                    {{ data?.reqNoOfKst }}
+                  </td>
+                  <td>
+                    {{ data?.note }}
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+        <div class="p-2 flex flex-row justify-content-center align-items-center">
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 w-2"
+            (click)="hideDataDialog()"
+          ></button>
+        </div>
+      </p-dialog>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,94 @@
+<div class="p-fluid grid">
+  <div class="card sm:col-12 md:col-4" *ngFor="let kst of ksts">
+    <div class="flex card-container blue-container overflow-hidden">
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold m-2 px-5 py-3 border-round"
+      >
+        {{ messageTranslationPrefix + 'PREMIUM-COUNT-ITEM' | translate }}
+      </div>
+      <div
+        class="flex-grow-1 flex align-items-center justify-content-center font-bold m-2 px-5 py-3"
+      ></div>
+      <div
+        class="flex-none flex align-items-center bg-blue-200 justify-content-center font-bold text-black m-2 px-5 py-3 border-round"
+      >
+        {{ kst.kstNo }}
+      </div>
+    </div>
+    <div class="flex card-container blue-container overflow-hidden">
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold m-2 px-5 py-3 border-round"
+      >
+        {{ messageTranslationPrefix + 'KST-VALUE-TEXT' | translate }}
+      </div>
+      <div
+        class="flex-grow-1 flex align-items-center justify-content-center font-bold m-2 px-5 py-3"
+      ></div>
+      <div
+        class="flex-none flex align-items-center bg-yellow-200 justify-content-center font-bold text-black m-2 px-5 py-3 border-round"
+      >
+        {{ kst.kstAmt }}
+      </div>
+    </div>
+    <hr />
+
+    <div class="flex card-container blue-container overflow-hidden">
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold m-2 px-5 py-3 border-round"
+      >
+        {{ messageTranslationPrefix + 'INTEREST-VALUE-TEST' | translate }}
+      </div>
+      <div
+        class="flex-grow-1 flex align-items-center justify-content-center font-bold m-2 px-5 py-3"
+      ></div>
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold text-black m-2 px-5 py-3 border-round"
+      >
+        {{ kst.intAmt }}
+      </div>
+    </div>
+    <div class="flex card-container blue-container overflow-hidden">
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold m-2 px-5 py-3 border-round"
+      >
+        {{ messageTranslationPrefix + 'INTEREST-DECREASE-RATE' | translate }}
+      </div>
+      <div
+        class="flex-grow-1 flex align-items-center justify-content-center font-bold m-2 px-5 py-3"
+      ></div>
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold text-black m-2 px-5 py-3 border-round"
+      >
+        {{ kst.decRate }}
+      </div>
+    </div>
+    <div class="flex card-container blue-container overflow-hidden">
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold m-2 px-5 py-3 border-round"
+      >
+        {{ messageTranslationPrefix + 'INTEREST-EARLY-RATE' | translate }}
+      </div>
+      <div
+        class="flex-grow-1 flex align-items-center justify-content-center font-bold m-2 px-5 py-3"
+      ></div>
+      <div
+        class="flex-none flex align-items-center justify-content-center font-bold text-black m-2 px-5 py-3 border-round"
+      >
+        {{ kst.eirRate }}
+      </div>
+    </div>
+
+    <div
+      class="flex-start flex align-items-center justify-content-end m-2 px-5 py-3 border-round"
+    >
+      <button
+        class="p-button-raised p-button w-100"
+        pButton
+        pRipple
+        icon="pi pi-plus"
+        [label]="commonMessages + 'SELECT-TEXT' | translate"
+        (click)="closeDialog(kst)"
+      ></button>
+    </div>
+  </div>
+</div>

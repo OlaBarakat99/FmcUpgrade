@@ -1,0 +1,100 @@
+<section class="review-modal-wrapper relative">
+  <form [formGroup]="reviewDocsForm">
+    <div class="grid p-fluid p-0 m-0">
+      <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+        <button
+          pButton
+          pRipple
+          type="button"
+          icon="pi pi-times"
+          class="p-button-rounded p-button-danger p-button-text"
+          (click)="closeDialog()"
+        ></button>
+      </div>
+      <ng-container formArrayName="productsDocsDatas">
+        <ng-container *ngFor="let item of getDocArray.controls; let idx = index">
+          <ng-container [formGroupName]="idx">
+            <div class="col-12 grid p-fluid my-2 p-0 m-0">
+              <div class="sm:col-12 md:col-5 field">
+                <label for="docTypeId">{{
+                  messageTranslationPrefix + 'DOC-TYPE-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="docTypeId"
+                  [options]="docTypeList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'DOC-TYPE-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="codeId"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  class="p-dropdown-custom"
+                  appRtl
+                  formControlName="docType"
+                  (onChange)="onDocTypeChange($event, idx)"
+                ></p-dropdown>
+              </div>
+              <div class="sm:col-12 md:col-5 field">
+                <label for="docTypeId">{{
+                  messageTranslationPrefix + 'DOC-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="docTypeId"
+                  [options]="item.get('docList')?.value ?? []"
+                  placeholder="{{ messageTranslationPrefix + 'DOC-ITEM' | translate }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="docId"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  class="p-dropdown-custom"
+                  appRtl
+                  formControlName="docId"
+                ></p-dropdown>
+              </div>
+              <div class="sm:col-3 md:col-2 align-self-center">
+                <button
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-plus"
+                  class="p-button-rounded mx-1 p-button-info p-button-sm"
+                  (click)="addDocItem()"
+                ></button>
+                <button
+                  *ngIf="getDocArray.length > 1"
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-minus"
+                  class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                  (click)="removeDocItem(idx)"
+                ></button>
+                <button
+                  *ngIf="getDocArray && getDocArray.length <= 1"
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-minus"
+                  class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                  (click)="clearDataArrayItem()"
+                ></button>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+      <div class="col-12 flex flex-row justify-content-center align-items-center">
+        <button
+          pButton
+          type="button"
+          class="p-button w-3"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          (click)="save()"
+        ></button>
+      </div>
+    </div>
+  </form>
+</section>

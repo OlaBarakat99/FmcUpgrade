@@ -1,0 +1,113 @@
+<form [formGroup]="formInstance">
+  <div class="add-slide-modal-wrapper p-fluid grid relative mt-0">
+    <div
+      class="slide-modal-header mb-2 py-3 col-12 flex flex-row justify-content-between align-items-center"
+    >
+      <p class="m-0 text-xl font-bold">
+        {{ messageTranslationPrefix + 'SLIDE-FINANCE-EXPENSES-TEXT' | translate }}
+      </p>
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 flex flex-row justify-content-end align-items-center">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-plus"
+        class="p-button-raised border-none outline-none"
+        (click)="addExpensesItem()"
+      ></button>
+    </div>
+    <ng-container formArrayName="productExpensesEntitieslist">
+      <ng-container *ngFor="let item of getExpensesArray.controls; let idx = index">
+        <ng-container [formGroupName]="idx">
+          <div class="slide-modal-content card bg-gray-50 col-12 grid p-fluid mt-2">
+            <div class="sm:col-6 md:col-6 field">
+              <label for="expensesCodeId">{{
+                messageTranslationPrefix + 'SLIDE-EXPENSES-CODE-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="expensesCodeId"
+                [options]="expensesCodeList"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-EXPENSES-CODE-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="expCode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="expCode"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'expCode'"
+                [formArrayInstance]="'productExpensesEntitieslist'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-4 md:col-4 field">
+              <label for="workProcedureId">{{
+                messageTranslationPrefix + 'SLIDE-WORK-NEW-RENEW' | translate
+              }}</label>
+              <p-dropdown
+                inputId="workProcedureId"
+                [options]="requestTypeList"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-WORK-NEW-RENEW' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                appRtl
+                formControlName="renew"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'renew'"
+                [formArrayInstance]="'productExpensesEntitieslist'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="col-2 flex flex-row justify-center align-items-center">
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-times"
+                class="p-button-raised p-button-danger border-none outline-none mt-4"
+                (click)="removeExpensesItem(idx)"
+                *ngIf="getExpensesArray.length > 1"
+              ></button>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <div
+      class="slide-modal-footer col-12 flex flex-row justify-content-center align-items-center"
+    >
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-primary w-3"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="save()"
+      ></button>
+    </div>
+  </div>
+</form>

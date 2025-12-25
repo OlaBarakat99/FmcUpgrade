@@ -1,0 +1,135 @@
+<form [formGroup]="formInstance">
+  <div class="slide-shape-modal-wrapper p-fluid grid relative mt-0">
+    <div
+      class="slide-shape-modal-header mb-2 py-3 col-12 flex flex-row justify-content-between align-items-center"
+    >
+      <p class="m-0 text-xl font-bold">
+        {{ messageTranslationPrefix + 'SLIDE-FINANCE-SHAPE-TEXT' | translate }}
+      </p>
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+    <div class="col-12 flex flex-row justify-content-end align-items-center">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-plus"
+        class="p-button-raised border-none outline-none"
+        (click)="addShpeItem()"
+      ></button>
+    </div>
+    <ng-container formArrayName="productTmpReportsEntities">
+      <ng-container *ngFor="let item of getShapeArray.controls; let idx = index">
+        <ng-container [formGroupName]="idx">
+          <div class="slide-shape-modal-content card bg-gray-50 mt-2 col-12 grid p-fluid">
+            <div class="sm:col-12 md:col-3 field">
+              <label for="reviewStepId">{{
+                messageTranslationPrefix + 'SLIDE-REVIEW-STEP-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="reviewStepId"
+                [options]="reviewStepList"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-REVIEW-STEP-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'stageNameAr' : 'stageNameEn'"
+                optionValue="stageId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+                formControlName="stageId"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'stageId'"
+                [formArrayInstance]="'productTmpReportsEntities'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-7 field">
+              <label for="reportStepId">{{
+                messageTranslationPrefix + 'SLIDE-REPORT-TEXT' | translate
+              }}</label>
+              <p-multiSelect
+                inputId="reportStepId"
+                [options]="reportsRolesList"
+                placeholder="{{
+                  messageTranslationPrefix + 'SLIDE-REPORT-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="repCode"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                display="chip"
+                class="p-multiselect-custom"
+                appRtl
+                [panelStyle]="{ minWidth: '300PX' }"
+                formControlName="repCodes"
+              ></p-multiSelect>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'repCodes'"
+                [formArrayInstance]="'productTmpReportsEntities'"
+                [formControlIndex]="idx"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <!-- <div
+              class="sm:col-6 md:col-1 flex flex-row justify-content-center align-items-center"
+            >
+          
+            </div> -->
+            <div
+              class="sm:col-6 md:col-1 flex flex-row justify-content-around align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-copy"
+                class="p-button-raised p-button-primary border-none outline-none mt-4 mx-2"
+                (click)="copyItem(item)"
+                pTooltip="{{ commonMessages + 'COPY-TEXT' | translate }}"
+                tooltipPosition="top"
+                *ngIf="getShapeArray.length >= 1"
+              ></button>
+              <button
+                pButton
+                pRipple
+                type="button"
+                icon="pi pi-times"
+                class="p-button-raised p-button-danger border-none outline-none mt-4 mx-2"
+                (click)="removeShapeItem(idx)"
+                pTooltip="{{ commonMessages + 'DELETE-TEXT' | translate }}"
+                tooltipPosition="top"
+                *ngIf="getShapeArray.length > 1"
+              ></button>
+            </div>
+          </div>
+        </ng-container>
+      </ng-container>
+    </ng-container>
+    <div
+      class="slide-shape-modal-footer col-12 flex flex-row justify-content-center align-items-center"
+    >
+      <button
+        pButton
+        type="button"
+        class="p-button p-button-primary w-3"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        (click)="save()"
+      ></button>
+    </div>
+  </div>
+</form>

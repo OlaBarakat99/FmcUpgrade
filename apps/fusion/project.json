@@ -1,0 +1,97 @@
+{
+  "projectType": "application",
+  "sourceRoot": "apps/fusion/src",
+  "prefix": "micro-finance",
+  "targets": {
+    "build": {
+  "executor": "@angular-devkit/build-angular:browser",
+   "outputs": ["{options.outputPath}"],
+  "options": {
+    "outputPath": "dist/apps/fusion",
+    "index": "apps/fusion/src/index.html",
+    "main": "apps/fusion/src/main.ts",
+    "polyfills": "apps/fusion/src/polyfills.ts",
+    "tsConfig": "apps/fusion/tsconfig.app.json",
+     "inlineStyleLanguage": "scss",
+    "assets": ["apps/fusion/src/favicon.ico", "apps/fusion/src/assets"],
+    "styles": [
+          "apps/fusion/src/styles.scss",
+          "node_modules/primeflex/primeflex.css",
+          "node_modules/primeng/resources/primeng.min.css",
+          "node_modules/primeicons/primeicons.css",
+          "node_modules/intro.js/introjs.css",
+          "node_modules/prismjs/themes/prism-coy.css",
+          "node_modules/quill/dist/quill.core.css",
+          "node_modules/quill/dist/quill.snow.css",
+          "node_modules/ngx-spinner/animations/ball-fussion.css" 
+        ],
+        "scripts": ["node_modules/quill/dist/quill.js"]
+  },
+  "configurations": {
+    "production": {
+      "fileReplacements": [
+        {
+          "replace": "apps/fusion/src/environments/environment.ts",
+          "with": "apps/fusion/src/environments/environment.prod.ts"
+        }
+      ],
+      "optimization": true,
+      "outputHashing": "all",
+      "sourceMap": false,
+      "extractCss": true,
+      "namedChunks": false,
+      "aot": true,
+      "extractLicenses": true,
+      "vendorChunk": false,
+      "buildOptimizer": true
+    },
+    "development": {
+      "buildOptimizer": false,
+      "optimization": false,
+      "vendorChunk": true,
+      "extractLicenses": false,
+      "sourceMap": true,
+      "namedChunks": true
+    }
+  },
+  
+      "defaultConfiguration": "production"
+},
+"serve": {
+  "executor": "@angular-devkit/build-angular:dev-server",
+
+  "configurations": {
+    "production": {
+      "buildTarget": "fusion:build:production"
+    },
+    "development": {
+      "buildTarget": "fusion:build:development"
+    }
+  },
+  "defaultConfiguration": "development",
+ "options": {
+        "port": 5000
+      }},
+    "extract-i18n": {
+      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "options": {
+        "browserTarget": "fusion:build"
+      }
+    },
+    "lint": {
+      "executor": "@nrwl/linter:eslint",
+      "options": {
+        "lintFilePatterns": ["apps/fusion/**/*.ts", "apps/fusion/**/*.html"]
+      }
+    },
+    "test": {
+      "executor": "@nrwl/jest:jest",
+      "outputs": ["coverage/apps/fusion"],
+      "options": {
+        "jestConfig": "apps/fusion/jest.config.ts",
+        "passWithNoTests": true
+      }
+    }
+  },
+  "tags": []
+}

@@ -1,0 +1,259 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="expensesAddForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'EXPENSES-SETUP-DATA-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-3 field" *ngIf="currentLanguage == 'ar'">
+            <label for="branchNameAr">{{
+              messageTranslationPrefix + 'BRANCH-NAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="branchNameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'BRANCH-NAME-TEXT' | translate
+              }}"
+              formControlName="branchNameAr"
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field" *ngIf="currentLanguage == 'en'">
+            <label for="branchNameEn">{{
+              messageTranslationPrefix + 'BRANCH-NAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="branchNameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'BRANCH-NAME-TEXT' | translate
+              }}"
+              formControlName="branchNameEn"
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field" *ngIf="currentLanguage == 'ar'">
+            <label for="userNameAr">{{
+              messageTranslationPrefix + 'USER-NAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="userNameAr"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'USER-NAME-TEXT' | translate }}"
+              formControlName="userNameAr"
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field" *ngIf="currentLanguage == 'en'">
+            <label for="userNameEn">{{
+              messageTranslationPrefix + 'USER-NAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="userNameEn"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'USER-NAME-TEXT' | translate }}"
+              formControlName="userNameEn"
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="oprAppdate">{{
+              messageTranslationPrefix + 'OPERATION-DATE-TEXT' | translate
+            }}</label>
+            <p-calendar
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              placeholder="{{
+                messageTranslationPrefix + 'OPERATION-DATE-TEXT' | translate
+              }}"
+              formControlName="oprAppdate"
+              appRtl
+            ></p-calendar>
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="expCode">{{
+              messageTranslationPrefix + 'EXPENSES-CODE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="expCode"
+              [options]="expensesList"
+              formControlName="expCode"
+              placeholder="{{
+                messageTranslationPrefix + 'EXPENSES-CODE-TEXT' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="expCode"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="expAmt">{{
+              messageTranslationPrefix + 'AMOUNT-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="expAmt"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'AMOUNT-TEXT' | translate }}"
+              formControlName="expAmt"
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="refdate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-TEXT' | translate
+            }}</label>
+            <p-calendar
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-TEXT' | translate
+              }}"
+              formControlName="refdate"
+              appRtl
+            ></p-calendar>
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="refno">{{
+              messageTranslationPrefix + 'REFERENCE-NUMBER-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="refno"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-NUMBER-TEXT' | translate
+              }}"
+              formControlName="refno"
+            />
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+              formControlName="notes"
+            />
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'EXPENSES-DOCUMENTS-TAB' | translate"
+        [selected]="true"
+      >
+      <ng-container formArrayName="documents">
+        <ng-container *ngFor="let file of files; let idx = index">
+          <ng-container [formGroupName]="idx">
+            <div class="p-fluid grid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="notes">{{
+                  messageTranslationPrefix + 'NOTES-TEXT' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="notes"
+                  type="text"
+                  [disabled]="true"
+                  placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+                  formControlName="notes"
+                  />
+              </div>
+              <div class="icons-wrapper mt-5">
+                <button
+                  pButton
+                  pRipple
+                  type="button"
+                  [label]="commonMessages + 'DOWNLOAD-DOC' | translate"
+                  class="p-button-raised p-button p-button-raised-custom"
+                  (click)="downloadServiceDocument(file)"
+                >
+                  <i class="pi pi-download text-xl m-4"></i>
+                </button>
+              </div>
+            </div>
+          </ng-container>
+ 
+        </ng-container>
+      </ng-container>
+        
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'REVIEWER-NOTES-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-6 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-TEXT' | translate
+            }}</label>
+            <input
+              required=""
+              pInputText
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+              [(ngModel)]="reviewerNotes"
+              #inputVar="ngModel"
+              [ngModelOptions]="{ standalone: true }"
+              (keyup)="getVal($event)"
+            />
+            <div *ngIf="inputVar.touched && inputVar.invalid || show === true" class="error-msg-text" >
+              {{
+                messageTranslationPrefix + 'REQUIRED' | translate
+              }}
+            </div>
+
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CONFIRM-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-1 p-button-raised-custom"
+        (click)="confirm()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'REJECT-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-1 p-button-raised-custom"
+        (click)="reject()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

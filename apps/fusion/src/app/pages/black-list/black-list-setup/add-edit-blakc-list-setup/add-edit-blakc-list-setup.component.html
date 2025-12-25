@@ -1,0 +1,154 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="blackListSetupForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BLACK-LIST-VARIABLES-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-6 field">
+            <label for="">{{
+              messageTranslationPrefix + 'FROM-DAY-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              mode="decimal"
+              [min]="0"
+              [max]="99999"
+              formControlName="fromDay"
+              placeholder="{{ messageTranslationPrefix + 'FROM-DAY-TEXT' | translate }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="blackListSetupForm"
+              [controlName]="'fromDay'"
+              [validationErrorList]="['required', 'fromGreaterThanTo']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-6 field">
+            <label for="">{{
+              messageTranslationPrefix + 'TO-DAY-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              mode="decimal"
+              [min]="0"
+              [max]="99999"
+              formControlName="toDay"
+              placeholder="{{ messageTranslationPrefix + 'TO-DAY-TEXT' | translate }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="blackListSetupForm"
+              [controlName]="'toDay'"
+              [validationErrorList]="['required', 'fromGreaterThanTo']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-6 field">
+            <label for="">{{
+              messageTranslationPrefix + 'FROM-LATE-DAY-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              mode="decimal"
+              [min]="0"
+              [max]="99999"
+              formControlName="lateSepFromDay"
+              placeholder="{{
+                messageTranslationPrefix + 'FROM-LATE-DAY-TEXT' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="blackListSetupForm"
+              [controlName]="'lateSepFromDay'"
+              [validationErrorList]="['required', 'fromGreaterThanTo']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-6 field">
+            <label for="">{{
+              messageTranslationPrefix + 'TO-LATE-DAY-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              mode="decimal"
+              [min]="0"
+              [max]="99999"
+              formControlName="lateSepToDay"
+              placeholder="{{
+                messageTranslationPrefix + 'TO-LATE-DAY-TEXT' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="blackListSetupForm"
+              [controlName]="'lateSepToDay'"
+              [validationErrorList]="['required', 'fromGreaterThanTo']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-6 field">
+            <label for="">{{
+              messageTranslationPrefix + 'FROM-REJECT-DAY-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              mode="decimal"
+              [min]="0"
+              [max]="99999"
+              formControlName="rejectedSrvFrom"
+              placeholder="{{
+                messageTranslationPrefix + 'FROM-REJECT-DAY-TEXT' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="blackListSetupForm"
+              [controlName]="'rejectedSrvFrom'"
+              [validationErrorList]="['required', 'fromGreaterThanTo']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-6 field">
+            <label for="">{{
+              messageTranslationPrefix + 'TO-REJECT-DAY-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              mode="decimal"
+              [min]="0"
+              [max]="99999"
+              formControlName="rejectedSrvTo"
+              placeholder="{{
+                messageTranslationPrefix + 'TO-REJECT-DAY-TEXT' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="blackListSetupForm"
+              [controlName]="'rejectedSrvTo'"
+              [validationErrorList]="['required', 'fromGreaterThanTo']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="branch-open-safe-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        *ngIf="isEditMode !== 'VIEW'"
+        pButton
+        type="button"
+        [label]="commonMessages + 'EDIT-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="update()"
+      ></button>
+      <button
+        pButton
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

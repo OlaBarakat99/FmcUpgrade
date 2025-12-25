@@ -1,0 +1,214 @@
+<section class="insurance-companies-add-edit-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="clearanceCollectionForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custId">{{
+              messageTranslationPrefix + 'IDCODE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custId"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'IDCODE-ITEM' | translate }}"
+              formControlName="custId"
+              (change)="getCustomerId()"
+              [maxlength]="14"
+            />
+            <lib-form-validation-error
+              [formInstance]="clearanceCollectionForm"
+              [controlName]="'custId'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custName">{{
+              messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate
+              }}"
+              class="p-disabled-custom"
+              formControlName="custName"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="serviceId">{{
+              messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="serviceId"
+              [options]="list"
+              formControlName="serviceId"
+              placeholder="{{
+                messageTranslationPrefix + 'FUNDING-CODE-ITEM' | translate
+              }}"
+              [optionLabel]="'serviceId'"
+              optionValue="serviceId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              (onChange)="selectservice($event)"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="clearanceCollectionForm"
+              [controlName]="'serviceId'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="clearanceAmount">{{
+              messageTranslationPrefix + 'CLEARANCE-AMOUNT-ITEM' | translate
+            }}</label>
+            <input
+              formControlName="clearanceAmount"
+              pInputText
+              id="clearanceAmount"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CLEARANCE-AMOUNT-ITEM' | translate
+              }}"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="payName">{{
+              messageTranslationPrefix + 'NAME-PAYER-ITEM' | translate
+            }}</label>
+            <input
+              formControlName="payName"
+              pInputText
+              id="payName"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NAME-PAYER-ITEM' | translate }}"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="collectedBy">{{
+              messageTranslationPrefix + 'HOW-COLLECT-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="collectedBy"
+              [options]="listcollectedBy"
+              formControlName="collectedBy"
+              placeholder="{{
+                messageTranslationPrefix + 'HOW-COLLECT-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="clearanceCollectionForm"
+              [controlName]="'collectedBy'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refNo">{{
+              messageTranslationPrefix + 'REFERENCE-CODE-ITEM' | translate
+            }}</label>
+
+            <p-inputNumber
+              [useGrouping]="false"
+              id="refNo"
+              [min]="0"
+              [max]="200"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-CODE-ITEM' | translate
+              }}"
+              formControlName="refNo"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="clearanceCollectionForm"
+              [controlName]="'refNo'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="refDate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              formControlName="refDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="clearanceCollectionForm"
+              [controlName]="'refDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-12 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="notes"
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-ITEM' | translate }}"
+            />
+            <lib-form-validation-error
+              [formInstance]="clearanceCollectionForm"
+              [controlName]="'notes'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div
+            class="col-12 role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+          >
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'SAVE-TEXT' | translate"
+              class="p-button-raised p-button mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+              (click)="save()"
+            ></button>
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="commonMessages + 'BACK-TEXT' | translate"
+              class="p-button p-button-outlined mx-1 md:w-2 sm:w-6 p-button-raised-custom"
+              (click)="back()"
+            ></button>
+          </div>
+        </div>
+      </form>
+    </p-card>
+  </div>
+</section>

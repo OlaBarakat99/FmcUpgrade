@@ -1,0 +1,233 @@
+<form [formGroup]="formInstance">
+  <section class="fund-sme-info wrapper grid p-fluid" [formGroupName]="'fundInfo'">
+    <div class="grid p-fluid mb-5">
+      <div class="col-12 grid m-0 p-0" *ngIf="isEditMode !== 'INSERT'">
+        <div class="sm:col-12 md:col-2 field">
+          <label for="orderIdText">
+            {{ messageTranslationPrefix + 'REQUEST-NUMBER-TEXT' | translate }}
+          </label>
+          <input
+            pInputText
+            id="orderIdText"
+            type="text"
+            class="p-input-text-custom"
+            [placeholder]="messageTranslationPrefix + 'REQUEST-NUMBER-TEXT' | translate"
+            formControlName="serviceId"
+          />
+        </div>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="prodTypeId">
+          {{ messageTranslationPrefix + 'FINANCE-PRODUCT-TEXT' | translate }}
+        </label>
+        <p-dropdown
+          inputId="prodTypeId"
+          [options]="productTypeList"
+          [placeholder]="messageTranslationPrefix + 'FINANCE-PRODUCT-TEXT' | translate"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="loanType"
+          [showClear]="false"
+          [filter]="true"
+          class="p-dropdown-custom"
+          (onChange)="onProductChange($event)"
+          appendTo="body"
+          appRtl
+          formControlName="loanType"
+        >
+        </p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fundInfo.loanType'"
+          [validationErrorList]="['required']"
+        >
+        </lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="requiiredAmtId">
+          {{ messageTranslationPrefix + 'REQUIRED-AMT-TEXT' | translate }}
+        </label>
+        <p-inputNumber
+          inputId="finalAmtId"
+          [useGrouping]="false"
+          [placeholder]="messageTranslationPrefix + 'REQUIRED-AMT-TEXT' | translate"
+          [min]="0"
+          [max]="99999999999"
+          [maxlength]="11"
+          [maxFractionDigits]="0"
+          [minFractionDigits]="0"
+          formControlName="reqAmount"
+          (ngModelChange)="getReqAmount($event)"
+        >
+        </p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fundInfo.reqAmount'"
+          [translationPrefix]="validationTranslationPrefix"
+          [validationErrorList]="['required', 'invalidrequiredAmt', 'invalidCeilingAmt']"
+        >
+        </lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="requiredInstallmentId">
+          {{ messageTranslationPrefix + 'INSTALLMENT-COUNT-TEXT' | translate }}
+        </label>
+        <p-inputNumber
+          inputId="requiredInstallmentId"
+          [useGrouping]="false"
+          [min]="0"
+          [maxlength]="3"
+          [placeholder]="messageTranslationPrefix + 'INSTALLMENT-COUNT-TEXT' | translate"
+          appRtl
+          class="p-input-number-custom"
+          formControlName="reqNoOfksts"
+          (ngModelChange)="getReqNoOfksts($event)"
+        >
+        </p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fundInfo.reqNoOfksts'"
+          [translationPrefix]="validationTranslationPrefix"
+          [validationErrorList]="['required', 'invalidNoOfKsts']"
+        >
+        </lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="idnoInput">
+          {{ messageTranslationPrefix + 'COMM-ID-NO-TEXT' | translate }}
+        </label>
+        <p-inputNumber
+          inputId="idno"
+          type="number"
+          [min]="0"
+          [maxlength]="14"
+          [useGrouping]="false"
+          placeholder="{{ messageTranslationPrefix + 'COMM-ID-NO-TEXT' | translate }}"
+          appRtl
+          class="p-input-number-custom"
+          formControlName="idno"
+          autocomplete="on"
+          (ngModelChange)="getCustomerNameById()"
+          [step]="0"
+          (onInput)="limitLength($event)"
+        ></p-inputNumber>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fundInfo.idno'"
+          [validationErrorList]="['required', 'notValidNationalId']"
+        >
+        </lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="companyNameId"
+          >{{ messageTranslationPrefix + 'CUSTOMER-NAME-TEXT' | translate }}
+          <ng-container *ngIf="this.formInstance.get('fundInfo.idno').value">
+            <ng-container>
+              <span
+                class="mx-2"
+                (click)="
+                  !fullName ? showCustomerModal('INSERT') : showCustomerModal('UPDATE')
+                "
+                [ariaDisabled]="true"
+                [pTooltip]="
+                  (!fullName
+                    ? messageTranslationPrefix + 'ADD-CUSTOMER-MODAL'
+                    : messageTranslationPrefix + 'EDIT-CUSTOMER-MODAL'
+                  ) | translate
+                "
+                tooltipPosition="top"
+                ><i class="pi pi-plus"></i
+              ></span>
+            </ng-container>
+            <span
+              class="mx-2"
+              *ngIf="formInstance.get('fundInfo.idno').value"
+              (click)="showCustomerModal('VIEW')"
+              [pTooltip]="messageTranslationPrefix + 'VIEW-CUSTOMER-MODAL' | translate"
+              tooltipPosition="top"
+              ><i class="pi pi-eye"></i
+            ></span>
+          </ng-container>
+        </label>
+        <input
+          pInputText
+          id="companyNameId"
+          type="text"
+          class="p-input-text-custom"
+          placeholder="{{ messageTranslationPrefix + 'CUSTOMER-NAME-TEXT' | translate }}"
+          formControlName="customerName"
+        />
+      </div>
+      <div class="sm:col-12 md:col-4 field" *ngIf="isOrgRequired">
+        <label for="orgIdDropdown" class="flex align-items-center">
+          {{ messageTranslationPrefix + 'FASILITY-TEXT' | translate }}
+          <div class="flex ml-2">
+            <ng-container>
+              <i
+                class="pi pi-plus cursor-pointer mx-1"
+                (click)="!orgId ? showCompanyModal('INSERT') : showCompanyModal('UPDATE')"
+                [pTooltip]="
+                  (!orgId
+                    ? messageTranslationPrefix + 'ADD-COMPANY-MODAL'
+                    : messageTranslationPrefix + 'EDIT-COMPANY-MODAL'
+                  ) | translate
+                "
+              >
+              </i>
+            </ng-container>
+            <i
+              class="pi pi-eye cursor-pointer mx-1"
+              *ngIf="idnoControl?.value"
+              (click)="showCompanyModal('VIEW')"
+              [pTooltip]="messageTranslationPrefix + 'VIEW-COMPANY-MODAL' | translate"
+            >
+            </i>
+          </div>
+        </label>
+        <p-dropdown
+          id="orgIdDropdown"
+          [options]="organizationList"
+          optionLabel="orgName"
+          optionValue="orgId"
+          [placeholder]="messageTranslationPrefix + 'FASILITY-TEXT' | translate"
+          [showClear]="true"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="orgId"
+        >
+        </p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'fundInfo.orgId'"
+          [validationErrorList]="['required']"
+        >
+        </lib-form-validation-error>
+      </div>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto mt-5 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (messageTranslationPrefix + 'CREATE-BTN' | translate)
+            : (messageTranslationPrefix + 'CHECK-BTN' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </section>
+</form>

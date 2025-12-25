@@ -1,0 +1,361 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="bookingInsurnaceForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="insCode">{{
+              messageTranslationPrefix + 'INSURANCE-CODE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="insCode"
+              [options]="insuranceProductsList"
+              formControlName="insCode"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-CODE-TEXT' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="insCode"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+              (onChange)="setInsAmount($event)"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'insCode'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="custId">{{
+              messageTranslationPrefix + 'CUSTOMER-ID-TEXT' | translate
+            }}</label>
+            <micro-finance-id-number-component
+              [placeholder]="messageTranslationPrefix + 'CUSTOMER-ID-TEXT'"
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'custId'"
+              [controlNameFullPath]="'custId'"
+              (ngModelChange)="getCustomerId()"
+              [validationErrorList]="['required', 'notValidNationalId']"
+            ></micro-finance-id-number-component>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="custName">{{
+              messageTranslationPrefix + 'CUSTOMER-NAME-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-NAME-TEXT' | translate
+              }}"
+              formControlName="custName"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'custName'"
+              [validationErrorList]="['required', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="insAmount">{{
+              messageTranslationPrefix + 'INSURANCE-AMOUNT-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="true"
+              mode="decimal"
+              inputId="insAmount"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+              formControlName="insAmount"
+              placeholder="{{
+                messageTranslationPrefix + 'INSURANCE-AMOUNT-TEXT' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'insAmount'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="noOfDocuments">{{
+              messageTranslationPrefix + 'NUMBER-OF-DOCUMENTS-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="true"
+              inputId="noOfDocuments"
+              [min]="1"
+              [max]="999"
+              formControlName="noOfDocuments"
+              placeholder="{{
+                messageTranslationPrefix + 'NUMBER-OF-DOCUMENTS-TEXT' | translate
+              }}"
+              (ngModelChange)="onChangeNumberOfDocuments()"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'noOfDocuments'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="docsAmount">{{
+              messageTranslationPrefix + 'DOCUMENTS-AMOUNT-TEXT' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="true"
+              mode="decimal"
+              inputId="docsAmount"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+              formControlName="docsAmount"
+              placeholder="{{
+                messageTranslationPrefix + 'DOCUMENTS-AMOUNT-TEXT' | translate
+              }}"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'docsAmount'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="refDate">{{
+              messageTranslationPrefix + 'REFERENCE-DATE-TEXT' | translate
+            }}</label>
+            <p-calendar
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              appendTo="body"
+              placeholder="{{
+                messageTranslationPrefix + 'REFERENCE-DATE-TEXT' | translate
+              }}"
+              formControlName="refDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'refDate'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="custType">{{
+              messageTranslationPrefix + 'CUSTOMER-TYPE-TEXT' | translate
+            }}</label>
+            <p-dropdown
+              id="custType"
+              [options]="customerTypesList"
+              formControlName="custType"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-TYPE-TEXT' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'custType'"
+              [validationErrorList]="['required', 'startWithSpace', 'number']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+              formControlName="notes"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'notes'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="custPhone">{{
+              messageTranslationPrefix + 'CUSTOMER-PHONE-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custPhone"
+              type="text"
+              [maxlength]="11"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-PHONE-TEXT' | translate
+              }}"
+              formControlName="custPhone"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'custPhone'"
+              [validationErrorList]="['required', 'invalidPhoneNumberFormat']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="custAddress">{{
+              messageTranslationPrefix + 'CUSTOMER-ADDRESS-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="custAddress"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-ADDRESS-TEXT' | translate
+              }}"
+              formControlName="custAddress"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'custAddress'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="orgName">{{
+              messageTranslationPrefix + 'CUSTOMER-orgName-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="orgName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-orgName-TEXT' | translate
+              }}"
+              formControlName="orgName"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'orgName'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="orgDescr">{{
+              messageTranslationPrefix + 'CUSTOMER-orgDescr-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="orgDescr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-orgDescr-TEXT' | translate
+              }}"
+              formControlName="orgDescr"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'orgDescr'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="orgAdd">{{
+              messageTranslationPrefix + 'ORG-ADDRESS-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="orgAdd"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ORG-ADDRESS-TEXT' | translate
+              }}"
+              formControlName="orgAdd"
+            />
+            <lib-form-validation-error
+              [formInstance]="bookingInsurnaceForm"
+              [controlName]="'orgAdd'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="customerCurrentBalance">{{
+              messageTranslationPrefix + 'CUSTOMER-CURRENT-PAYMENT-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              formControlName="customerCurrentBalance"
+              inputId="customerCurrentBalance"
+              [useGrouping]="false"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-CURRENT-PAYMENT-ITEM' | translate
+              }}"
+              [min]="1"
+              [max]="99999999999999"
+              [maxlength]="14"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+            ></p-inputNumber>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="customerNewBalance">{{
+              messageTranslationPrefix + 'CUSTOMER-NEW-PAYMENT-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              formControlName="customerNewBalance"
+              inputId="customerNewBalance"
+              [useGrouping]="false"
+              placeholder="{{
+                messageTranslationPrefix + 'CUSTOMER-NEW-PAYMENT-ITEM' | translate
+              }}"
+              [min]="1"
+              [max]="99999999999999"
+              [maxlength]="14"
+              [minFractionDigits]="2"
+              [maxFractionDigits]="2"
+            ></p-inputNumber>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

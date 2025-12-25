@@ -1,0 +1,306 @@
+<form [formGroup]="workflowForm">
+  <section class="workflow-add-edit-wrapper relative">
+    <div class="grid p-fluid">
+      <div class="col-8 mx-auto">
+        <p-steps
+          [model]="stepperItems"
+          [(activeIndex)]="stepperActiveIndex"
+          [readonly]="true"
+        ></p-steps>
+      </div>
+
+      <!-- stepp goes here -->
+      <div class="col-12">
+        <p-tabView [activeIndex]="stepperActiveIndex" class="p-tab-stepper-custom">
+          <p-tabPanel header="header">
+            <div class="grid p-fluid" [formGroupName]="'step1'">
+              <!-- first row selection -->
+              <div class="col-12 my-4">
+                <div class="card grid p-fluid py-3 bg-gray-100">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="nameArId">{{
+                      messageTranslationPrefix + 'PROC-NAMEAR-TEXT' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="nameArId"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PROC-NAMEAR-TEXT' | translate
+                      }}"
+                      formControlName="nameAr"
+                      (change)="onNamesChanges()"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="workflowForm"
+                      [controlName]="'step1.nameAr'"
+                      [validationErrorList]="['required', 'notArabicAlpha']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="nameEnId">{{
+                      messageTranslationPrefix + 'PROC-NAMEEN-TEXT' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="nameEnId"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PROC-NAMEEN-TEXT' | translate
+                      }}"
+                      formControlName="nameEn"
+                      (change)="onNamesChanges()"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="workflowForm"
+                      [controlName]="'step1.nameEn'"
+                      [validationErrorList]="['required', 'notEnglishAlpha']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="prodTypeId">{{
+                      messageTranslationPrefix + 'PROD-TYPE-ITEM' | translate
+                    }}</label>
+                    <p-dropdown
+                      inputId="prodTypeId"
+                      [options]="prodTypeList"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PROD-TYPE-ITEM' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="false"
+                      class="p-dropdown-custom"
+                      appendTo="body"
+                      formControlName="prodType"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="workflowForm"
+                      [controlName]="'step1.prodType'"
+                      [validationErrorList]="['required', 'notEnglish']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-12 field">
+                    <label for="stepItemId">{{
+                      messageTranslationPrefix + 'PROC-STEPS-PROC-TEXT' | translate
+                    }}</label>
+                    <p-multiSelect
+                      appRtl
+                      [options]="stepList"
+                      placeholder="{{
+                        messageTranslationPrefix + 'PROC-STEPS-PROC-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                      optionValue="codeId"
+                      [showClear]="false"
+                      [filter]="true"
+                      appendTo="body"
+                      display="chip"
+                      formControlName="selectedItems"
+                      class="p-multiselect-custom"
+                    ></p-multiSelect>
+                    <lib-form-validation-error
+                      [formInstance]="workflowForm"
+                      [controlName]="'step1.selectedItems'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="col-12 my-2 flex flex-row justify-content-end align-items-center"
+              >
+                <button
+                  pButton
+                  type="button"
+                  class="p-button w-2"
+                  [label]="commonMessages + 'NEXT-TEXT' | translate"
+                  (click)="nextStep()"
+                ></button>
+                <button
+                  pButton
+                  type="button"
+                  class="p-button p-button-outlined p-button-danger mx-1 w-2"
+                  [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                  [routerLink]="['/financial-policies/workflow-setup']"
+                ></button>
+              </div>
+            </div>
+          </p-tabPanel>
+          <p-tabPanel header="header">
+            <div class="grid p-fluid">
+              <div class="col-12 mb-2">
+                <button
+                  type="button"
+                  pButton
+                  class="p-button w-1"
+                  icon="pi pi-plus"
+                  [disabled]="isEditMode == 'VIEW'"
+                  (click)="addWfStageRowItem()"
+                ></button>
+              </div>
+              <div class="col-12">
+                <div class="card py-2 grid p-fluid bg-gray-100">
+                  <ng-container formArrayName="wfStagesRows">
+                    <ng-container
+                      *ngFor="
+                        let wfItem of getWfStageRowsArray.controls;
+                        let rowIdx = index
+                      "
+                    >
+                      <ng-container [formGroupName]="rowIdx">
+                        <ng-container formGroupName="wfStagesEntity">
+                          <div class="col-12 grid p-fluid">
+                            <div class="col-12 grid p-fluid">
+                              <div class="col-3 field">
+                                <label for="stepItemId">{{
+                                  messageTranslationPrefix + 'CURR-STEP-TEXT' | translate
+                                }}</label>
+                                <p-dropdown
+                                  appRtl
+                                  [options]="selectedStepsArray"
+                                  placeholder="{{
+                                    messageTranslationPrefix + 'CURR-STEP-TEXT'
+                                      | translate
+                                  }}"
+                                  [optionLabel]="
+                                    currentLanguage === 'ar' ? 'nameAr' : 'nameEn'
+                                  "
+                                  optionValue="codeId"
+                                  [showClear]="false"
+                                  [filter]="true"
+                                  appendTo="body"
+                                  class="p-dropdown-custom"
+                                  formControlName="stageId"
+                                ></p-dropdown>
+                                <lib-form-validation-error
+                                  [formInstance]="workflowForm"
+                                  [formArrayInstance]="'wfStagesRows'"
+                                  [formControlIndex]="rowIdx"
+                                  [controlName]="'stageId'"
+                                  [validationErrorList]="['required']"
+                                ></lib-form-validation-error>
+                              </div>
+                              <div class="col-3 field">
+                                <label for="stepItemId">{{
+                                  messageTranslationPrefix + 'ACCEPT-TO-TEXT' | translate
+                                }}</label>
+                                <p-dropdown
+                                  appRtl
+                                  [options]="selectedStepsArray"
+                                  placeholder="{{
+                                    messageTranslationPrefix + 'ACCEPT-TO-TEXT'
+                                      | translate
+                                  }}"
+                                  [optionLabel]="
+                                    currentLanguage === 'ar' ? 'nameAr' : 'nameEn'
+                                  "
+                                  optionValue="codeId"
+                                  [showClear]="true"
+                                  [filter]="true"
+                                  appendTo="body"
+                                  class="p-dropdown-custom"
+                                  formControlName="approveStageId"
+                                  (onChange)="onApproveStageChanges($event.value, rowIdx)"
+                                ></p-dropdown>
+                              </div>
+                              <div class="col-3 field">
+                                <label for="stepItemId">{{
+                                  messageTranslationPrefix + 'REJECT-TO-TEXT' | translate
+                                }}</label>
+                                <p-dropdown
+                                  appRtl
+                                  [options]="selectedStepsArray"
+                                  placeholder="{{
+                                    messageTranslationPrefix + 'REJECT-TO-TEXT'
+                                      | translate
+                                  }}"
+                                  [optionLabel]="
+                                    currentLanguage === 'ar' ? 'nameAr' : 'nameEn'
+                                  "
+                                  optionValue="codeId"
+                                  [showClear]="true"
+                                  [filter]="true"
+                                  appendTo="body"
+                                  class="p-dropdown-custom"
+                                  formControlName="rejectStageId"
+                                  (onChange)="onRejectStageChanges($event.value, rowIdx)"
+                                ></p-dropdown>
+                              </div>
+                              <div
+                                class="col-1 flex flex-row justify-content-center align-items-center"
+                              >
+                                <button
+                                  pButton
+                                  pRipple
+                                  type="button"
+                                  icon="pi pi-ellipsis-h"
+                                  class="p-button-rounded mt-3"
+                                  (click)="toggleMenu($event, rowIdx)"
+                                ></button>
+                                <p-menu
+                                  #stepsMenu
+                                  [popup]="true"
+                                  [model]="tableMenuActions"
+                                  styleClass="shadow-2"
+                                  appendTo="body"
+                                >
+                                </p-menu>
+                                <button
+                                  *ngIf="getWfStageRowsArray.length > 1"
+                                  pButton
+                                  pRipple
+                                  type="button"
+                                  [disabled]="isEditMode == 'VIEW'"
+                                  icon="pi pi-minus"
+                                  class="p-button-rounded mr-2 ml-2 p-button-info p-button-outlined mt-3 p-button"
+                                  (click)="deleteWfStageRowItem(rowIdx)"
+                                ></button>
+                              </div>
+                            </div>
+                          </div>
+                        </ng-container>
+                      </ng-container>
+                    </ng-container>
+                  </ng-container>
+                </div>
+              </div>
+              <div
+                class="col-12 mt-2 flex flex-row justify-content-end align-items-center"
+              >
+                <button
+                  *ngIf="isEditMode !== 'VIEW'"
+                  pButton
+                  type="button"
+                  class="p-button mx-1 w-2"
+                  [label]="
+                    isEditMode === 'INSERT'
+                      ? (commonMessages + 'SAVE-TEXT' | translate)
+                      : (commonMessages + 'EDIT-TEXT' | translate)
+                  "
+                  (click)="isEditMode === 'INSERT' ? save() : update()"
+                ></button>
+                <button
+                  pButton
+                  type="button"
+                  class="p-button p-button-outlined mx-1 w-2"
+                  [label]="commonMessages + 'BACK-TEXT' | translate"
+                  (click)="backToFirstStep()"
+                ></button>
+                <button
+                  pButton
+                  type="button"
+                  class="p-button p-button-outlined p-button-danger mx-1 w-2"
+                  [label]="commonMessages + 'CANCEL-TEXT' | translate"
+                  [routerLink]="['/financial-policies/workflow-setup']"
+                ></button>
+              </div>
+            </div>
+          </p-tabPanel>
+        </p-tabView>
+      </div>
+    </div>
+  </section>
+</form>

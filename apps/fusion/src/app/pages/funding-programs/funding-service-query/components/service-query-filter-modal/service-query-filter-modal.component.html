@@ -1,0 +1,274 @@
+<div class="service-query-filter-wrapper relative p-fluid grid">
+  <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+  <div class="col-12 my-2 service-query-content">
+    <form [formGroup]="formInstance">
+      <div class="grid">
+        <div class="md:col-6 sm:col-12">
+          <label for="fundStatusId">{{
+            messageTranslationPrefix + 'FILTER-FUND-STATUS' | translate
+          }}</label>
+          <p-dropdown
+            [options]="fundStatusList"
+            placeholder="{{
+              messageTranslationPrefix + 'FILTER-FUND-STATUS' | translate
+            }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="codeId"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="status"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="fundProdId">{{
+            messageTranslationPrefix + 'FILTER-FINANCE-PRODUCT' | translate
+          }}</label>
+          <p-dropdown
+            [options]="fundProductsList"
+            placeholder="{{
+              messageTranslationPrefix + 'FILTER-FINANCE-PRODUCT' | translate
+            }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="prodType"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="prodType"
+            (onChange)="onProductChnage($event)"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="loanTypeList">{{
+            messageTranslationPrefix + 'FILTER-FUND-TYPE' | translate
+          }}</label>
+          <p-dropdown
+            [options]="fundLoanTypeList"
+            placeholder="{{ messageTranslationPrefix + 'FILTER-FUND-TYPE' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="loanType"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="loanType"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="regionId">{{
+            messageTranslationPrefix + 'FILTER-REGION' | translate
+          }}</label>
+          <p-dropdown
+            [options]="stateList"
+            placeholder="{{ messageTranslationPrefix + 'FILTER-REGION' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="stateId"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="regionalArea"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="branchId">{{
+            messageTranslationPrefix + 'FILTER-BRANCH' | translate
+          }}</label>
+          <p-dropdown
+            [options]="branchList"
+            placeholder="{{ messageTranslationPrefix + 'FILTER-BRANCH' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="brcode"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="brcode"
+            (onChange)="onBranchChange($event)"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="fundPersonId">{{
+            messageTranslationPrefix + 'FILTER-FINANCE-OFFICER' | translate
+          }}</label>
+          <p-dropdown
+            [options]="fundPersonList"
+            placeholder="{{
+              messageTranslationPrefix + 'FILTER-FINANCE-OFFICER' | translate
+            }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+            optionValue="userid"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="loCode"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="issueDateFrom">{{
+            messageTranslationPrefix + 'FILTER-RELEASE-DATE-FROM' | translate
+          }}</label>
+          <p-calendar
+            [showIcon]="true"
+            class="p-input-calendar-custom"
+            appRtl
+            appendTo="body"
+            formControlName="fromIssueDate"
+            dateFormat="dd/mm/yy"
+          ></p-calendar>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="issueDateTo">{{
+            messageTranslationPrefix + 'FILTER-RELEASE-DATE-TO' | translate
+          }}</label>
+          <p-calendar
+            [showIcon]="true"
+            class="p-input-calendar-custom"
+            appRtl
+            appendTo="body"
+            formControlName="toIssueDate"
+            dateFormat="dd/mm/yy"
+          ></p-calendar>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="acceptAmtfrom">{{
+            messageTranslationPrefix + 'FILTER-APPROVE-AMT-FROM' | translate
+          }}</label>
+          <p-inputNumber
+            [useGrouping]="false"
+            [min]="0"
+            [max]="999999999999"
+            [maxlength]="12"
+            formControlName="fromApproveValue"
+          ></p-inputNumber>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="acceptAmtTo">{{
+            messageTranslationPrefix + 'FILTER-APPROVE-AMT-TO' | translate
+          }}</label>
+          <p-inputNumber
+            [useGrouping]="false"
+            [min]="0"
+            [max]="999999999999"
+            [maxlength]="12"
+            formControlName="toApproveValue"
+          ></p-inputNumber>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="outBalanceFrom">{{
+            messageTranslationPrefix + 'FILTER-OUTSTAND-BALANCE-FROM' | translate
+          }}</label>
+          <p-inputNumber
+            [useGrouping]="false"
+            [min]="0"
+            [max]="999999999999"
+            [maxlength]="12"
+            formControlName="fromBalValue"
+          ></p-inputNumber>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="outBalanceTo">{{
+            messageTranslationPrefix + 'FILTER-OUTSTAND-BALANCE-TO' | translate
+          }}</label>
+          <p-inputNumber
+            [useGrouping]="false"
+            [min]="0"
+            [max]="999999999999"
+            [maxlength]="12"
+            formControlName="toBalValue"
+          ></p-inputNumber>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="lateDaysFrom">{{
+            messageTranslationPrefix + 'FILTER-DELAY-DATE-FROM' | translate
+          }}</label>
+          <p-inputNumber
+            [useGrouping]="false"
+            [min]="0"
+            [max]="999999999999"
+            [maxlength]="12"
+            formControlName="fromNoLateDays"
+          ></p-inputNumber>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="lateDaysTo">{{
+            messageTranslationPrefix + 'FILTER-DELAY-DATE-TO' | translate
+          }}</label>
+          <p-inputNumber
+            [useGrouping]="false"
+            [min]="0"
+            [max]="999999999999"
+            [maxlength]="12"
+            formControlName="toNoLateDays"
+          ></p-inputNumber>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="offLoadingId">{{
+            messageTranslationPrefix + 'FILTER-OFFLOADING-BATCH' | translate
+          }}</label>
+          <p-dropdown
+            [options]="yesNoList"
+            placeholder="{{
+              messageTranslationPrefix + 'FILTER-OFFLOADING-BATCH' | translate
+            }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+            optionValue="value"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="offloadingBatchId"
+          ></p-dropdown>
+        </div>
+        <div class="md:col-6 sm:col-12">
+          <label for="legalId">{{
+            messageTranslationPrefix + 'FILTER-LEGAL' | translate
+          }}</label>
+          <p-dropdown
+            [options]="yesNoList"
+            placeholder="{{ messageTranslationPrefix + 'FILTER-LEGAL' | translate }}"
+            [optionLabel]="currentLanguage === 'ar' ? 'userNameAr' : 'userNameEn'"
+            optionValue="value"
+            [showClear]="false"
+            [filter]="true"
+            appRtl
+            appendTo="body"
+            formControlName="legalAction"
+          ></p-dropdown>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div
+    class="col-12 my-2 service-query-footer flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'FILTER-TEXT' | translate"
+      class="p-button w-2 mx-2"
+      (click)="confirmFilter()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined w-2"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</div>

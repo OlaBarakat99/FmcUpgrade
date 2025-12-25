@@ -1,0 +1,83 @@
+<form [formGroup]="parentForm" class="w-full">
+  <ng-container [formArrayName]="formArrayName">
+    <ng-container *ngFor="let paramItem of formArray.controls; let i = index">
+      <ng-container [formGroupName]="i">
+        <div class="p-fluid grid w-full">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="notes">{{
+              messageTranslationPrefix + 'NOTES-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="notes"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+              formControlName="notes"
+              class="w-full"
+            />
+            <lib-form-validation-error
+              [formInstance]="parentForm"
+              [formArrayInstance]="formArrayName"
+              [formControlIndex]="i"
+              [controlName]="'notes'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="services">{{
+              messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+            }}</label>
+            <div class="border-dashed border-primary border-round w-full relative h-50">
+              <div
+                class="file-icon-item flex flex-row justify-content-center align-items-center mt-1 w-full"
+              >
+                <i class="pi pi-upload text-lg text-primary font-bold"></i>
+                <span class="mx-2">{{
+                  messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                }}</span>
+                <input
+                  type="file"
+                  pInputText
+                  class="opacity-0 w-full h-full absolute z-2"
+                  (change)="onUploadFile($event, i)"
+                  accept=".pdf"
+                  #uploadFileItem
+                />
+              </div>
+            </div>
+          </div>
+          <div class="sm:col-3 md:col-4 align-self-center" *ngIf="!fixedArrayLength">
+            <button
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-plus"
+              class="p-button-rounded mx-1 p-button-info p-button-sm d-no"
+              (click)="addDataArrayItem()"
+              *ngIf="formArray.length < maxArrayLength"
+            ></button>
+
+            <button
+              *ngIf="formArray.length > 1"
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-minus"
+              class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+              (click)="removeDataArrayItem(i)"
+            ></button>
+            <button
+              *ngIf="formArray && formArray.length <= 1"
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-minus"
+              class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+              (click)="clearDataArrayItem()"
+            ></button>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</form>

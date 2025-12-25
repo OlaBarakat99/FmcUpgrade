@@ -1,0 +1,52 @@
+<div class="prepare-write-off-wrapper relative">
+  <div class="grid p-fluid">
+    <div class="col-12">
+      <p-card>
+        <p-header>
+          <div
+            class="flex flex-row justify-content-start align-items-center bg-primary-50 px-2 py-3"
+          >
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+        <form>
+          <div class="grid">
+            <div class="sm:col-12 md:col-12 field">
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate"
+                class="p-button p-button-outlined mx-1 w-3"
+                (click)="spanClicked()"
+                icon="pi pi-upload"
+              ></button>
+              <input
+                type="file"
+                id="uploadDocFile"
+                class="hidden"
+                (change)="onUploadFile($event)"
+                accept=".xlsx"
+                #uploadFileItem
+              />
+            </div>
+          </div>
+        </form>
+      </p-card>
+      <div
+        class="expenses-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>

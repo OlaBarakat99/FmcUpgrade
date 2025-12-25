@@ -1,0 +1,535 @@
+<section class="setting-page-wrapper relative">
+  <form [formGroup]="settingForm" autocomplete="off">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="accordionAxtiveIdx"
+      (activeIndexChange)="onActiveIndexChange($event)"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'SETTING-SYSTEM-CONFIG-ITEM' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid" [formGroupName]="'systemVariables'">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="defaultLangId">{{
+              messageTranslationPrefix + 'APP-DEFAULT-LANGUAGE' | translate
+            }}</label>
+            <p-dropdown
+              [options]="languageList"
+              formControlName="defaultLanguage"
+              placeholder="{{
+                messageTranslationPrefix + 'APP-DEFAULT-LANGUAGE' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="key"
+              [showClear]="false"
+              [filter]="false"
+              appendTo="body"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'systemVariables.defaultLanguage'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="mailHostPwId">{{
+              messageTranslationPrefix + 'APPLY-CODE-ON-EMAIL' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="verifyMailUserName"
+              dir="ltr"
+              autocomplete="off"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'systemVariables.verifyMailUserName'"
+              [validationErrorList]="['required', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="otpField" class="block">{{
+              messageTranslationPrefix + 'OTP-ENABLE-ITEM' | translate
+            }}</label>
+            <p-inputSwitch
+              formControlName="enablePwVerifyCode"
+              [trueValue]="true"
+              [falseValue]="false"
+            ></p-inputSwitch>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="otpCodeExp">{{
+              messageTranslationPrefix + 'OTP-EXPIRE-AFTER' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="verifyCodeMinuts"
+              [min]="1"
+              [max]="5"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'systemVariables.verifyCodeMinuts'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="otpField" class="block">{{
+              messageTranslationPrefix + 'LDAP-ENABLE-ITEM' | translate
+            }}</label>
+            <p-inputSwitch
+              formControlName="LDAP"
+              [trueValue]="true"
+              [falseValue]="false"
+            ></p-inputSwitch>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'SETTING-PASSWORD-CONFIG-ITEM' | translate"
+      >
+        <div class="p-fluid grid" [formGroupName]="'passwordSetting'">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="userpassExpire">{{
+              messageTranslationPrefix + 'PASSWORD-VALID-PERIOD' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="userPwExpirationDays"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'passwordSetting.userPwExpirationDays'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="userPwLength">{{
+              messageTranslationPrefix + 'PASSWORD-STENGHT-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="userPwLength"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'passwordSetting.userPwLength'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="noOfFailPass">{{
+              messageTranslationPrefix + 'FAIL-LOGIN-RETRY' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="noOfFaildPw"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'passwordSetting.noOfFaildPw'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="validateMacId" class="block">{{
+              messageTranslationPrefix + 'VALIDATE-MAC-ADDRESS' | translate
+            }}</label>
+            <p-inputSwitch
+              formControlName="validateMacIp"
+              [trueValue]="true"
+              [falseValue]="false"
+            ></p-inputSwitch>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'SETTING-LOAN-CONFIG-ITEM' | translate"
+      >
+        <div class="p-fluid grid" [formGroupName]="'loanSetting'">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="fundMultiActivePerProducts" class="block">{{
+              messageTranslationPrefix + 'FUND-MULTI-ACTIVE-PER-PRODUCT' | translate
+            }}</label>
+            <p-inputSwitch
+              formControlName="fundMultiActivePerProducts"
+              [trueValue]="true"
+              [falseValue]="false"
+            ></p-inputSwitch>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="fundMultiActivePerProducts" class="block">{{
+              messageTranslationPrefix + 'FUND-BLACKLIST-MATCH-RATE' | translate
+            }}</label>
+            <div class="p-inputgroup">
+              <input
+                type="text"
+                formControlName="blackListMatchingRate"
+                pInputText
+                [placeholder]="'FUND-BLACKLIST-MATCH-RATE' | translate"
+              />
+              <span class="p-inputgroup-addon">%</span>
+            </div>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'SETTING-EMAIL-CONFIG-ITEM' | translate"
+      >
+        <div class="p-fluid grid" [formGroupName]="'emailConfig'">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="verifyMailHostId">{{
+              messageTranslationPrefix + 'MAIL-HOST-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="verifyMailHost"
+              id="verifyMailHostId"
+              dir="ltr"
+              autocomplete="off"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'emailConfig.verifyMailHost'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="mailPortId">{{
+              messageTranslationPrefix + 'MAIL-PORT-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="verifyMailport"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'emailConfig.verifyMailport'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="mailHostPwId">{{
+              messageTranslationPrefix + 'MAIL-PASSWORD-ITEM' | translate
+            }}</label>
+            <p-password
+              formControlName="verifyMailPassword"
+              [toggleMask]="true"
+              id="mailHostId"
+              dir="ltr"
+            ></p-password>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'emailConfig.verifyMailPassword'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="veridyMailAuth" class="block">{{
+              messageTranslationPrefix + 'MAIL-SMTP-AUTH-ITEM' | translate
+            }}</label>
+            <p-inputSwitch
+              formControlName="verifyMailSmtpAuth"
+              [trueValue]="true"
+              [falseValue]="false"
+            ></p-inputSwitch>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="veridyMailEnableSmtp" class="block">{{
+              messageTranslationPrefix + 'MAIL-TLS-TEXT' | translate
+            }}</label>
+            <p-inputSwitch
+              formControlName="verifySmtpStarttlsEnable"
+              [trueValue]="true"
+              [falseValue]="false"
+            ></p-inputSwitch>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'SETTING-CREDIT-CONFIG-ITEM' | translate"
+      >
+        <div class="p-fluid grid" [formGroupName]="'iscoreConfig'">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="usernameIscorId">{{
+              messageTranslationPrefix + 'ISCORE-USERNAME-ITEM' | translate
+              }}</label>
+            <input pInputText formControlName="iscoreUserName" id="usernameIscorId" dir="ltr" />
+            <lib-form-validation-error [formInstance]="settingForm" [controlName]="'iscoreConfig.iscoreUserName'"
+              [validationErrorList]="['required']"></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="iscorePwId">{{
+              messageTranslationPrefix + 'ISCORE-PASSWORD-ITEM' | translate
+              }}</label>
+            <input pInputText formControlName="iscorePw" id="iscorePwId" dir="ltr" />
+            <lib-form-validation-error [formInstance]="settingForm" [controlName]="'iscoreConfig.iscorePw'"
+              [validationErrorList]="['required']"></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="iScorePassNotify">{{
+              messageTranslationPrefix + 'ISCORE-PASSWORD-NOTIFY-DAYS' | translate
+              }}</label>
+            <p-inputNumber [useGrouping]="false" formControlName="iscorePwNotifyDays" [min]="0"></p-inputNumber>
+            <lib-form-validation-error [formInstance]="settingForm" [controlName]="'iscoreConfig.iscorePwNotifyDays'"
+              [validationErrorList]="['required']"></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="iScorePassId">{{
+              messageTranslationPrefix + 'ISCORE-PASSWORD-LAST-UPDATE-DATE' | translate
+              }}</label>
+            <p-calendar formControlName="iscorePwLastUpdateDate" [showIcon]="true" class="p-input-calendar-custom"
+              appRtl></p-calendar>
+            <lib-form-validation-error [formInstance]="settingForm" [controlName]="'iscoreConfig.iscorePwLastUpdateDate'"
+              [validationErrorList]="['required']"></lib-form-validation-error>
+          </div>
+
+                    <div class="sm:col-12 md:col-4 field">
+            <label for="passExpireId">{{
+              messageTranslationPrefix + 'ISCORE-PASSWORD-EXPIRE-DAYS' | translate
+            }}</label>
+            <p-inputNumber
+              inputId="passExpireId"
+              [useGrouping]="false"
+              formControlName="iscorePwExpirationDays"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'iscoreConfig.iscorePwExpirationDays'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+                    <div class="sm:col-12 md:col-4 field">
+            <label for="email1">{{
+              messageTranslationPrefix + 'ISCORE-NOTIFY-EMAIL' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="iscorePwNotifyEmail1"
+              id="email1"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'iscoreConfig.iscorePwNotifyEmail1'"
+              [validationErrorList]="['required', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+                    <div class="sm:col-12 md:col-4 field">
+            <label for="email2">{{
+              messageTranslationPrefix + 'ISCORE-NOTIFY-EMAIL-1' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="iscorePwNotifyEmail2"
+              id="email2"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'iscoreConfig.iscorePwNotifyEmail2'"
+              [validationErrorList]="['required', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+
+                    <div class="sm:col-12 md:col-4 field">
+            <label for="email3">{{
+              messageTranslationPrefix + 'ISCORE-NOTIFY-EMAIL-2' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="iscorePwNotifyEmail3"
+              id="email3"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'iscoreConfig.iscorePwNotifyEmail3'"
+              [validationErrorList]="['required', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="iscoreUpdaId">{{
+              messageTranslationPrefix + 'ISCORE-UPDATE-ENQUIRY-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              inputId="iscoreUpdaId"
+              [useGrouping]="false"
+              formControlName="iscoreInqueryDays"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'iscoreConfig.iscoreInqueryDays'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+
+
+
+
+
+
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="iScoreSavePath">{{
+              messageTranslationPrefix + 'ISCORE-SAVE-PATH-FILE' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="iscoreFilesPath"
+              id="iScoreSavePath"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'iscoreConfig.iscoreFilesPath'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+            <div class="sm:col-12 md:col-4 field">
+            <label for="iScorePassNotify">{{
+              messageTranslationPrefix + 'ISCORE-iscoreRejctionScore' | translate
+              }}</label>
+            <p-inputNumber [useGrouping]="false" formControlName="iscoreRejctionScore" [min]="0"></p-inputNumber>
+            <lib-form-validation-error [formInstance]="settingForm" [controlName]="'iscoreConfig.iscoreRejctionScore'"
+              [validationErrorList]="['required']"></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'SETTING-FILE-CONFIG-ITEM' | translate"
+      >
+        <div class="p-fluid grid" [formGroupName]="'filesConfig'">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="allowFileFormatId">{{
+              messageTranslationPrefix + 'ALLOW-FILE-FORMAT' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="allowedFileFormat"
+              id="allowFileFormatId"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'filesConfig.allowedFileFormat'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="defaultDownloadPath">{{
+              messageTranslationPrefix + 'DEFAULT-DOWNLOAD-PATH' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="defaultDownloadPath"
+              id="defaultDownloadPath"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'filesConfig.defaultDownloadPath'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="defaultExceptionPathId">{{
+              messageTranslationPrefix + 'DEFAULT-EXCEPTION-PATH' | translate
+            }}</label>
+            <input
+              pInputText
+              formControlName="exceptionPathOnServer"
+              id="defaultExceptionPathId"
+              dir="ltr"
+            />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'filesConfig.exceptionPathOnServer'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="maxFileSize">{{
+              messageTranslationPrefix + 'MAX-UPLOAD-FILE-SIZE' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="maxUploadFileSize"
+              [min]="0"
+              [max]="40"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'filesConfig.maxUploadFileSize'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="maxImageSize">{{
+              messageTranslationPrefix + 'MAX-UPLOAD-IMAGE-SIZE' | translate
+            }}</label>
+            <p-inputNumber
+              [useGrouping]="false"
+              formControlName="maxUploadImageFileSize"
+              [min]="0"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'filesConfig.maxUploadImageFileSize'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-12 md:col-4 field">
+            <label for="uploadPath">{{
+              messageTranslationPrefix + 'UPLOAD-FILE-PATH' | translate
+            }}</label>
+            <input pInputText formControlName="uploadFiles" id="uploadPath" dir="ltr" />
+            <lib-form-validation-error
+              [formInstance]="settingForm"
+              [controlName]="'filesConfig.uploadFiles'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="setting-footer-wrapper my-2 p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        [label]="commonMessages + 'EDIT-TEXT' | translate"
+        icon="pi pi-pencil"
+        class="p-button w-2 p-button-raised-custom mx-1"
+        (click)="update()"
+      ></button>
+      <button
+        pButton
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        icon="pi pi-times"
+        class="p-button p-button-outlined w-2 p-button-raised-custom mx-1"
+        [routerLink]="['/dashboard']"
+      ></button>
+    </div>
+  </form>
+</section>

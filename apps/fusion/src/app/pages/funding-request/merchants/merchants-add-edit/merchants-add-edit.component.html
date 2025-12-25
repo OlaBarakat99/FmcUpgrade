@@ -1,0 +1,786 @@
+<section class="company-add-edit-wrapper">
+  <form [formGroup]="merchantForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+      [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+      [activeIndex]="activeIndex"
+      (activeIndexChange)="onActiveIndexChange($event)"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BASIC-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="nameAr">{{
+              messageTranslationPrefix + 'COMPANY-ARABIC-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'COMPANY-ARABIC-NAME-ITEM' | translate
+              }}"
+              formControlName="nameAr"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="nameEn">{{
+              messageTranslationPrefix + 'COMPANY-ENGLISH-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'COMPANY-ENGLISH-NAME-ITEM' | translate
+              }}"
+              formControlName="nameEn"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="merchantCode">{{
+              messageTranslationPrefix + 'COMPANY-CODE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="merchantCode"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'COMPANY-CODE-ITEM' | translate
+              }}"
+              formControlName="merchantCode"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'merchantCode'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="entryDate">{{
+              messageTranslationPrefix + 'ENTRY-DATE-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{ messageTranslationPrefix + 'ENTRY-DATE-ITEM' | translate }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              formControlName="entryDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'entryDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="coType">{{
+              messageTranslationPrefix + 'COMPANY-TYPE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              [options]="companyTypesList"
+              formControlName="coType"
+              placeholder="{{
+                messageTranslationPrefix + 'COMPANY-TYPE-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'coType'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="noOfBrs">{{
+              messageTranslationPrefix + 'NUMBER-OF-BRANCHES-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="noOfBrs"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'NUMBER-OF-BRANCHES-ITEM' | translate
+              }}"
+              formControlName="noOfBrs"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'noOfBrs'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="econCode1">{{
+              messageTranslationPrefix + 'ECONOMIC-CODE-ONE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              [options]="econCode1List"
+              formControlName="econCode1"
+              placeholder="{{
+                messageTranslationPrefix + 'ECONOMIC-CODE-ONE-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId_1"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'econCode1'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="econCode1">{{
+              messageTranslationPrefix + 'ECONOMIC-CODE-TWO-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              [options]="econCode2List"
+              formControlName="econCode2"
+              placeholder="{{
+                messageTranslationPrefix + 'ECONOMIC-CODE-TWO-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId_2"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'econCode2'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="econCode1">{{
+              messageTranslationPrefix + 'ECONOMIC-CODE-THREE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              [options]="econCode3List"
+              formControlName="econCode3"
+              placeholder="{{
+                messageTranslationPrefix + 'ECONOMIC-CODE-THREE-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId_3"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'econCode3'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'CREATE-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="regNo">{{
+              messageTranslationPrefix + 'REGISTER-NUMBER-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'REGISTER-NUMBER-ITEM' | translate
+              }}"
+              formControlName="regNo"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'regNo'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="regIssueDate">{{
+              messageTranslationPrefix + 'REGISTER-ISSUE-NUMBER-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'REGISTER-ISSUE-NUMBER-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              formControlName="regIssueDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'regIssueDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="regExpDate">{{
+              messageTranslationPrefix + 'REGISTER-EXPIRATION-NUMBER-ITEM' | translate
+            }}</label>
+            <p-calendar
+              placeholder="{{
+                messageTranslationPrefix + 'REGISTER-EXPIRATION-NUMBER-ITEM' | translate
+              }}"
+              [showIcon]="true"
+              dateFormat="dd/mm/yy"
+              class="p-input-calendar-custom"
+              formControlName="regExpDate"
+              appRtl
+            ></p-calendar>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'regExpDate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="taxFileNo">{{
+              messageTranslationPrefix + 'TAX-NUMBER-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="number"
+              placeholder="{{ messageTranslationPrefix + 'TAX-NUMBER-ITEM' | translate }}"
+              formControlName="taxFileNo"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'taxFileNo'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="countEmployees">{{
+              messageTranslationPrefix + 'EMPLOYEE-COUNT-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'EMPLOYEE-COUNT-ITEM' | translate
+              }}"
+              formControlName="countEmployees"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'countEmployees'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="stateCode">{{
+              messageTranslationPrefix + 'COMPANY-CATEGORY-CODE' | translate
+            }}</label>
+            <p-dropdown
+              id="companyCategory"
+              [options]="companyCategoryList"
+              formControlName="companyCategory"
+              placeholder="{{
+                messageTranslationPrefix + 'COMPANY-CATEGORY-CODE' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'companyCategory'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'ADDRESS-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="stateCode">{{
+              messageTranslationPrefix + 'STATE-CODE' | translate
+            }}</label>
+            <p-dropdown
+              id="stateCode"
+              [options]="stateCodeList"
+              formControlName="stateCode"
+              placeholder="{{ messageTranslationPrefix + 'STATE-CODE' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="stateId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              (onChange)="onStateChange($event)"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'stateCode'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="cityCode">{{
+              messageTranslationPrefix + 'CITY-CODE' | translate
+            }}</label>
+            <p-dropdown
+              id="cityCode"
+              [options]="cityCodeList"
+              formControlName="cityCode"
+              placeholder="{{ messageTranslationPrefix + 'CITY-CODE' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="cityId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              (onChange)="onCityChange($event)"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'cityCode'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="villageCode">{{
+              messageTranslationPrefix + 'VILLAGE-CODE' | translate
+            }}</label>
+            <p-dropdown
+              id="villageCode"
+              [options]="villagecodeList"
+              formControlName="villageCode"
+              placeholder="{{ messageTranslationPrefix + 'VILLAGE-CODE' | translate }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="villageId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'villageCode'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="street">{{
+              messageTranslationPrefix + 'STREET' | translate
+            }}</label>
+            <input
+              pInputText
+              id="street"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'STREET' | translate }}"
+              formControlName="street"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'street'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="buildingNo">{{
+              messageTranslationPrefix + 'BULIDING-NUMBER' | translate
+            }}</label>
+            <input
+              pInputText
+              id="buildingNo"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'BULIDING-NUMBER' | translate }}"
+              formControlName="buildingNo"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'buildingNo'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="floorNo">{{
+              messageTranslationPrefix + 'FLOOR-NUMBER' | translate
+            }}</label>
+            <input
+              pInputText
+              id="floorNo"
+              type="number"
+              placeholder="{{ messageTranslationPrefix + 'FLOOR-NUMBER' | translate }}"
+              formControlName="floorNo"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'floorNo'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="flatno">{{
+              messageTranslationPrefix + 'FLAT-NUMBER' | translate
+            }}</label>
+            <input
+              pInputText
+              id="flatno"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'FLAT-NUMBER' | translate }}"
+              formControlName="flatno"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'flatno'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="addMark">{{
+              messageTranslationPrefix + 'ADD-MARK' | translate
+            }}</label>
+            <input
+              pInputText
+              id="addMark"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'ADD-MARK' | translate }}"
+              formControlName="addMark"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'addMark'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="postCode">{{
+              messageTranslationPrefix + 'POSTAL-CODE' | translate
+            }}</label>
+            <input
+              pInputText
+              id="postCode"
+              type="number"
+              placeholder="{{ messageTranslationPrefix + 'POSTAL-CODE' | translate }}"
+              formControlName="postCode"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'postCode'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-12 field">
+            <label for="addTxt">{{
+              messageTranslationPrefix + 'ADD-TEXT' | translate
+            }}</label>
+            <input
+              pInputText
+              id="addTxt"
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'ADD-TEXT' | translate }}"
+              formControlName="addTxt"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'addTxt'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'CONTACT-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="phone1">{{
+              messageTranslationPrefix + 'PHONE-ONE-ITEM' | translate
+            }}</label>
+            <p-inputMask
+              inputId="phone1"
+              mask="99999999999"
+              formControlName="phone1"
+              placeholder="{{ messageTranslationPrefix + 'PHONE-ONE-ITEM' | translate }}"
+            ></p-inputMask>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'phone1'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="phone2">{{
+              messageTranslationPrefix + 'PHONE-TWO-ITEM' | translate
+            }}</label>
+            <p-inputMask
+              inputId="phone2"
+              mask="99999999999"
+              formControlName="phone2"
+              placeholder="{{ messageTranslationPrefix + 'PHONE-TWO-ITEM' | translate }}"
+            ></p-inputMask>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'phone2'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="email">{{
+              messageTranslationPrefix + 'EMAIL-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="email"
+              placeholder="{{ messageTranslationPrefix + 'EMAIL-ITEM' | translate }}"
+              formControlName="email"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'email'"
+              [validationErrorList]="['required', 'startWithSpace', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactName">{{
+              messageTranslationPrefix + 'CONTACT-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CONTACT-NAME-ITEM' | translate
+              }}"
+              formControlName="contactName"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'contactName'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactPhone">{{
+              messageTranslationPrefix + 'CONTACT-PHONE-ITEM' | translate
+            }}</label>
+            <p-inputMask
+              inputId="contactPhone"
+              mask="99999999999"
+              formControlName="contactPhone"
+              placeholder="{{ messageTranslationPrefix + 'CONTACT-PHONE' | translate }}"
+            ></p-inputMask>
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'contactPhone'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactEmail">{{
+              messageTranslationPrefix + 'CONTACT-EMAIL-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="email"
+              placeholder="{{
+                messageTranslationPrefix + 'CONTACT-EMAIL-ITEM' | translate
+              }}"
+              formControlName="contactEmail"
+            />
+            <lib-form-validation-error
+              [formInstance]="merchantForm"
+              [controlName]="'contactEmail'"
+              [validationErrorList]="['required', 'startWithSpace', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BRANCHES-CONNECTED-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-8 field">
+            <p-multiSelect
+              id="branches"
+              [options]="branchesList"
+              optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+              optionValue="brcode"
+              placeholder="{{
+                messageTranslationPrefix + 'BRANCHES-CONNECTED-TAB' | translate
+              }}"
+              appendTo="body"
+              appRtl
+              class="p-multiselect-custom"
+              formControlName="branches"
+              display="chip"
+            ></p-multiSelect>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PROJECTS-CONNECTED-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-8 field">
+            <p-multiSelect
+              id="projects"
+              [options]="projectsList"
+              optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+              optionValue="codeId"
+              placeholder="{{
+                messageTranslationPrefix + 'PROJECTS-CONNECTED-TAB' | translate
+              }}"
+              appendTo="body"
+              appRtl
+              class="p-multiselect-custom"
+              formControlName="projects"
+              display="chip"
+            ></p-multiSelect>
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PRODUCTS-CONNECTED-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <ng-container formArrayName="products">
+            <ng-container
+              *ngFor="let paramItem of getProductsDataArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="sm:col-12 md:col-4 field p-col-custom">
+                  <label for="prodType">{{
+                    messageTranslationPrefix + 'PROD-TYPE-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="prodType"
+                    [options]="productTypesList"
+                    formControlName="prodType"
+                    placeholder="{{
+                      messageTranslationPrefix + 'PROD-TYPE-ITEM' | translate
+                    }}"
+                    [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                    optionValue="prodType"
+                    (onChange)="onProductTypeChange($event, i)"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                  ></p-dropdown>
+                </div>
+                <div class="sm:col-12 md:col-4 field p-col-custom">
+                  <label for="loanType">{{
+                    messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                  }}</label>
+                  <p-dropdown
+                    id="loanType"
+                    [options]="paramItem.get('loanTypesList')?.value ?? []"
+                    formControlName="loanType"
+                    placeholder="{{
+                      messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                    }}"
+                    [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                    optionValue="loanType"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                  ></p-dropdown>
+                </div>
+                <div class="sm:col-12 md:col-4 align-self-center">
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-plus"
+                    class="p-button-rounded mx-1 p-button-info p-button-sm"
+                    (click)="addProductUsersDataArrayItem()"
+                  ></button>
+                  <button
+                    *ngIf="getProductsDataArray().length > 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="removeProductUsersDataArrayItem(i)"
+                  ></button>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="isEditMode === 'INSERT' ? save() : update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

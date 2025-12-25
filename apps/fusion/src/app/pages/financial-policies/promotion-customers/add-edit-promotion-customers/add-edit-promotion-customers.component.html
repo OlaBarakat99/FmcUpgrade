@@ -1,0 +1,136 @@
+<section class="company-page-wrapper">
+  <form [formGroup]="promotionForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      [collapseIcon]="'fa fa-circle-chevron-up text-xl'"
+      [expandIcon]="'fa fa-circle-chevron-down text-xl'"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+        [selected]="true"
+      >
+        <p-card styleClass="shadow-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="nameAr">{{
+                messageTranslationPrefix + 'PROMOTION-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                [options]="promotionList"
+                placeholder="{{
+                  messageTranslationPrefix + 'PROMOTION-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                class="p-dropdown-custom"
+                formControlName="codeId"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="promotionForm"
+                [controlName]="'codeId'"
+                [validationErrorList]="['required', 'startWithSpace', 'notArabicAlpha']"
+              ></lib-form-validation-error>
+            </div>
+            <div
+              class="sm:col-12 md:col-4 mt-1 flex flex-row justify-content-end align-items-center"
+            >
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="messageTranslationPrefix + 'DOC-UPLOAD-FILE' | translate"
+                class="p-button p-button-outlined mx-1"
+                (click)="spanClicked()"
+                icon="pi pi-upload"
+              ></button>
+              <input
+                type="file"
+                id="uploadDocFile"
+                class="hidden"
+                (change)="onUploadCompanyFileChange($event)"
+                accept=".xlsx"
+                #uploadFileItem
+              />
+            </div>
+          </div>
+        </p-card>
+        <p-card styleClass="shadow-2 mt-4">
+          <ng-container formArrayName="data">
+            <ng-container
+              *ngFor="let paramItem of getDataArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="data">{{
+                      messageTranslationPrefix + 'TABLE-CUSTOMER-ID-TEXT' | translate
+                    }}</label>
+                    <p-inputNumber
+                      inputId="data"
+                      [useGrouping]="false"
+                      [min]="0"
+                      [maxlength]="14"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TABLE-CUSTOMER-ID-TEXT' | translate
+                      }}"
+                      appRtl
+                      class="p-input-number-custom"
+                      formControlName="data"
+                      autocomplete="off"
+                    ></p-inputNumber>
+                  </div>
+                  <div class="sm:col-6 md:col-2 align-self-center">
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-plus"
+                      class="p-button-rounded mx-1 p-button-info p-button-sm"
+                      (click)="addDataGroup()"
+                    ></button>
+                    <button
+                      *ngIf="getDataArray().length > 1"
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-minus"
+                      class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                      (click)="removeDataGroup(i)"
+                    ></button>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </p-card>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'EDIT-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="update()"
+        *ngIf="isEditMode !== 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

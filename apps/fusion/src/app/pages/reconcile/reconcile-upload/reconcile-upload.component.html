@@ -1,0 +1,80 @@
+<div class="prepare-write-off-wrapper relative">
+  <div class="grid p-fluid">
+    <div class="col-12">
+      <p-card>
+        <p-header>
+          <div
+            class="flex flex-row justify-content-start align-items-center bg-primary-50 px-2 py-3"
+          >
+            <h4 class="text-lg text-primary font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </h4>
+          </div>
+        </p-header>
+        <form>
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-6 field">
+              <label for="senderId">{{
+                messageTranslationPrefix + 'SENDER-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                [options]="sendersList"
+                [(ngModel)]="senderId"
+                name="senderId"
+                placeholder="{{ messageTranslationPrefix + 'SENDER-ITEM' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="collectedBy"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-6 md:col-6 field">
+              <label for="senderId">{{
+                messageTranslationPrefix + 'UPLOAD-FILE-ITEM' | translate
+              }}</label>
+              <button
+                pButton
+                pRipple
+                type="button"
+                [label]="messageTranslationPrefix + 'UPLOAD-FILE-ITEM' | translate"
+                class="p-button p-button-outlined"
+                (click)="spanClicked()"
+                icon="pi pi-upload"
+                appRtl
+              ></button>
+              <input
+                type="file"
+                id="uploadDocFile"
+                class="hidden"
+                (change)="onUploadFile($event)"
+                accept=".xlsx"
+                #uploadFileItem
+              />
+            </div>
+          </div>
+        </form>
+      </p-card>
+      <div class="p-2 flex flex-row justify-content-end align-items-center">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2"
+          (click)="closeDialog()"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>

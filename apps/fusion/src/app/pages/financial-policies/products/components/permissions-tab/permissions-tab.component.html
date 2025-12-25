@@ -1,0 +1,83 @@
+<div class="pernission-tab-wrapper relative">
+  <div class="main-content grid p-fluid">
+    <p-header class="w-100">
+      <div class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3 w-100">
+        <div class="header-side flex-1 mx-1 w-100">
+          <span class="p-input-icon-left" [ngClass]="{
+          'p-input-icon-right': currentLanguage === 'en',
+          'p-input-icon-left': currentLanguage === 'ar'
+        }">
+            <i class="pi pi-search"></i>
+            <input #sh (input)="dt.filterGlobal(sh.value, 'contains')" type="text" pInputText
+              placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}" class="p-input-text-custom" />
+          </span>
+        </div>
+
+        <div class="action-side">
+          <p-splitButton appRtl [model]="headerItems" class="p-splitbutton-custom"></p-splitButton>
+        </div>
+      </div>
+    </p-header>
+   
+    <div class="col-12">
+      <p-table
+        #dt
+        [value]="tableData"
+        [rows]="rowTotalCount"
+        [paginator]="false"
+        class="p-datatable-custom p-datatable-striped"
+        [globalFilterFields]="['nameAr','nameEn','brcode']"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th></th>
+            <th>{{ messageTranslationPrefix + 'BRANCH-CODE-TEXT' | translate }}</th>
+            <th>{{ messageTranslationPrefix + 'BRANCH-TEXT' | translate }}</th>
+            <th>{{ messageTranslationPrefix + 'USERS-TEXT' | translate }}</th>
+          </tr>
+        </ng-template>
+
+        <ng-template pTemplate="body" let-rowData>
+          <tr class="bg-gray-100">
+            <td>
+              <p-inputSwitch
+                [falseValue]="'N'"
+                [trueValue]="'Y'"
+                inputId="checkId"
+                [(ngModel)]="rowData.checked"
+                (onChange)="onRowChecked($event, rowData)"
+              ></p-inputSwitch>
+            </td>
+            <td>
+              {{ rowData.brcode}}
+            </td>
+            <td>
+              {{ currentLanguage === 'ar' ? rowData.nameAr : rowData.nameEn }}
+            </td>
+            <td class="flex flex-row justify-content-end align-items-center">
+              <button
+                pButton
+                class="p-button p-button-outlined"
+                icon="pi pi-users"
+                (click)="addPermission(rowData)"
+                [disabled]="rowData.checked === 'N'"
+              ></button>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/financial-policies/products']"
+      ></button>
+    </div>
+  </div>
+</div>

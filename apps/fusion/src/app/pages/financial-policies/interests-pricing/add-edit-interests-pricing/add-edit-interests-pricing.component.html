@@ -1,0 +1,323 @@
+<section class="interests-add-edit-wrapper">
+  <form [formGroup]="interestsForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'BASIC-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameAr">{{
+              messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+              }}"
+              formControlName="nameAr"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabicAlpha']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="nameEn">{{
+              messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+              }}"
+              formControlName="nameEn"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'startWithSpace', 'notEnglishAlpha']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="intCalcType">{{
+              messageTranslationPrefix + 'CALCULATION-METHOD-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="intCalcType"
+              [options]="intCalcTypeList"
+              formControlName="intCalcType"
+              placeholder="{{
+                messageTranslationPrefix + 'CALCULATION-METHOD-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field p-col-custom">
+            <label for="intVariable">{{
+              messageTranslationPrefix + 'EDIT-PRICING-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="intVariable"
+              [options]="intVarList"
+              formControlName="intVariable"
+              placeholder="{{
+                messageTranslationPrefix + 'EDIT-PRICING-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field" *ngIf="hide">
+            <label for="intVariablePeriod">{{
+              messageTranslationPrefix + 'PRICING-PERIOD-EDIT-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="intVariablePeriod"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'PRICING-PERIOD-EDIT-ITEM' | translate
+              }}"
+              formControlName="intVariablePeriod"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'intVariablePeriod'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        [header]="
+          messageTranslationPrefix + 'PERCENTAGE-AND-LATENESS-FEES-TAB-TEXT' | translate
+        "
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="intRateN">{{
+              messageTranslationPrefix + 'INTEREST-NEW-RATE-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              appRtl
+              [useGrouping]="true"
+              mode="decimal"
+              inputId="intRateN"
+              [min]="0"
+              [max]="100"
+              [maxlength]="3"
+              [minFractionDigits]="0"
+              [maxFractionDigits]="2"
+              placeholder="{{
+                messageTranslationPrefix + 'INTEREST-NEW-RATE-ITEM' | translate
+              }}"
+              formControlName="intRateN"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'intRateN'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="intRateR">{{
+              messageTranslationPrefix + 'INTEREST-RENEW-RATE-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              appRtl
+              [useGrouping]="true"
+              mode="decimal"
+              inputId="intRateR"
+              [min]="0"
+              [max]="100"
+              [maxlength]="3"
+              [minFractionDigits]="0"
+              [maxFractionDigits]="2"
+              placeholder="{{
+                messageTranslationPrefix + 'INTEREST-RENEW-RATE-ITEM' | translate
+              }}"
+              formControlName="intRateR"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'intRateR'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="earlyPaymentRate">{{
+              messageTranslationPrefix + 'EARLY-PAYMENT-RATE-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              appRtl
+              [useGrouping]="true"
+              mode="decimal"
+              inputId="earlyPaymentRate"
+              [min]="0"
+              [max]="100"
+              [maxlength]="3"
+              [minFractionDigits]="0"
+              [maxFractionDigits]="2"
+              placeholder="{{
+                messageTranslationPrefix + 'EARLY-PAYMENT-RATE-ITEM' | translate
+              }}"
+              formControlName="earlyPaymentRate"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'earlyPaymentRate'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field" *ngIf="hide">
+            <label for="delayRateN">{{
+              messageTranslationPrefix + 'DELAY-RATE-NEW-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="delayRateN"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'DELAY-RATE-NEW-ITEM' | translate
+              }}"
+              formControlName="delayRateN"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'delayRateN'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field" *ngIf="hide">
+            <label for="delayRateR">{{
+              messageTranslationPrefix + 'DELAY-RATE-RENEW-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="delayRateR"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'DELAY-RATE-RENEW-ITEM' | translate
+              }}"
+              formControlName="delayRateR"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'delayRateR'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+
+      <p-accordionTab
+        *ngIf="hide"
+        [header]="messageTranslationPrefix + 'DOWN-PAYMENT-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="downPaymentRateN">{{
+              messageTranslationPrefix + 'DOWN-PAYMENT-NEW-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="downPaymentRateN"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'DOWN-PAYMENT-NEW-ITEM' | translate
+              }}"
+              formControlName="downPaymentRateN"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'downPaymentRateN'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-6 md:col-4 field">
+            <label for="downPaymentRateR">{{
+              messageTranslationPrefix + 'DOWN-PAYMENT-RENEW-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="downPaymentRateR"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'DOWN-PAYMENT-RENEW-ITEM' | translate
+              }}"
+              formControlName="downPaymentRateR"
+            />
+            <lib-form-validation-error
+              [formInstance]="interestsForm"
+              [controlName]="'downPaymentRateR'"
+              [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <ng-container *ngIf="isEditMode !== 'VIEW'">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+          (click)="isEditMode === 'INSERT' ? save() : update()"
+        ></button>
+      </ng-container>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

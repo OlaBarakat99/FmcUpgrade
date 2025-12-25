@@ -1,0 +1,97 @@
+<div
+  class="flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden login-page-wrapper"
+>
+  <div class="grid justify-content-center p-2 lg:p-0" style="min-width: 50%">
+    <div class="sm:col-12 md:col-10 md:mx-auto p-1 border-round-sm">
+      <div
+        class="h-full w-full m-0 py-4 px-1 main-box-wrapper"
+        style="border-radius: 40px"
+      >
+        <div class="col-12 mt-1 xl:mt-0 text-center">
+          <img
+            src="assets/images/{{
+              layoutService.config.colorScheme === 'light' ? 'Artboard' : 'Artboard'
+            }}.png"
+            alt="fusion logo"
+            class="mb-1"
+            style="width: 150px"
+          />
+          <p class="m-0 text-orange-500 text-lg font-bold">
+            {{ messageTranslationPrefix + 'USER-SIGNIN-BTN-TEXT' | translate }}
+          </p>
+        </div>
+        <form [formGroup]="loginForm">
+          <div
+            class="flex flex-column justify-content-start align-items-start md:w-10 w-90 mx-auto"
+          >
+            <div class="font-semibold text-orange-500 p-text-custom">
+              {{ messageTranslationPrefix + 'USER-WELCOME-TEXT' | translate }}
+            </div>
+            <span class="font-semibold text-primary p-text-custom">{{
+              messageTranslationPrefix + 'USER-SIGNIN-TEXT' | translate
+            }}</span>
+          </div>
+          <!-- login section -->
+
+          <div class="w-90 md:w-10 mx-auto grid p-fluid">
+            <div class="col-12">
+              <label for="usernameId" class="block p-text-xl-custom font-medium mb-2">{{
+                messageTranslationPrefix + 'USER-USERNAME-TEXT' | translate
+              }}</label>
+              <input
+                id="usernameId"
+                type="text"
+                [placeholder]="
+                  messageTranslationPrefix + 'USER-USERNAME-TEXT' | translate
+                "
+                pInputText
+                class="w-full"
+                style="padding: 1rem; border: 0"
+                formControlName="userId"
+              />
+              <lib-form-validation-error
+                [formInstance]="loginForm"
+                [controlName]="'userId'"
+                [validationErrorList]="['required', 'haveSpace']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="col-12">
+              <label for="password1" class="block font-medium p-text-xl-custom">{{
+                messageTranslationPrefix + 'USER-PASSWORD-TEXT' | translate
+              }}</label>
+              <p-password
+                appRtl
+                id="password1"
+                [placeholder]="
+                  messageTranslationPrefix + 'USER-PASSWORD-TEXT' | translate
+                "
+                [toggleMask]="true"
+                [feedback]="false"
+                styleClass="w-full"
+                class="w-full"
+                formControlName="password"
+              ></p-password>
+              <lib-form-validation-error
+                [formInstance]="loginForm"
+                [controlName]="'password'"
+                [validationErrorList]="['required', 'haveSpace']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="col-12 mt-2">
+              <button
+                pButton
+                pRipple
+                label="{{
+                  messageTranslationPrefix + 'USER-SIGNIN-BTN-TEXT' | translate
+                }}"
+                class="w-full p-3 text-xl font-normal p-primary-button-custom mb-2"
+                (click)="doLoginAction()"
+              ></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

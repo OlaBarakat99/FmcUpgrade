@@ -1,0 +1,170 @@
+<form [formGroup]="formInstance">
+  <div class="personal-follow-up-wrapper grid p-fluid" [formGroupName]="'followup'">
+    <div class="col-12 mb-2">
+      <div class="card bg-gray-100">
+        <div class="grid">
+          <div class="sm:col-12 md:col-3 field">
+            <label for="fundSourceId">{{
+              messageTranslationPrefix + 'FOLLOW-FUNDING-SOURCE' | translate
+            }}</label>
+            <p-dropdown
+              inputId="fundSourceId"
+              [options]="fundingSourceList"
+              placeholder="{{
+                messageTranslationPrefix + 'FOLLOW-FUNDING-SOURCE' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'fsNameAr' : 'fsNameEn'"
+              optionValue="fsCode"
+              [showClear]="false"
+              [filter]="true"
+              class="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+              formControlName="fsCode"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'followup.fsCode'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="exchangeSourceId">{{
+              messageTranslationPrefix + 'FOLLOW-EXCHANGE-SOURCE' | translate
+            }}</label>
+            <p-dropdown
+              inputId="exchangeSourceId"
+              [options]="exchangeSourceList"
+              placeholder="{{
+                messageTranslationPrefix + 'FOLLOW-EXCHANGE-SOURCE' | translate
+              }}"
+              [optionLabel]="
+                currentLanguage === 'ar' ? 'sourceCodeNameAr' : 'sourceCodeNameEn'
+              "
+              optionValue="sourceCode"
+              [showClear]="false"
+              [filter]="true"
+              class="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+              formControlName="issueSource"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'followup.issueSource'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="insuranceCompanyId">{{
+              messageTranslationPrefix + 'FOLLOW-INSURANCE-COMPANY' | translate
+            }}</label>
+            <p-dropdown
+              inputId="insuranceCompanyId"
+              [options]="insuranceCompanyList"
+              placeholder="{{
+                messageTranslationPrefix + 'FOLLOW-INSURANCE-COMPANY' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'insTypeNameAr' : 'insTypeNameEn'"
+              optionValue="coCode"
+              [showClear]="false"
+              [filter]="true"
+              class="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+              formControlName="insDebtCoCode"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'followup.insDebtCoCode'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-3 field">
+            <label for="insuranceLifeId">{{
+              messageTranslationPrefix + 'FOLLOW-INSURANCE-LIFE' | translate
+            }}</label>
+            <p-dropdown
+              inputId="insuranceLifeId"
+              [options]="insuranceCompanyList"
+              placeholder="{{
+                messageTranslationPrefix + 'FOLLOW-INSURANCE-LIFE' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'insTypeNameAr' : 'insTypeNameEn'"
+              optionValue="coCode"
+              [showClear]="false"
+              [filter]="true"
+              class="p-dropdown-custom"
+              appendTo="body"
+              appRtl
+              formControlName="insLifeCoCode"
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'followup.insLifeCoCode'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 mb-2">
+      <div class="card bg-gray-100">
+        <div class="grid">
+          <div class="sm:col-12 md:col-3 field">
+            <label for="archiveCodeId">{{
+              messageTranslationPrefix + 'FOLLOW-ARCHIVE-CODE' | translate
+            }}</label>
+            <input
+              id="archiveCodeId"
+              pInputText
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'FOLLOW-ARCHIVE-CODE' | translate
+              }}"
+              formControlName="archiveCode"
+            />
+          </div>
+          <div class="sm:col-12 md:col-9 field">
+            <label for="notesId">{{
+              messageTranslationPrefix + 'FOLLOW-NOTES' | translate
+            }}</label>
+            <input
+              id="notesId"
+              pInputText
+              type="text"
+              placeholder="{{ messageTranslationPrefix + 'FOLLOW-NOTES' | translate }}"
+              formControlName="archiveNote"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        [disabled]="buttonTabRoles | checkTabRole : 'RT_FOLLOW_UP' : 'enabledTabs'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,271 @@
+<section class="gl-cash-add-edit-wrapper p-fluid grid">
+    <div class="sm:col-12 md:col-12 lg:col-12">
+      <p-card styleClass="shadow-2">
+        <p-header>
+          <div
+            class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+          >
+            <div class="header-side">
+              <p class="m-0 text-2xl font-bold">
+                {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+              </p>
+            </div>
+          </div>
+        </p-header>
+        <form [formGroup]="allocateForm" class="mt-3">
+            <div class="p-fluid grid">
+                <div class="sm:col-12 md:col-4 field">
+                    <label for="glNo">{{
+                      messageTranslationPrefix + 'GL-CASH-BRANCH-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="drGlno"
+                      [options]="glNumberList"
+                      formControlName="drGlno"
+                      placeholder="{{
+                        messageTranslationPrefix + 'GL-CASH-BRANCH-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameAr'"
+                      optionValue="glNo"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="allocateForm"
+                      [controlName]="'drGlno'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                <div class="sm:col-12 md:col-4 field">
+                    <label for="glNo">{{
+                      messageTranslationPrefix + 'GL-CASH-MAIN-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="crGlno"
+                      [options]="glNumberList"
+                      formControlName="crGlno"
+                      placeholder="{{
+                        messageTranslationPrefix + 'GL-CASH-MAIN-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameAr'"
+                      optionValue="glNo"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="allocateForm"
+                      [controlName]="'crGlno'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="refDate">{{
+                      messageTranslationPrefix + 'REF-DATE-TEXT' | translate
+                    }}</label>
+                    <p-calendar
+                    id="refDate"
+                      [showIcon]="true"
+                      dateFormat="dd/mm/yy"
+                      class="p-input-calendar-custom"
+                      appendTo="body"
+                      formControlName="refDate"
+                      appRtl
+                    ></p-calendar>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="offloadingType">{{
+                      messageTranslationPrefix + 'OFFLOADING-TYPE-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="offloadingType"
+                      [options]="offloadingTypeList"
+                      formControlName="offloadingType"
+                      placeholder="{{
+                        messageTranslationPrefix + 'OFFLOADING-TYPE-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameAr'"
+                      optionValue="typeId"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="allocateForm"
+                      [controlName]="'offloadingType'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="totalAmount">{{
+                      messageTranslationPrefix + 'TRANSFEAR-AMOUNT-TEXT' | translate
+                    }}</label>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TRANSFEAR-AMOUNT-TEXT' | translate
+                      }}"
+                      [min]="1"
+                      formControlName="totalAmount"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="allocateForm"
+                      [controlName]="'totalAmount'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="">{{
+                      messageTranslationPrefix + 'TRANSFEAR-NEER-AMOUNT-TEXT' | translate
+                    }}</label>
+                    <p-inputNumber
+                      [useGrouping]="false"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TRANSFEAR-NEER-AMOUNT-TEXT' | translate
+                      }}"
+                      [min]="0"
+                      [max]="10"
+                      formControlName="roundTo"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="allocateForm"
+                      [controlName]="'roundTo'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="codeId">{{
+                      messageTranslationPrefix + 'DES-MOVE-TEXT' | translate
+                    }}</label>
+                    <p-dropdown
+                      id="narCode"
+                      [options]="narCodeList"
+                      formControlName="narCode"
+                      placeholder="{{
+                        messageTranslationPrefix + 'DES-MOVE-TEXT' | translate
+                      }}"
+                      [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameAr'"
+                      optionValue="codeId"
+                      [filter]="true"
+                      appendTo="body"
+                      styleClass="p-dropdown-custom"
+                      appRtl
+                    ></p-dropdown>
+                    <lib-form-validation-error
+                      [formInstance]="allocateForm"
+                      [controlName]="'narCode'"
+                      [validationErrorList]="['required']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-8 field">
+                    <label for="remarks">{{
+                      messageTranslationPrefix + 'NOTES-TEXT' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="remarks"
+                      type="text"
+                      placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+                      formControlName="remarks"
+                    />
+                    <lib-form-validation-error
+                    [formInstance]="allocateForm"
+                    [controlName]="'remarks'"
+                    [validationErrorList]="['required']"
+                  ></lib-form-validation-error>
+                </div>
+                </div>
+            </form>
+            <div
+        class="branch-open-safe-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]=" messageTranslationPrefix + 'SHOW-TEXT' | translate
+          "
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="show()"
+        ></button>
+</div>
+        </p-card>
+        <p-card styleClass="shadow-2" *ngIf="this.tableData.length > 0">
+          <div class="col-12">
+            <p-table #dt [globalFilterFields]="['brcode', 'nameAr']" [value]="tableData" [rows]="pageSize"
+              class="p-datatable-striped p-datatable-custom" responsiveLayout="scroll" [paginator]="true"
+              [totalRecords]="rowTotalCount"  [rowsPerPageOptions]="rowsPerPage" appRtl>
+              <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+              <ng-template pTemplate="header">
+                <tr>
+                  <th>
+                    {{ messageTranslationPrefix + 'BR-CODE-TEXT' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'BRANCH' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'BALANCE-VALUE' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'BR-RATE-TEXT' | translate }}
+                  </th>
+                  <th>
+                    {{ messageTranslationPrefix + 'ALLOCATE-TEXT' | translate }}
+                  </th>
+  
+                
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="body" let-data>
+                <tr>
+                  <td>
+                    {{ data?.brcode }}
+                  </td>
+                  <td>
+                    {{ data?.nameAr }}
+                  </td>
+                  <td>
+                    {{
+                     data.brAmount
+                    }}
+                  </td>
+                  <td>
+                    {{ data?.brRate }}
+                  </td>
+                  <td>
+                    {{ data.brAllocatedAmt}}
+                  </td>                
+                </tr>
+              </ng-template>
+              <ng-template pTemplate="emptymessage">
+                <tr>
+                  <td colspan="100%" class="text-center">
+                    <ng-container *ngIf="tableData && tableData.length <= 0">
+                      <app-table-not-data-found></app-table-not-data-found>
+                    </ng-container>
+                  </td>
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+          <div
+          class="branch-open-safe-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'SAVE-TEXT' | translate
+            "
+            class="p-button-raised p-button mx-1 w-2"
+            (click)="save()"
+          ></button>
+  </div>
+        </p-card>
+    </div>
+</section>

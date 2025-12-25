@@ -1,0 +1,101 @@
+<div class="p-fluid grid relative">
+  <div class="col-12 mb-2 flex flex-row justify-content-between align-items-center">
+    <div class="input-items"></div>
+    <div class="action-items">
+      <button
+        pButton
+        class="p-button p-button-primary"
+        icon="pi pi-plus"
+        [label]="messageTranslationPrefix + 'SLIDE-ADD-BTN' | translate"
+        (click)="addNewSlide()"
+      ></button>
+    </div>
+  </div>
+  <div class="col-12">
+    <p-table
+      [value]="tableData"
+      [rows]="pageSize"
+      styleClass="p-datatable-striped p-datatable-custom w-full"
+      [paginator]="true"
+      [totalRecords]="rowTotalCount"
+      [rowsPerPageOptions]="rowsPerPage"
+      appRtl
+    >
+      <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+      <ng-template pTemplate="header">
+        <tr>
+          <th>
+            {{ messageTranslationPrefix + 'PROD-SLIDE-CODE' | translate }}
+          </th>
+          <th>
+            {{ messageTranslationPrefix + 'PROD-SLIDE-NAME' | translate }}
+          </th>
+          <th>
+            {{ messageTranslationPrefix + 'PROD-SLIDE-SETTINGS' | translate }}
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-data let-index="rowIndex">
+        <tr>
+          <td>
+            {{ data?.layerCode }}
+          </td>
+          <td>
+            {{ currentLanguage === 'ar' ? data.nameAr : data.nameEn }}
+          </td>
+          <td>
+            <button
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-ellipsis-h"
+              class="p-button-rounded p-button-text"
+              (click)="toggleMenu($event, data, index)"
+            ></button>
+            <p-menu
+              #tableMenu
+              [popup]="true"
+              [model]="tableMenuActions"
+              styleClass="shadow-2"
+              appendTo="body"
+            >
+            </p-menu>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="emptymessage">
+        <tr>
+          <td colspan="100%" class="text-center">
+            <ng-container *ngIf="tableData && tableData.length <= 0">
+              <app-table-not-data-found></app-table-not-data-found>
+            </ng-container>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+  <div
+    class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+  >
+    <!-- <button
+      pButton
+      pRipple
+      type="button"
+      [label]="
+        isEditMode === 'INSERT'
+          ? (commonMessages + 'SAVE-TEXT' | translate)
+          : (commonMessages + 'EDIT-TEXT' | translate)
+      "
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="save()"
+    ></button> -->
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      [routerLink]="['/financial-policies/products']"
+    ></button>
+  </div>
+</div>

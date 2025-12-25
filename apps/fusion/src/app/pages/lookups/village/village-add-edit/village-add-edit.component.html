@@ -1,0 +1,169 @@
+<section class="village-add-edit-wrapper">
+  <div
+    class="village-header-wrapper p-2 flex flex-row justify-content-between align-items-center"
+  >
+    <p class="m-0 text-xl font-bold">
+      {{
+        isEditMode === 'INSERT'
+          ? (messageTranslationPrefix + 'VILLAGE-ADD-TITLE' | translate)
+          : (messageTranslationPrefix + 'VILLAGE-EDIT-TITLE' | translate)
+      }}
+    </p>
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+  <form [formGroup]="villageForm">
+    <div class="village-content-wrapper my-1 p-2">
+      <div class="grid p-fluid">
+        <div class="sm:col-12 md:col-3 field">
+          <label for="villageNameId">Village Name Arabic</label>
+          <input
+            pInputText
+            id="villageNameId"
+            placeholder="Village Name arabic"
+            formControlName="nameAr"
+          />
+          <lib-form-validation-error
+            [formInstance]="villageForm"
+            [controlName]="'nameAr'"
+            [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-3 field">
+          <label for="villageNameId">Village Name English</label>
+          <input
+            pInputText
+            id="villageNameId"
+            placeholder="Village name english"
+            formControlName="nameEn"
+          />
+          <lib-form-validation-error
+            [formInstance]="villageForm"
+            [controlName]="'nameEn'"
+            [validationErrorList]="['required', 'startWithSpace', 'notEnglish']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-3 field">
+          <label for="regionListId">Regions</label>
+          <p-dropdown
+            id="regionListId"
+            [options]="regionList"
+            formControlName="regionId"
+            placeholder="regions"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="regionId"
+            [showClear]="false"
+            [filter]="true"
+            (onChange)="onRegionChange($event)"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="villageForm"
+            [controlName]="'regionId'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-3 field">
+          <label for="countryListId">Country</label>
+          <p-dropdown
+            id="countryListId"
+            [options]="countryList"
+            formControlName="countryId"
+            placeholder="countries"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="countryId"
+            [showClear]="false"
+            [filter]="true"
+            (onChange)="onCountryChange($event)"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="villageForm"
+            [controlName]="'countryId'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-3 field">
+          <label for="stateListId">State</label>
+          <p-dropdown
+            id="stateListId"
+            [options]="stateList"
+            formControlName="stateId"
+            placeholder="states"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="stateId"
+            [showClear]="false"
+            [filter]="true"
+            (onChange)="onStateChange($event)"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="villageForm"
+            [controlName]="'stateId'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-3 field">
+          <label for="cityListId">City</label>
+          <p-dropdown
+            id="cityListId"
+            [options]="cityList"
+            formControlName="cityId"
+            placeholder="city"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="cityId"
+            [showClear]="false"
+            [filter]="true"
+            [disabled]="isEditMode == 'VIEW'"
+            appendTo="body"
+            styleClass="p-dropdown-custom"
+            appRtl
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="villageForm"
+            [controlName]="'cityId'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+      </div>
+    </div>
+    <div
+      class="village-add-edit-footer p-2 flex sm:flex-column md:flex-row md:justify-content-start md:align-items-center sm:justify-content-center sm:align-items-center"
+    >
+    <ng-container *ngIf="isEditMode !== 'VIEW'">
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 sm:w-full md:w-2 sm:mb-1"
+        (click)="isEditMode === 'INSERT' ? saveVillage() : updateVillage()"
+      ></button>
+      </ng-container>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 sm:w-full md:w-2 sm:mb-1"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

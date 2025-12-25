@@ -1,0 +1,20 @@
+<div class="fund-inquiry-modal relative">
+  <div class="p-fluid grid m-0">
+    <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+      <button pButton pRipple type="button" icon="pi pi-times" class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"></button>
+    </div>
+    <div class="col-12 grid p-fluid my-2 p-0 m-0">
+      <div class="col-12">
+        <h2>{{ messageTranslationPrefix + 'CLOSE-BRANCH-TEXT' | translate}}</h2>
+      </div>
+    </div>
+    <!-- footer goes here -->
+    <div class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center">
+      <button pButton pRipple type="button" [label]="commonMessages + 'OK-TEXT' | translate"
+      class="p-button p-button-primary x-1 w-2" (click)="closeBranch()"></button>
+      <button pButton pRipple type="button" [label]="commonMessages + 'BACK-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2" (click)="closeDialog()"></button>
+    </div>
+  </div>
+</div>

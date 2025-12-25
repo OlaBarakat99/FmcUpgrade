@@ -1,0 +1,161 @@
+<form [formGroup]="formInstance">
+  <ng-container [formGroupName]="'followup'">
+    <div class="fund-personal-warranties-wrapper grid p-fluid relative">
+      <div class="col-12">
+        <p-accordion
+          [activeIndex]="activeIndex"
+          styleClass="p-accordion-custom"
+          expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+          (activeIndexChange)="onActiveIndexChange($event)"
+        >
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'ISSUESOURCE-TAB' | translate"
+            [disabled]="buttonTabRoles | checkTabRole : 'RT_FOLLOW_UP_ISSUE_SOURCE'"
+          >
+            <div class="grid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="exchangeSourceId">{{
+                  messageTranslationPrefix + 'FOLLOW-EXCHANGE-SOURCE' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="exchangeSourceId"
+                  [options]="exchangeSourceList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'FOLLOW-EXCHANGE-SOURCE' | translate
+                  }}"
+                  [optionLabel]="
+                    currentLanguage === 'ar' ? 'sourceCodeNameAr' : 'sourceCodeNameEn'
+                  "
+                  optionValue="sourceCode"
+                  [showClear]="false"
+                  [filter]="true"
+                  class="p-dropdown-custom"
+                  appendTo="body"
+                  appRtl
+                  formControlName="issueSource"
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'followup.issueSource'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field" *ngIf="isMerchantsVisible">
+                <label for="merchantCode">{{
+                  messageTranslationPrefix + 'FOLLOW-MERCHANTS' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="merchantCode"
+                  [options]="merchantsList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'FOLLOW-MERCHANTS' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="merchantCode"
+                  [showClear]="false"
+                  [filter]="true"
+                  class="p-dropdown-custom"
+                  appendTo="body"
+                  appRtl
+                  formControlName="merchantCode"
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'followup.merchantCode'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'BOOKS-TAB' | translate"
+            [disabled]="buttonTabRoles | checkTabRole : 'RT_FOLLOW_UP_BOOKS'"
+          >
+            <div class="grid">
+              <div class="sm:col-12 md:col-3 field">
+                <label for="bookSerialNo">{{
+                  messageTranslationPrefix + 'FOLLOW-BOOK-SERIAL-NUMBER' | translate
+                }}</label>
+                <p-inputNumber
+                  formControlName="bookSerialNo"
+                  inputId="bookSerialNo"
+                  [useGrouping]="false"
+                  [min]="1"
+                  placeholder="{{
+                    messageTranslationPrefix + 'FOLLOW-BOOK-SERIAL-NUMBER' | translate
+                  }}"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [controlName]="'followup.bookSerialNo'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'ARCHIVE-TAB' | translate"
+            [disabled]="buttonTabRoles | checkTabRole : 'RT_FOLLOW_UP_ARCHIVE'"
+          >
+            <div class="grid">
+              <div class="sm:col-12 md:col-6 field">
+                <label for="archiveCodeId">{{
+                  messageTranslationPrefix + 'FOLLOW-ARCHIVE-CODE' | translate
+                }}</label>
+                <input
+                  id="archiveCodeId"
+                  pInputText
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'FOLLOW-ARCHIVE-CODE' | translate
+                  }}"
+                  formControlName="archiveCode"
+                />
+              </div>
+              <div class="sm:col-12 md:col-6 field">
+                <label for="notesId">{{
+                  messageTranslationPrefix + 'FOLLOW-NOTES' | translate
+                }}</label>
+                <input
+                  id="notesId"
+                  pInputText
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'FOLLOW-NOTES' | translate
+                  }}"
+                  formControlName="archiveNote"
+                />
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </div>
+      <div
+        class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+          [disabled]="buttonTabRoles | checkTabRole : 'RT_FOLLOW_UP' : 'enabledTabs'"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2"
+          [routerLink]="['/funding-requests']"
+        ></button>
+      </div>
+    </div>
+  </ng-container>
+</form>

@@ -1,0 +1,205 @@
+<section class="review-modal-wrapper relative">
+  <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+  <p-card styleClass="shadow-2">
+    <div class="col-12 grid p-fluid my-2 p-0 m-0">
+      <div class="sm:col-12 md:col-4 field">
+        <label for="custName">{{
+          messageTranslationPrefix + 'CUSTOMER-NAME' | translate
+        }}</label>
+        <input
+          type="text"
+          pInputText
+          placeholder="{{ messageTranslationPrefix + 'CUSTOMER-NAME' | translate }}"
+          disabled
+          [(ngModel)]="updatedSegmentationData.custName"
+        />
+      </div>
+
+      <div class="sm:col-12 md:col-4 field">
+        <label for="serviceId">{{
+          messageTranslationPrefix + 'SERVICE-ID' | translate
+        }}</label>
+        <input
+          type="text"
+          pInputText
+          placeholder="{{ messageTranslationPrefix + 'SERVICE-ID' | translate }}"
+          disabled
+          [(ngModel)]="updatedSegmentationData.serviceId"
+        />
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="approveValue">{{
+          messageTranslationPrefix + 'APPROVE-VALUE' | translate
+        }}</label>
+        <input
+          type="text"
+          pInputText
+          placeholder="{{ messageTranslationPrefix + 'APPROVE-VALUE' | translate }}"
+          disabled
+          [(ngModel)]="updatedSegmentationData.approveValue"
+        />
+      </div>
+    </div>
+  </p-card>
+  <p-card styleClass="shadow-2 mt-2">
+    <form [formGroup]="updateFundingSegmetationForm">
+      <div
+        class="d-contents justify-content-between align-items-center p-3 p-card-header-custom"
+      >
+        <div class="grid">
+          <div class="col-3">
+            <span>
+              <strong
+                >{{ messageTranslationPrefix + 'DUE-DATE-ITEM' | translate }}
+              </strong>
+            </span>
+          </div>
+          <div class="col-3">
+            <strong>
+              <span> {{ messageTranslationPrefix + 'AMOUNT-ITEM' | translate }} </span>
+            </strong>
+          </div>
+          <div class="col-3">
+            <strong>
+              <span>
+                {{ messageTranslationPrefix + 'RELEASE-DATE-ITEM' | translate }}
+              </span>
+            </strong>
+          </div>
+          <div class="sm:col-6 md:col-2"></div>
+        </div>
+      </div>
+      <ng-container formArrayName="segments">
+        <ng-container *ngFor="let paramItem of getDataArray().controls; let i = index">
+          <ng-container [formGroupName]="i">
+            <div class="p-fluid grid">
+              <div class="col-3 field">
+                <p-calendar
+                  appendTo="body"
+                  id="dueDate"
+                  dateFormat="dd/mm/yy"
+                  [showIcon]="true"
+                  class="p-input-calendar-custom"
+                  appRtl
+                  placeholder="{{
+                    messageTranslationPrefix + 'DUE-DATE-ITEM' | translate
+                  }}"
+                  formControlName="dueDate"
+                ></p-calendar>
+              </div>
+              <div class="col-3 field">
+                <p-inputNumber
+                  id="amount"
+                  [useGrouping]="false"
+                  [min]="0"
+                  [max]="9999999999"
+                  [minlength]="1"
+                  [maxlength]="22"
+                  class="p-input-number-custom"
+                  placeholder="{{ messageTranslationPrefix + 'AMOUNT-ITEM' | translate }}"
+                  formControlName="amount"
+                ></p-inputNumber>
+              </div>
+              <div class="col-3 field">
+                <p-calendar
+                  appendTo="body"
+                  id="releaseDate"
+                  dateFormat="dd/mm/yy"
+                  [showIcon]="true"
+                  class="p-input-calendar-custom"
+                  appRtl
+                  placeholder="{{
+                    messageTranslationPrefix + 'RELEASE-DATE-ITEM' | translate
+                  }}"
+                  formControlName="releaseDate"
+                ></p-calendar>
+              </div>
+              <div class="col-3 field align-self-center">
+                <button
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-plus"
+                  class="p-button-rounded mx-1 p-button-info p-button-sm"
+                  (click)="addDataArrayItem()"
+                ></button>
+                <button
+                  *ngIf="getDataArray().length > 1 && !paramItem.value.isReleasedDate"
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-minus"
+                  class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                  (click)="removeDataArrayItem(i)"
+                ></button>
+                <button
+                  *ngIf="
+                    getDataArray() &&
+                    getDataArray().length <= 1 &&
+                    !paramItem.value.isReleasedDate
+                  "
+                  pButton
+                  pRipple
+                  type="button"
+                  icon="pi pi-minus"
+                  class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                  (click)="clearDataArrayItem()"
+                ></button>
+              </div>
+            </div>
+          </ng-container>
+        </ng-container>
+      </ng-container>
+    </form>
+    <div class="col-12 flex flex-row justify-content-center p-card-header-custom">
+      <label for="fundingCount" class="col-3">
+        <strong>
+          {{ messageTranslationPrefix + 'FUNDING-TOTAL-COUNT' | translate }}
+        </strong>
+      </label>
+      <span class="col-9 text-xl font-bold">
+        <strong>{{ tableData.length }}</strong>
+      </span>
+    </div>
+    <div class="col-12 flex flex-row justify-content-center p-card-header-custom">
+      <label for="totalAmount" class="col-3">
+        <strong>
+          {{ messageTranslationPrefix + 'FUNDING-TOTAL-AMOUNT' | translate }}
+        </strong>
+      </label>
+      <span class="col-9 text-xl font-bold">
+        <strong>{{ totalAmount }}</strong>
+      </span>
+    </div>
+  </p-card>
+
+  <div
+    class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+  >
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      class="p-button-raised p-button mx-1 w-2"
+      (click)="save()"
+    ></button>
+    <button
+      pButton
+      pRipple
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-1 w-2"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</section>

@@ -1,0 +1,11 @@
+@import "apps/fusion/src/assets/scss/customer-app.scss";
+.global-action-btn-wrapper {
+  .action-btn {
+    background-color: $button-btn;
+    border: 1px solid $button-btn;
+    &:hover {
+      background-color: #2e1153;
+      border: 1px solid #2e1153;
+    }
+  }
+}

@@ -1,0 +1,32 @@
+export interface BranchModel {
+  address: string;
+  branchStatus: string;
+  brcode: 1;
+  cityId: 4;
+  companyCode: number;
+  countryId: number;
+  email: string;
+  eodStatus: string;
+  newRequestStatus: string;
+  collectionStatus: string;
+  collectionBrsStatus: string;
+  erpMapping:number;
+  closedBranch:string;
+  internationalRegion: number;
+  langCode: null;
+  licenseNo: string;
+  mcCode: number;
+  nameAr: string;
+  nameEn: string;
+  regionalId: number;
+  stateId: 159;
+  tele1: string;
+  tele2: string;
+  tele3: string;
+  villageId: number;
+  licenseCode: string;
+  Prod_type: string;
+  Loan_type: string;
+  productsBr: any[];
+  riskBrData: any[];
+}

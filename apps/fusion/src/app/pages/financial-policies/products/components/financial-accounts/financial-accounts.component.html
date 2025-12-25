@@ -1,0 +1,399 @@
+<div class="financial-account-wrapper grid p-fluid relative">
+  <form [formGroup]="formInstance">
+    <div class="grid p-fluid" formGroupName="financialAccounts">
+      <div class="col-12 mb-3">
+        <p-card styleClass="bg-gray-200">
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="commCustId">{{
+                messageTranslationPrefix + 'COMMISSION-CUST-APP' | translate
+              }}</label>
+              <p-dropdown
+                inputId="commCustId"
+                [options]="GlListType11"
+                placeholder="{{
+                  messageTranslationPrefix + 'COMMISSION-CUST-APP' | translate
+                }}"
+                [optionLabel]="this.currentLanguage === 'ar' ? 'nameAr':'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="srvReqCommGlno"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'financialAccounts.srvReqCommGlno'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="ownFinanceId">{{
+                messageTranslationPrefix + 'OWN-FINANCING' | translate
+              }}</label>
+              <p-dropdown
+                inputId="ownFinanceId"
+                [options]="GlListType11"
+                placeholder="{{ messageTranslationPrefix + 'OWN-FINANCING' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="srvGlno"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'financialAccounts.srvGlno'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="financeREciveId">{{
+                messageTranslationPrefix + 'FINANCING-RECIVE' | translate
+              }}</label>
+              <p-dropdown
+                inputId="financeREciveId"
+                [options]="GlListType11"
+                placeholder="{{
+                  messageTranslationPrefix + 'FINANCING-RECIVE' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="valGlno"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'financialAccounts.valGlno'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="clientWalletId">{{
+                messageTranslationPrefix + 'CLIENT-WALLET' | translate
+              }}</label>
+              <p-dropdown
+                inputId="clientWalletId"
+                [options]="GlListType21"
+                placeholder="{{ messageTranslationPrefix + 'CLIENT-WALLET' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="custGlno"
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="formInstance"
+                [controlName]="'financialAccounts.custGlno'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </p-card>
+      </div>
+      <div class="col-12 mb-3">
+        <p-card styleClass="bg-gray-200">
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="delayIntrestId">{{
+                messageTranslationPrefix + 'DELAY-INTREST-INCOME' | translate
+              }}</label>
+              <p-dropdown
+                inputId="delayIntrestId"
+                [options]="GlListType41"
+                placeholder="{{
+                  messageTranslationPrefix + 'DELAY-INTREST-INCOME' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="latGlno"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="finesRevenuId">{{
+                messageTranslationPrefix + 'FINES-REVENU' | translate
+              }}</label>
+              <p-dropdown
+                inputId="finesRevenuId"
+                [options]="GlListType41"
+                placeholder="{{ messageTranslationPrefix + 'FINES-REVENU' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="penaltyRevGlno"
+                (onChange)="onPenaltyRevChange($event)"
+              ></p-dropdown>
+            </div>
+            <!-- <div class="sm:col-12 md:col-4 field">
+              <label for="revenuFinancePenaltyId">{{
+                messageTranslationPrefix + 'REVENU-FINES-ANALYTIC' | translate
+              }}</label>
+              <p-dropdown
+                inputId="revenuFinancePenaltyId"
+                [options]="penaltyGlSubList"
+                placeholder="{{
+                  messageTranslationPrefix + 'REVENU-FINES-ANALYTIC' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="subgl"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="penaltyRevSubgl"
+              ></p-dropdown>
+            </div> -->
+            <div class="sm:col-12 md:col-4 field">
+              <label for="intAccuredGlNo">{{
+                messageTranslationPrefix + 'DUE-RETURN' | translate
+              }}</label>
+              <p-dropdown
+                inputId="intAccuredGlNo"
+                [options]="GlListType11"
+                placeholder="{{ messageTranslationPrefix + 'DUE-RETURN' | translate }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intAccuredGlNo"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="intUnderCollectGlNo">{{
+                messageTranslationPrefix + 'ACCURED-GLNO-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                inputId="intUnderCollectGlNo"
+                [options]="GlListType021"
+                placeholder="{{
+                  messageTranslationPrefix + 'ACCURED-GLNO-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intUnderCollectGlNo"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="intValGlno">{{
+                messageTranslationPrefix + 'INT-VAL-GLNO-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                inputId="intValGlno"
+                [options]="GlListType11"
+                placeholder="{{
+                  messageTranslationPrefix + 'INT-VAL-GLNO-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intValGlno"
+              ></p-dropdown>
+            </div>
+            <!-- <div class="sm:col-12 md:col-4 field">
+              <label for="clearanceGlNo">{{
+                messageTranslationPrefix + 'CLEARANCE-GL-NUMBER' | translate
+              }}</label>
+              <p-dropdown
+                inputId="clearanceGlNo"
+                [options]="glList"
+                placeholder="{{
+                  messageTranslationPrefix + 'CLEARANCE-GL-NUMBER' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="clearanceGlNo"
+              ></p-dropdown>
+            </div> -->
+          </div>
+        </p-card>
+      </div>
+      <div class="col-12 mb-3">
+        <p-card styleClass="bg-gray-200">
+          <div class="grid p-fluid">
+            <div class="sm:col-12 md:col-4 field">
+              <label for="portfolioRevId">{{
+                messageTranslationPrefix + 'PORTFOLIO-REVENU' | translate
+              }}</label>
+              <p-dropdown
+                inputId="portfolioRevId"
+                [options]="GlListType41"
+                placeholder="{{
+                  messageTranslationPrefix + 'PORTFOLIO-REVENU' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intRevGlno"
+                (onChange)="onSafeRevChange($event)"
+              ></p-dropdown>
+            </div>
+            <!-- <div class="sm:col-12 md:col-4 field">
+              <label for="portfolioRevId">{{
+                messageTranslationPrefix + 'PORTFOLIO-REVENU-ANALYTIC' | translate
+              }}</label>
+              <p-dropdown
+                inputId="portfolioRevId"
+                [options]="safeGlSubList"
+                placeholder="{{
+                  messageTranslationPrefix + 'PORTFOLIO-REVENU-ANALYTIC' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="subgl"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intRevGlsub"
+              ></p-dropdown>
+            </div> -->
+            <div class="sm:col-12 md:col-4 field">
+              <label for="earalyRepayId">{{
+                messageTranslationPrefix + 'EARLY-REPAYMENT-REVENU' | translate
+              }}</label>
+              <p-dropdown
+                inputId="earalyRepayId"
+                [options]="GlListType41"
+                placeholder="{{
+                  messageTranslationPrefix + 'EARLY-REPAYMENT-REVENU' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="earlyRevGlno"
+              ></p-dropdown>
+            </div>
+            <!-- <div class="sm:col-12 md:col-4 field">
+              <label for="marginClientId">{{
+                messageTranslationPrefix + 'MARGIN-RETURN-CLIENT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="marginClientId"
+                [options]="glList"
+                placeholder="{{
+                  messageTranslationPrefix + 'MARGIN-RETURN-CLIENT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intHangCustGlno"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="marginId">{{
+                messageTranslationPrefix + 'MARGIN-RETURN-TEXT' | translate
+              }}</label>
+              <p-dropdown
+                inputId="marginId"
+                [options]="glList"
+                placeholder="{{
+                  messageTranslationPrefix + 'MARGIN-RETURN-TEXT' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="glNo"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intHangGlno"
+                (onChange)="onHangChange($event)"
+              ></p-dropdown>
+            </div>
+            <div class="sm:col-12 md:col-4 field">
+              <label for="marginAnalysisId">{{
+                messageTranslationPrefix + 'MARGIN-RETURN-ANALYSIS' | translate
+              }}</label>
+              <p-dropdown
+                inputId="marginAnalysisId"
+                [options]="hangGlSubList"
+                placeholder="{{
+                  messageTranslationPrefix + 'MARGIN-RETURN-ANALYSIS' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="subgl"
+                [showClear]="false"
+                [filter]="true"
+                class="p-dropdown-custom"
+                appRtl
+                appendTo="body"
+                formControlName="intHangGlsub"
+              ></p-dropdown>
+            </div> -->
+          </div>
+        </p-card>
+      </div>
+      <div
+        class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2"
+          [routerLink]="['/financial-policies/products']"
+        ></button>
+      </div>
+    </div>
+  </form>
+</div>

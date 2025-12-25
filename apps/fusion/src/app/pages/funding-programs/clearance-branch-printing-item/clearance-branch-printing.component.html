@@ -1,0 +1,50 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="clearanceBranchPrintingForm" class="mt-3">
+    <p-card styleClass="shadow-2 mb-5">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{
+                messageTranslationPrefix + 'CLEARANCE-BRAMCH-PRINTING-TITLE' | translate
+              }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <div class="p-fluid grid">
+        <micro-finance-basic-ui
+          [formInstance]="clearanceBranchPrintingForm"
+          [controlsArray]="controlsForTab1"
+          [lookupsArray]="lookuparraylist"
+          [functionsObj]="functionsObj"
+          [messageTranslation]="messageTranslationPrefix"
+        >
+        </micro-finance-basic-ui>
+      </div>
+    </p-card>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,176 @@
+@import "../variables.scss";
+@import "../mixin/mixin_dir";
+
+// /// << font weight >> ///
+.pm-fw-100 {
+  font-weight: 100;
+}
+.pm-fw-200 {
+  font-weight: 200;
+}
+.pm-fw-300 {
+  font-weight: 300;
+}
+.pm-fw-400 {
+  font-weight: 400;
+}
+.pm-fw-500 {
+  font-weight: 500;
+}
+.pm-fw-600 {
+  font-weight: 600;
+}
+.pm-fw-700 {
+  font-weight: 700;
+}
+.pm-fw-800 {
+  font-weight: 800;
+}
+.pm-fw-900 {
+  font-weight: 900;
+}
+
+.pm-fw-bold {
+  font-weight: bold;
+}
+.pm-fw-bolder {
+  font-weight: bolder;
+}
+
+.pm-fw-normal {
+  font-weight: normal;
+}
+
+// << font size  >> //
+.pm-font-size-10 {
+  @include font-size(10px);
+}
+.pm-font-size-12 {
+  @include font-size(12px);
+}
+.pm-font-size-14 {
+  @include font-size(14px);
+}
+.pm-font-size-16 {
+  @include font-size(16px);
+}
+.pm-font-size-18 {
+  @include font-size(18px);
+}
+.pm-font-size-20 {
+  @include font-size(20px);
+}
+.pm-font-size-22 {
+  @include font-size(22px);
+}
+.pm-font-size-24 {
+  @include font-size(24px);
+}
+.pm-font-size-27 {
+  @include font-size(27px);
+}
+
+.pm-font-size-31 {
+  @include font-size(31px);
+}
+
+.pm-font-size-28 {
+  @include font-size(28px);
+}
+
+
+// // << text-transform >> //
+
+.pm-text-uppercase {
+  text-transform: uppercase;
+}
+
+.pm-text-lowercase {
+  text-transform: lowercase;
+}
+.pm-text-capitalize {
+  text-transform: capitalize;
+}
+.pm-text-line-through {
+  text-decoration: line-through;
+}
+.pm-text-underline {
+  text-decoration: underline;
+}
+
+// // << text align >> //
+
+.pm-text-center {
+  text-align: center;
+}
+
+.pm-text-left {
+  text-align: left;
+}
+
+.pm-text-right {
+  text-align: right;
+}
+
+//** display font sizes for big title & important heading */
+.pm-display-1 {
+  font-size: 6em;
+  font-weight: 500;
+}
+.pm-display-2 {
+  font-size: 5.5em;
+  font-weight: 500;
+}
+.pm-display-3 {
+  font-size: 4.5em;
+  font-weight: 500;
+}
+.pm-display-4 {
+  font-size: 3.5em;
+  font-weight: 500;
+}
+.pm-display-5 {
+  font-size: 2.5em;
+  font-weight: 500;
+}
+
+// headinh h1:h6 and title wwith subheading //
+
+.pm-text-h1 {
+  @include font-size(30px);
+}
+.pm-text-h2 {
+  @include font-size(22px);
+}
+.pm-text-h3 {
+  @include font-size(18px);
+}
+.pm-text-h4 {
+  @include font-size(16px);
+}
+.pm-text-h5 {
+  @include font-size(13.28px);
+}
+.pm-text-h6 {
+  @include font-size(10.72px);
+}
+
+.pm-text-p {
+  @include font-size(14px);
+}
+
+.pm-title1 {
+  @include font-size(18px);
+}
+
+.pm-title2 {
+  @include font-size(20px);
+}
+
+.pm-subheading1 {
+  @include font-size(12px);
+}
+
+.pm-subheading2 {
+  @include font-size(14px);
+}

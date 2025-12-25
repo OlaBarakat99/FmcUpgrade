@@ -1,0 +1,91 @@
+<section class="country-page-wrapper">
+  <div class="country-page-header"></div>
+  <div class="country-page-content my-1">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-content-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-xl font-bold">
+              {{ messageTranslationPrefix + 'COUNTRY-PAGE-TITLE' | translate }}
+            </p>
+          </div>
+          <div class="action-side">
+            <p-splitButton
+              appRtl
+              [label]="''"
+              icon="mx-1"
+              [model]="headerItems"
+              class="p-splitbutton-custom"
+            ></p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div
+        class="filter-section-wrapper my-2 shadow-2 p-fluid grid p-1"
+        style="border-radius: '5px'"
+      >
+        <div class="p-col-custom md:col-3">
+          <p-dropdown
+            [options]="regionList"
+            placeholder="Select Region"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="regionId"
+            [showClear]="false"
+            [filter]="true"
+            class="p-dropdown-custom"
+            [formControl]="regionControl"
+            (onChange)="onRegionChange($event)"
+            appRtl
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="table-content-wrapper my-2 p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-ID-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-NAME-TEXT' | translate }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data.countryId }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.nameAr : data.nameEn }}
+                </td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>

@@ -1,0 +1,265 @@
+<section class="premium-calculation-wrapper p-fluid grid">
+  <div class="sm:col-12 md:col-12 lg:col-12">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PAGE-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <form [formGroup]="premiumCalculationForm" class="mt-3">
+        <div class="p-fluid grid">
+          <div class="sm:col-6 md:col-4 field">
+            <label for="intType">{{
+              messageTranslationPrefix + 'INTEREST-TYPE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="intType"
+              [options]="intTypeList"
+              formControlName="intType"
+              placeholder="{{
+                messageTranslationPrefix + 'INTEREST-TYPE-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="premiumCalculationForm"
+              [controlName]="'intType'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="periodType">{{
+              messageTranslationPrefix + 'PERIOD-TYPE-ITEM' | translate
+            }}</label>
+            <p-dropdown
+              id="periodType"
+              [options]="periodTypeList"
+              formControlName="periodType"
+              placeholder="{{
+                messageTranslationPrefix + 'PERIOD-TYPE-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="premiumCalculationForm"
+              [controlName]="'periodType'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="periodValue">{{
+              messageTranslationPrefix + 'PERIOD-VALUE-ITEM' | translate
+            }}</label>
+            <!-- <input
+              pInputText
+              id="periodValue"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'PERIOD-VALUE-ITEM' | translate
+              }}"
+              formControlName="periodValue"
+            /> -->
+            <p-inputNumber
+              [useGrouping]="false"
+              id="periodValue"
+              [min]="0"
+              [max]="200"
+              placeholder="{{
+                messageTranslationPrefix + 'PERIOD-VALUE-ITEM' | translate
+              }}"
+              formControlName="periodValue"
+              (ngModelChange)="getPeriodValue($event)"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="premiumCalculationForm"
+              [controlName]="'periodValue'"
+              [validationErrorList]="['required', 'invalidperiodValueMoreThan10','invalidperiodValueMoreThan45']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="requestedAmt">{{
+              messageTranslationPrefix + 'REQUEST-AMOUNT-ITEM' | translate
+            }}</label>
+            <!-- <input
+              pInputText
+              id="requestedAmt"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'REQUEST-AMOUNT-ITEM' | translate
+              }}"
+              formControlName="requestedAmt"
+            /> -->
+            <p-inputNumber
+              [useGrouping]="false"
+              id="requestedAmt"
+              [min]="0"
+              [max]="9999999"
+              placeholder="{{
+                messageTranslationPrefix + 'REQUEST-AMOUNT-ITEM' | translate
+              }}"
+              formControlName="requestedAmt"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="premiumCalculationForm"
+              [controlName]="'requestedAmt'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="rate">{{
+              messageTranslationPrefix + 'RATE-ITEM' | translate
+            }}</label>
+            <p-inputNumber
+              id="rate"
+              [min]="0"
+              [max]="100"
+              type="number"
+              placeholder="{{ messageTranslationPrefix + 'RATE-ITEM' | translate }}"
+              formControlName="rate"
+            ></p-inputNumber>
+            
+            <lib-form-validation-error
+              [formInstance]="premiumCalculationForm"
+              [controlName]="'rate'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+
+          <div class="sm:col-6 md:col-4 field">
+            <label for="premiumCount">{{
+              messageTranslationPrefix + 'PREMIUM-COUNT-ITEM' | translate
+            }}</label>
+            <!-- <input
+              pInputText
+              id="premiumCount"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'PREMIUM-COUNT-ITEM' | translate
+              }}"
+              formControlName="premiumCount"
+            /> -->
+            <p-inputNumber
+              [useGrouping]="false"
+              id="premiumCount"
+              [min]="0"
+              [max]="200"
+              placeholder="{{
+                messageTranslationPrefix + 'PREMIUM-COUNT-ITEM' | translate
+              }}"
+              formControlName="premiumCount"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="premiumCalculationForm"
+              [controlName]="'premiumCount'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <button
+            pButton
+            pRipple
+            type="button"
+            label="            {{
+              messageTranslationPrefix + 'NUMBER-OF-KSTS-LABEL' | translate
+            }}
+  "
+            class="p-button p-button-outlined mx-1 w-2"
+            (click)="selectPremiumCalc()"
+          ></button>
+
+          <button
+            pButton
+            pRipple
+            type="button"
+            label="            {{
+              messageTranslationPrefix + 'SHOW-PREMIUM-TABLE-TEXT' | translate
+            }}
+        "
+            class="p-button-raised p-button mx-1 w-2"
+            (click)="showPremiumTable()"
+            [disabled]="this.premiumCalculationForm.invalid"
+          ></button>
+        </div>
+      </form>
+    </p-card>
+  </div>
+
+  <div class="sm:col-12 md:col-12 lg:col-12" *ngIf="isShowTable">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'PREMIUM-TABLE-TEXT' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+
+      <p-table [value]="tableData" class="p-datatable-striped p-datatable-custom">
+        <ng-template pTemplate="header">
+          <tr>
+            <th>{{ messageTranslationPrefix + 'KST-NUMBER-TEXT' | translate }}</th>
+            <th>{{ messageTranslationPrefix + 'KST-DATE-TEXT' | translate }}</th>
+            <th>{{ messageTranslationPrefix + 'KST-VALUE-TEXT' | translate }}</th>
+            <th>{{ messageTranslationPrefix + 'PREMIUM-BALANCE' | translate }}</th>
+            <th>{{ messageTranslationPrefix + 'PREMIUM-INTEREST' | translate }}</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-kst>
+          <tr>
+            <td>{{ kst.kstNo }}</td>
+            <td>{{ kst.kstDate }}</td>
+            <td>{{ kst.kstAmt }}</td>
+            <td>{{ kst.kstBal }}</td>
+            <td>{{ kst.kstInt }}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="footer">
+          <tr style="text-align: center">
+            <td class="footer-cell" colspan="2">
+              {{ commonMessages + 'TOTAL-TEXT' | translate }}
+            </td>
+            <td class="footer-cell">
+              {{ total.kstAmt }}
+            </td>
+            <td class="footer-cell">
+              {{ total.kstBal }}
+            </td>
+            <td class="footer-cell">
+              {{ total.kstInt }}
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </p-card>
+  </div>
+</section>

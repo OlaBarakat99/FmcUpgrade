@@ -1,0 +1,23 @@
+@import '../../../../assets/scss/customer-app.scss';
+
+.login-otp-verify-wrapper {
+  position: relative;
+
+  background: linear-gradient(
+    141.51deg,
+    rgba(255, 255, 255, 0.8) 22.15%,
+    #ffffffbc 95.4%
+  );
+
+  // backdrop-filter: blur(25px);
+  padding: 10px;
+  border-radius: 36px;
+}
+
+.main-box-wrapper {
+  background: linear-gradient(
+    141.51deg,
+    rgba(255, 255, 255, 0.8) 22.15%,
+    rgba(255, 255, 255, 0.736) 95.4%
+  );
+}

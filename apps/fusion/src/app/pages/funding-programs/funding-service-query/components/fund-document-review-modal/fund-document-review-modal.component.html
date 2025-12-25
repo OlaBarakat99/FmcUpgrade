@@ -1,0 +1,103 @@
+<div class="fund-document-wrapper relative">
+  <div class="grid p-fluid p-0 m-0">
+    <div class="col-12 flex flex-row justify-content-between align-items-center my-2 p-0">
+      <button
+        pButton
+        pRipple
+        type="button"
+        icon="pi pi-times"
+        class="p-button-rounded p-button-danger p-button-text"
+        (click)="closeDialog()"
+      ></button>
+
+      <p class="m-0 text-lg font-bold">
+        {{ messageTranslationPrefix + 'MENU-FUND-DOCS' | translate }}
+      </p>
+    </div>
+    <div class="col-12 p-fluid">
+      <p-table
+        #dt
+        [globalFilterFields]="['brcode', 'nameAr', 'nameEn', 'licenseNo']"
+        [value]="tableData"
+        [rows]="pageSize"
+        class="p-datatable-striped p-datatable-custom"
+        responsiveLayout="scroll"
+        [paginator]="true"
+        [totalRecords]="rowTotalCount"
+        [rowsPerPageOptions]="rowsPerPage"
+        appRtl
+      >
+        <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+        <ng-template pTemplate="header">
+          <tr>
+            <th pSortableColumn="docType">
+              <p-sortIcon field="docType"></p-sortIcon>
+              {{ messageTranslationPrefix + 'FUND-DOC-CATEGORY' | translate }}
+            </th>
+            <th
+              [pSortableColumn]="currentLanguage === 'ar' ? 'docDescrAr' : 'docDescrEn'"
+            >
+              <p-sortIcon
+                [field]="currentLanguage === 'ar' ? 'docDescrAr' : 'docDescrEn'"
+              ></p-sortIcon>
+              {{ messageTranslationPrefix + 'FUND-DOC-NAME' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-DOC-REF-NO' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-DOC-REF-NAME' | translate }}
+            </th>
+            <th>
+              {{ messageTranslationPrefix + 'FUND-DOC-DOWNLOAD' | translate }}
+            </th>
+            <th></th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-data>
+          <tr>
+            <td>
+              {{ currentLanguage === 'ar' ? data.docTypeNameAr : data?.docTypeNameEn }}
+            </td>
+            <td>
+              {{ currentLanguage === 'ar' ? data.docDescrAr : data.docDescrEn }}
+            </td>
+            <td>
+              {{ data?.idno }}
+            </td>
+            <td>
+              {{ data?.custFullName ?? '-----' }}
+            </td>
+            <td>
+              <span (click)="downloadServiceDocument(data)"
+                ><i class="pi pi-download text-2xl text-blue-600"></i
+              ></span>
+            </td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%" class="text-center">
+              <ng-container *ngIf="tableData && tableData.length <= 0">
+                <app-table-not-data-found></app-table-not-data-found>
+              </ng-container>
+            </td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </div>
+    <!-- footer goes here -->
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,117 @@
+<form [formGroup]="formInstance">
+  <div
+    class="personal-final-approval-wrapper grid p-fluid"
+    [formGroupName]="'finalApprove'"
+  >
+    <div class="col-12">
+      <div class="card bg-gray-100">
+        <div class="grid p-fluid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="custNameId">{{
+              messageTranslationPrefix + 'APPROVE-CUST-NAME' | translate
+            }}</label>
+            <input
+              id="custNameId"
+              type="text"
+              pInputText
+              placeholder="{{
+                messageTranslationPrefix + 'APPROVE-CUST-NAME' | translate
+              }}"
+              formControlName="companyName"
+            />
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="finalAmtId">{{
+              messageTranslationPrefix + 'APPROVE-FINAL-AMOUNT' | translate
+            }}</label>
+            <p-inputNumber
+              inputId="finalAmtId"
+              [useGrouping]="false"
+              [min]="0"
+              [max]="99999999999"
+              [maxlength]="11"
+              [maxFractionDigits]="2"
+              [minFractionDigits]="2"
+              formControlName="approvedAmount"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'finalApprove.approvedAmount'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="installmentCountId">{{
+              messageTranslationPrefix + 'APPROVE-FINAL-INSTALLMENT-COUNT' | translate
+            }}</label>
+            <p-inputNumber
+              inputId="installmentCountId"
+              [useGrouping]="false"
+              [min]="0"
+              [max]="999"
+              [maxlength]="3"
+              formControlName="approvedNoOfksts"
+            ></p-inputNumber>
+            <lib-form-validation-error
+              [formInstance]="formInstance"
+              [controlName]="'finalApprove.approvedNoOfksts'"
+              [validationErrorList]="['required']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-center text-center align-items-center p-3"
+        >
+          <div class="sm:col-12 md:col-6 field">
+            <label for="services">{{
+              messageTranslationPrefix + 'UPLOAD-PREMIUMS-MANUALLY-TEXT' | translate
+            }}</label>
+            <div class="border-dashed border-primary border-round w-full relative h-50">
+              <div
+                class="file-icon-item flex flex-row justify-content-center align-items-center mt-1"
+              >
+                <i class="pi pi-upload text-lg text-primary font-bold"></i>
+                <span class="mx-2">{{
+                  messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                }}</span>
+                <input
+                  type="file"
+                  pInputText
+                  class="opacity-0 w-full h-full absolute z-2"
+                  (change)="onUploadFile($event)"
+                  accept=".xlsx"
+                  #uploadFileItem
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      class="product-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="
+          isEditMode === 'INSERT'
+            ? (commonMessages + 'SAVE-TEXT' | translate)
+            : (commonMessages + 'EDIT-TEXT' | translate)
+        "
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+        [disabled]="buttonTabRoles | checkTabRole : 'RT_FINAL' : 'enabledTabs'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/funding-requests']"
+      ></button>
+    </div>
+  </div>
+</form>

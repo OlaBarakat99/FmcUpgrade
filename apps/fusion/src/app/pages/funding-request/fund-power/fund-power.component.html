@@ -1,0 +1,170 @@
+<section class="fund-power-wrapper relative p-fluid grid m-0">
+  <div class="col-11 mx-auto">
+    <div
+      class="power-action-wrapper mb-4 mt-1 p-y flex flex-row justify-content-start align-items-center"
+    >
+      <button
+        type="button"
+        pButton
+        icon="pi pi-spin pi-cog mx-1"
+        class="mx-2"
+        (click)="toggleMenu($event)"
+        [disabled]="!fundPowerForm.get('fundInfo.serviceId').value"
+      ></button>
+      <p-menu
+        #orderMenu
+        [popup]="true"
+        [model]="requestOrderMenu"
+        appendTo="body"
+      ></p-menu>
+      <button
+        type="button"
+        pButton
+        icon="pi pi-spin pi-print mx-1"
+        class="mx-2 p-button-outlined"
+        (click)="toggleReportsMenu($event)"
+      ></button>
+      <p-menu
+        #reportMenu
+        [popup]="true"
+        [model]="reportsOrderMenu"
+        appendTo="body"
+      ></p-menu>
+
+      <button
+        type="button"
+        pButton
+        icon="pi pi-spin pi-eye mx-1"
+        class="mx-2 p-button-outlined"
+      ></button>
+    </div>
+    <form [formGroup]="fundPowerForm">
+      <div class="fund-power-content grid p-fluid card bg-gray-50 shadow-1">
+        <div class="col-12">
+          <p-tabView
+            [activeIndex]="activeIndex"
+            [scrollable]="false"
+            [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'"
+            class="p-tab-custom p-tab-custom-center justify-content-center"
+            styleClass="justify-content-center"
+            (activeIndexChange)="onActiveIndexChangeRole($event)"
+            appRtl
+          >
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-FUND-DATA-HEADER' | translate"
+            >
+              <micro-finance-fund-power-data
+                [formInstance]="fundPowerForm"
+                [isEditMode]="isEditMode"
+                [fundUpdateObj]="fundUpdateObj"
+                (fundInfoDataEv)="getFundInfoData($event)"
+                (fundTabsButtonsRoles)="getFundTabButtonsRoles($event)"
+              ></micro-finance-fund-power-data>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-WARRANTIES-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_GRANTS'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-warranties
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-power-warranties>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-DOCUMENTS-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_DOCS'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-documents
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-power-documents>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-VISITS-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_CUST_VISIT'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-field-visit
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-power-field-visit>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="
+                messageTranslationPrefix + 'TAB-REFUSE-REASONS-HEADER' | translate
+              "
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_REJECTS'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-refuse-reasons
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-power-refuse-reasons>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-FOLLOW-UP-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_FOLLOW_UP'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-follow-up
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                >
+                </micro-finance-fund-power-follow-up>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="
+                messageTranslationPrefix + 'TAB-FINAL-APPROVAL-HEADER' | translate
+              "
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_FINAL'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-final-approval
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-power-final-approval>
+              </ng-template>
+            </p-tabPanel>
+            <p-tabPanel
+              [header]="messageTranslationPrefix + 'TAB-SEGEMNTATION-HEADER' | translate"
+              [disabled]="fundTabsButtonsRoles | checkTabRole : 'RT_SEGMENTS'"
+              *ngIf="fundTabsButtonsRoles?.segmentationFlag == 'Y'"
+            >
+              <ng-template pTemplate="content">
+                <micro-finance-fund-power-segmentation
+                  [formInstance]="fundPowerForm"
+                  [isEditMode]="isEditMode"
+                  [buttonTabRoles]="fundTabsButtonsRoles"
+                ></micro-finance-fund-power-segmentation>
+              </ng-template>
+            </p-tabPanel>
+          </p-tabView>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- save temp request modal -->
+
+<!-- header pdf action template -->
+<ng-template #headerActionTemp>
+  <div class="p-fluid grid">
+    <div class="col-12 mt-2">
+      <p class="m-0 text=base font-bold">Overview Report</p>
+    </div>
+  </div>
+</ng-template>

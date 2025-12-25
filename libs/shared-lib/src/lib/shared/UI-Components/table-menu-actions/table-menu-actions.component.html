@@ -1,0 +1,14 @@
+<div class="table-action-wrapper">
+  <div>
+    <button
+      pButton
+      class="p-button bg-indigo-900 text-white"
+      (click)="showAction()"
+      label="Action"
+      icon="pi pi-cog mx-1"
+    ></button>
+  </div>
+  <div class="table-action__menu" [id]="'tableMenuId' + itemId">
+    <ng-content></ng-content>
+  </div>
+</div>

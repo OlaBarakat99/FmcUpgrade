@@ -1,0 +1,156 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="tellersCashCountForm" class="mt-3">
+    <p-card styleClass="shadow-2 mb-5">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'TELLER-DATA-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <div class="p-fluid grid">
+        <ng-container *ngFor="let item of controlsForTab1">
+          <div class="sm:col-12 md:col-3 field" *ngIf="item.controlType === 'input'">
+            <label for="{{ item.id }}">{{
+              messageTranslationPrefix + item.translationKey | translate
+            }}</label>
+            <input
+              pInputText
+              id="{{ item.id }}"
+              [type]="item.dataType"
+              placeholder="{{
+                messageTranslationPrefix + item.translationKey | translate
+              }}"
+              formControlName="{{ item.formControlName }}"
+            />
+            <lib-form-validation-error
+              [formInstance]="tellersCashCountForm"
+              [controlName]="item.formControlName"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div
+            class="sm:col-12 md:col-3 field p-col-custom"
+            *ngIf="item.controlType === 'dropDown'"
+          >
+            <label [for]="item.id">{{
+              messageTranslationPrefix + item.translationKey | translate
+            }}</label>
+            <p-dropdown
+              [id]="item.id"
+              [options]="lookupsList[item.optionList]"
+              [formControlName]="item.formControlName"
+              placeholder="{{
+                messageTranslationPrefix + item.translationKey | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              [optionValue]="item.optionValue"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="tellersCashCountForm"
+              [controlName]="item.formControlName"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+        </ng-container>
+      </div>
+    </p-card>
+    <p-card styleClass="shadow-2 mb-5">
+      <p-header>
+        <div
+          class="table-content-wrapper p-fluid flex flex-row justify-content-between align-items-center p-3 p-card-header-custom"
+        >
+          <div class="header-side">
+            <p class="m-0 text-2xl font-bold">
+              {{ messageTranslationPrefix + 'TREASURY-TITLE' | translate }}
+            </p>
+          </div>
+        </div>
+      </p-header>
+      <div class="p-fluid grid">
+        <div class="sm:col-12 md:col-3 field" *ngFor="let item of controlsForTab2">
+          <label for="{{ item.id }}">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <p-inputNumber
+            id="{{ item.id }}"
+            type="number"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            formControlName="{{ item.formControlName }}"
+            [min]="0"
+            [useGrouping]="false"
+          ></p-inputNumber>
+
+          <lib-form-validation-error
+            [formInstance]="tellersCashCountForm"
+            [controlName]="item.formControlName"
+            [validationErrorList]="['required', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+      </div>
+    </p-card>
+    <p-card styleClass="shadow-2 mb-5">
+      <div class="p-fluid grid">
+        <div class="sm:col-12 md:col-3 field" *ngFor="let item of cashCountItems">
+          <label for="{{ item.id }}">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <input
+            pInputText
+            id="{{ item.id }}"
+            [type]="item.dataType"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            [value]="cashCountObj[item.formControlName]"
+            [disabled]="true"
+          />
+        </div>
+        <div class="sm:col-12 md:col-3 field" *ngFor="let item of controlsForTab3">
+          <label for="{{ item.id }}">{{
+            messageTranslationPrefix + item.translationKey | translate
+          }}</label>
+          <input
+            pInputText
+            id="{{ item.id }}"
+            type="number"
+            placeholder="{{ messageTranslationPrefix + item.translationKey | translate }}"
+            formControlName="{{ item?.formControlName }}"
+          />
+          <lib-form-validation-error
+            [formInstance]="tellersCashCountForm"
+            [controlName]="item.formControlName"
+            [validationErrorList]="['required', 'startWithSpace']"
+          ></lib-form-validation-error>
+        </div>
+      </div>
+    </p-card>
+
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

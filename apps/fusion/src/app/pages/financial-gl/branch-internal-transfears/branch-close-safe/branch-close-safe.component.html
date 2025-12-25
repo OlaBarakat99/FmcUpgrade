@@ -1,0 +1,150 @@
+<section class="branch-close-safe-wrapper p-fluid grid">
+  <div class="main-container-wrapper col-11 mx-auto">
+    <div class="branch-close-safe-header"></div>
+    <form [formGroup]="closeSafeForm">
+      <div class="branch-open-safe-content">
+        <p-accordion
+          styleClass="p-accordion-custom"
+          [multiple]="true"
+          expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+        >
+          <p-accordionTab
+            header="{{ messageTranslationPrefix + 'TRANS-FROM-TEXT' | translate }}"
+            [selected]="true"
+          >
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="userTransId">{{
+                  messageTranslationPrefix + 'USER-TRANSFERR-TEXT' | translate
+                }}</label>
+                <input type="text" pInputText formControlName="p_FROM_USR_NAME" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="safeTypeId">{{
+                  messageTranslationPrefix + 'SAFE-TYPE-TEXT' | translate
+                }}</label>
+                <input type="text" pInputText formControlName="p_FROM_BOX_NAME" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="currbalanceId">{{
+                  messageTranslationPrefix + 'CURRENT-BALANCE-TEXT' | translate
+                }}</label>
+                <input type="text" pInputText formControlName="p_balance" />
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            header="{{ messageTranslationPrefix + 'TRANS-TO-TEXT' | translate }}"
+            [selected]="true"
+          >
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="transToId">{{
+                  messageTranslationPrefix + 'USER-TRANSFERR-TO-TEXT' | translate
+                }}</label>
+                <input type="text" pInputText formControlName="p_TO_USR_NAME" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="safeTypeId">{{
+                  messageTranslationPrefix + 'SAFE-TYPE-TEXT' | translate
+                }}</label>
+                <input type="text" pInputText formControlName="p_TO_BOX_Name" />
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="currbalanceId">{{
+                  messageTranslationPrefix + 'CURRENT-BALANCE-TEXT' | translate
+                }}</label>
+                <input type="text" pInputText formControlName="P_TO_BOX_BALANCE" />
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            header="{{ messageTranslationPrefix + 'TRANS-INFO-TEXT' | translate }}"
+            [selected]="true"
+          >
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'TRANSFEAR-AMOUNT-TEXT' | translate
+                }}</label>
+                <p-inputNumber
+                  [useGrouping]="true"
+                  mode="decimal"
+                  [min]="1"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="p_AMOUNT"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="closeSafeForm"
+                  [controlName]="'p_AMOUNT'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'REF-DATE-TEXT' | translate
+                }}</label>
+                <p-calendar
+                  [showIcon]="true"
+                  dateFormat="dd/mm/yy"
+                  class="p-input-calendar-custom"
+                  appendTo="body"
+                  formControlName="p_REFDATE"
+                  appRtl
+                ></p-calendar>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="">{{
+                  messageTranslationPrefix + 'REF-NUMBER-TEXT' | translate
+                }}</label>
+                <p-inputNumber
+                  [useGrouping]="false"
+                  [min]="0"
+                  [maxlength]="10"
+                  formControlName="p_REFNO"
+                ></p-inputNumber>
+              </div>
+              <div class="col-12">
+                <label for="notesId">{{
+                  messageTranslationPrefix + 'NOTES-TEXT' | translate
+                }}</label>
+                <textarea
+                  rows="5"
+                  cols="30"
+                  pInputTextarea
+                  formControlName="p_NOTES"
+                ></textarea>
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </div>
+      <div
+        class="branch-open-safe-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+        ></button>
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2"
+          [routerLink]="['/dashboard']"
+        ></button>
+      </div>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,5 @@
+export enum FusionHttpStatus {
+  STATUS_EXCEPTION = 'EXCEPTION',
+  STATUS_SUCCESS = 'SUCCESS',
+  STATUS_FAILURE = 'FAILURE',
+}

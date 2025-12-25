@@ -1,0 +1,20 @@
+
+
+.lang-hand-cursor {
+    & .p-chip-text{
+        cursor: pointer;
+        font-family:"Cairo", sans-serif;
+        line-height: 1!important;
+        margin-top: 0!important;
+        margin-bottom: 0!important;
+        padding: 4px 4px 9px;
+    }
+
+}
+.rtl {
+    .lang-hand-cursor{
+        & .p-chip-text{
+            padding: 6px 4px;
+        }
+    }
+}

@@ -1,0 +1,512 @@
+<section class="roles-add-edit-wrapper">
+  <div class="products-container-wrapper col-11 mx-auto grid">
+    <div class="col-12">
+      <form [formGroup]="promotionForm" class="mt-3">
+        <p-accordion
+          styleClass="p-accordion-custom"
+          expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+          [activeIndex]="accordionAxtiveIdx"
+          #financAccordion
+          appRtl
+        >
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'BASIC-DATA-TAB-TITLE' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid grid">
+              <div class="sm:col-12 md:col-3 field">
+                <label for="nameAr">{{
+                  messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="nameAr"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+                  }}"
+                  formControlName="nameAr"
+                />
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'nameAr'"
+                  [validationErrorList]="['required', 'startWithSpace', 'notArabicAlpha']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="nameEn">{{
+                  messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="nameEn"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+                  }}"
+                  formControlName="nameEn"
+                />
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'nameEn'"
+                  [validationErrorList]="['required', 'startWithSpace', 'notArabicAlpha']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field p-col-custom">
+                <label for="startDate">{{
+                  messageTranslationPrefix + 'START-DATE-ITEM' | translate
+                }}</label>
+                <p-calendar
+                  [showIcon]="true"
+                  dateFormat="dd/mm/yy"
+                  class="p-input-calendar-custom"
+                  appendTo="body"
+                  placeholder="{{
+                    messageTranslationPrefix + 'START-DATE-ITEM' | translate
+                  }}"
+                  formControlName="startDate"
+                  appRtl
+                ></p-calendar>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'startDate'"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field p-col-custom">
+                <label for="endDate">{{
+                  messageTranslationPrefix + 'END-DATE-ITEM' | translate
+                }}</label>
+                <p-calendar
+                  [showIcon]="true"
+                  dateFormat="dd/mm/yy"
+                  class="p-input-calendar-custom"
+                  appendTo="body"
+                  placeholder="{{
+                    messageTranslationPrefix + 'END-DATE-ITEM' | translate
+                  }}"
+                  formControlName="endDate"
+                  appRtl
+                ></p-calendar>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'endDate'"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field-checkbox">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  inputId="applyProductInterest"
+                  [binary]="true"
+                  formControlName="applyProductInterest"
+                ></p-checkbox>
+                <label for="applyProductInterest" class="mx-2">{{
+                  messageTranslationPrefix + 'APPLY-PRODUCT-INTEREST-ITEM' | translate
+                }}</label>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'applyProductInterest'"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field-checkbox">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  inputId="applyProductExpenses"
+                  [binary]="true"
+                  formControlName="applyProductExpenses"
+                ></p-checkbox>
+                <label for="applyProductExpenses" class="mx-2">{{
+                  messageTranslationPrefix + 'APPLY-PRODUCT-EXPENSES-ITEM' | translate
+                }}</label>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'applyProductExpenses'"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field-checkbox">
+                <p-checkbox
+                  trueValue="Y"
+                  falseValue="N"
+                  inputId="withoutRequestFeesFlag"
+                  [binary]="true"
+                  formControlName="withoutRequestFeesFlag"
+                ></p-checkbox>
+                <label for="withoutRequestFeesFlag" class="mx-2">{{
+                  messageTranslationPrefix + 'WITHOUT-REQUEST-FEES-ITEM' | translate
+                }}</label>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'withoutRequestFeesFlag'"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'INTEREST-COST-TAB-TITLE' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid grid">
+              <div class="field-radiobutton">
+                <p-radioButton
+                  value="withoutIntFlag"
+                  inputId="withoutIntFlag"
+                  formControlName="intFlag"
+                  (onClick)="onCheckBoxChange($event)"
+                ></p-radioButton>
+                <label for="withoutIntFlag">{{
+                  messageTranslationPrefix + 'WITHOUT-INTEREST-ITEM' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="p-fluid grid">
+              <div class="field-radiobutton sm:col-12 md:col-3">
+                <p-radioButton
+                  value="removeIntPremiumFlag"
+                  inputId="removeIntPremiumFlag"
+                  formControlName="intFlag"
+                  (onClick)="onCheckBoxChange($event)"
+                ></p-radioButton>
+                <label for="removeIntPremiumFlag">{{
+                  messageTranslationPrefix + 'WITHOUT-INTEREST-KST-ITEM' | translate
+                }}</label>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="removeIntPremium">{{
+                  messageTranslationPrefix + 'REMOVE-INTEREST-PREMIUM-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="removeIntPremium"
+                  type="number"
+                  placeholder="{{
+                    messageTranslationPrefix + 'REMOVE-INTEREST-PREMIUM-ITEM' | translate
+                  }}"
+                  formControlName="removeIntPremium"
+                />
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'removeIntPremium'"
+                  [validationErrorList]="['required', 'startWithSpace', 'notArabicAlpha']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+
+            <div class="p-fluid grid">
+              <div class="field-radiobutton sm:col-12 md:col-3">
+                <p-radioButton
+                  value="applyNewIntFlag"
+                  inputId="applyNewIntFlag"
+                  formControlName="intFlag"
+                  (onClick)="onCheckBoxChange($event)"
+                ></p-radioButton>
+                <label for="withoutExpensesFlag">{{
+                  messageTranslationPrefix + 'APPLY-NEW-INTEREST-ITEM' | translate
+                }}</label>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="lowRiskIntCode">{{
+                  messageTranslationPrefix + 'LOW-RISK-RATE-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="lowRiskIntCode"
+                  [options]="interestList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'LOW-RISK-RATE-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="intCode"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  class="p-dropdown-custom"
+                  formControlName="lowRiskIntCode"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'lowRiskIntCode'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="midRiskIntCode">{{
+                  messageTranslationPrefix + 'MID-RISK-RATE-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="midRiskIntCode"
+                  [options]="interestList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'MID-RISK-RATE-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="intCode"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  class="p-dropdown-custom"
+                  formControlName="midRiskIntCode"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'midRiskIntCode'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-3 field">
+                <label for="hiRiskIntCode">{{
+                  messageTranslationPrefix + 'HIGH-RISK-RATE-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  inputId="hiRiskIntCode"
+                  [options]="interestList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'HIGH-RISK-RATE-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="intCode"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  class="p-dropdown-custom"
+                  formControlName="hiRiskIntCode"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'hiRiskIntCode'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'EXPENSES-TAB-TITLE' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid grid">
+              <div class="field-radiobutton">
+                <p-radioButton
+                  value="withoutExpensesFlag"
+                  inputId="withoutExpensesFlag"
+                  formControlName="expensesFlag"
+                  (onClick)="onExpensesCheckBoxChange($event)"
+                ></p-radioButton>
+                <label for="withoutExpensesFlag">{{
+                  messageTranslationPrefix + 'WITHOUT-EXPENSES-ITEM' | translate
+                }}</label>
+              </div>
+            </div>
+            <div class="p-fluid grid">
+              <div class="field-radiobutton sm:col-12 md:col-3">
+                <p-radioButton
+                  value="applyExpensesFlag"
+                  inputId="applyExpensesFlag"
+                  formControlName="expensesFlag"
+                  (onClick)="onExpensesCheckBoxChange($event)"
+                ></p-radioButton>
+                <label for="withoutExpensesFlag">{{
+                  messageTranslationPrefix + 'APPLY-EXPENSES-ITEM' | translate
+                }}</label>
+              </div>
+              <div class="sm:col-12 md:col-9 field">
+                <label for="expensesData">{{
+                  messageTranslationPrefix + 'APPLY-EXPENSES-FEES-ITEM' | translate
+                }}</label>
+                <p-multiSelect
+                  inputId="expensesData"
+                  [options]="expensesList"
+                  placeholder="{{
+                    messageTranslationPrefix + 'APPLY-EXPENSES-FEES-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="expCode"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  class="p-multiselect-custom"
+                  formControlName="expensesData"
+                  appRtl
+                  display="chip"
+                ></p-multiSelect>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'expensesData'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'PRODUCTS-TAB-TITLE' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid grid">
+              <ng-container formArrayName="productsData">
+                <ng-container
+                  *ngFor="
+                    let paramItem of getProductDeatilsDataGroup().controls;
+                    let i = index
+                  "
+                >
+                  <ng-container [formGroupName]="i">
+                    <div class="sm:col-12 md:col-4 field">
+                      <label for="prodType">{{
+                        messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+                      }}</label>
+                      <p-dropdown
+                        inputId="prodType"
+                        [options]="prodTypeList"
+                        placeholder="{{
+                          messageTranslationPrefix + 'PRODUCT-TYPE-ITEM' | translate
+                        }}"
+                        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                        optionValue="prodType"
+                        [showClear]="false"
+                        [filter]="true"
+                        appendTo="body"
+                        class="p-dropdown-custom"
+                        formControlName="prodType"
+                        appRtl
+                        (onChange)="onProductTypeChange($event.value, i)"
+                      ></p-dropdown>
+                      <lib-form-validation-error
+                        [formInstance]="promotionForm"
+                        [formArrayInstance]="'productsData'"
+                        [formControlIndex]="i"
+                        [controlName]="'prodType'"
+                        [validationErrorList]="['required', 'startWithSpace']"
+                      ></lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-4 field">
+                      <label for="loanType">{{
+                        messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                      }}</label>
+                      <p-dropdown
+                        inputId="loanType"
+                        placeholder="{{
+                          messageTranslationPrefix + 'LOAN-TYPE-ITEM' | translate
+                        }}"
+                        [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                        optionValue="loanType"
+                        [options]="paramItem.get('list')?.value ?? []"
+                        [showClear]="false"
+                        [filter]="true"
+                        appendTo="body"
+                        class="p-dropdown-custom"
+                        formControlName="loanType"
+                        appRtl
+                      ></p-dropdown>
+                      <lib-form-validation-error
+                        [formInstance]="promotionForm"
+                        [formArrayInstance]="'productsData'"
+                        [formControlIndex]="i"
+                        [controlName]="'loanType'"
+                        [validationErrorList]="['required', 'startWithSpace']"
+                      ></lib-form-validation-error>
+                    </div>
+
+                    <div class="sm:col-3 md:col-2 align-self-center">
+                      <button
+                        pButton
+                        pRipple
+                        type="button"
+                        [disabled]="isEditMode == 'VIEW'"
+                        icon="pi pi-plus"
+                        class="p-button-rounded mx-1 p-button-info p-button-sm"
+                        (click)="addProductDeatilsDataGroup()"
+                      ></button>
+                      <button
+                        *ngIf="getProductDeatilsDataGroup().length > 1"
+                        pButton
+                        pRipple
+                        type="button"
+                        [disabled]="isEditMode == 'VIEW'"
+                        icon="pi pi-minus"
+                        class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                        (click)="removeProductDeatilsDataGroup(i)"
+                      ></button>
+                      <button
+                        *ngIf="
+                          getProductDeatilsDataGroup() &&
+                          getProductDeatilsDataGroup().length <= 1
+                        "
+                        pButton
+                        pRipple
+                        type="button"
+                        [disabled]="isEditMode == 'VIEW'"
+                        icon="pi pi-minus"
+                        class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                        (click)="clearProductDeatilsDataGroup()"
+                      ></button>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'BRANCHES-TAB-TITLE' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid grid">
+              <div class="sm:col-12 md:col-9 field">
+                <label for="regionCodes">{{
+                  messageTranslationPrefix + 'BRANCHES-TAB-TITLE' | translate
+                }}</label>
+                <p-multiSelect
+                  id="branchesData"
+                  [options]="branchesList"
+                  optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+                  optionValue="brcode"
+                  placeholder="{{
+                    messageTranslationPrefix + 'BRANCHES-TAB-TITLE' | translate
+                  }}"
+                  appendTo="body"
+                  appRtl
+                  class="p-multiselect-custom"
+                  formControlName="branchesData"
+                  display="chip"
+                ></p-multiSelect>
+                <lib-form-validation-error
+                  [formInstance]="promotionForm"
+                  [controlName]="'branchesData'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+
+        <div
+          class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+        >
+          <ng-container *ngIf="isEditMode !== 'VIEW'">
+            <button
+              pButton
+              pRipple
+              type="button"
+              [label]="
+                isEditMode === 'INSERT'
+                  ? (commonMessages + 'SAVE-TEXT' | translate)
+                  : (commonMessages + 'EDIT-TEXT' | translate)
+              "
+              class="p-button-raised p-button mx-1 sm:w-3 w-2 p-button-raised-custom"
+              (click)="isEditMode === 'INSERT' ? save() : update()"
+            ></button>
+          </ng-container>
+          <button
+            pButton
+            pRipple
+            type="button"
+            [label]="commonMessages + 'CANCEL-TEXT' | translate"
+            class="p-button p-button-outlined mx-1 sm:w-3 w-2 p-button-raised-custom"
+            (click)="closeDialog()"
+          ></button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+{
+  "$schema": "./node_modules/nx/schemas/workspace-schema.json",
+  "version": 2,
+  "projects": {
+    "fusion": "apps/fusion",
+    "fusion-e2e": "apps/fusion-e2e",
+    "shared-lib": "libs/shared-lib"
+  }
+}

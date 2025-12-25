@@ -1,0 +1,179 @@
+<form [formGroup]="formInstance">
+  <section class="permission-modal-wrapper relative">
+    <div class="grid p-fluid p-0 m-0">
+      <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+        <button
+          pButton
+          pRipple
+          type="button"
+          icon="pi pi-times"
+          class="p-button-rounded p-button-danger p-button-text"
+          (click)="closeDialog()"
+        ></button>
+      </div>
+      <div class="col-12 grid p-fluid my-2 p-0 m-0">
+        <div class="col-12 flex flex-row justify-content-end align-items-center">
+          <button
+            pButton
+            type="button"
+            [disabled]="isEditMode == 'VIEW'"
+            class="p-button"
+            icon="pi pi-plus"
+            (click)="addRoleItem()"
+          ></button>
+        </div>
+        <!-- array goes here -->
+        <ng-container formArrayName="wfStagesRows">
+          <ng-container
+            *ngFor="let wfItem of getWfStageRowsArray.controls; let rowIdx = index"
+          >
+            <ng-container *ngIf="rowIdx === parentIndex">
+              <ng-container [formGroupName]="rowIdx">
+                <ng-container [formGroupName]="'wfStagesEntity'">
+                  <ng-container formArrayName="wfStagesRolesEntities">
+                    <ng-container
+                      *ngFor="let item of getPermissionArray.controls; let idx = index"
+                    >
+                      <ng-container [formGroupName]="idx">
+                        <div class="col-12 card py-1">
+                          <div class="col-12 grid p-fluid">
+                            <div class="md:col-4 sm:col-2 field">
+                              <label for="permissionId">{{
+                                messageTranslationPrefix + 'PERM-ROLES-TEXT' | translate
+                              }}</label>
+                              <p-dropdown
+                                inputId="permissionId"
+                                [options]="permissionList"
+                                placeholder="{{
+                                  messageTranslationPrefix + 'PERM-ROLES-TEXT' | translate
+                                }}"
+                                [optionLabel]="
+                                  currentLanguage === 'ar' ? 'nameAr' : 'nameEn'
+                                "
+                                optionValue="codeId"
+                                [showClear]="true"
+                                [filter]="true"
+                                appendTo="body"
+                                formControlName="roleId"
+                                [optionDisabled]="'disabled'"
+                                (onChange)="onPermissionChange($event)"
+                              ></p-dropdown>
+                              <!-- <lib-form-validation-error
+                              [formInstance]="formInstance"
+                              [formArrayInstance]="'wfStagesRolesEntities'"
+                              [formControlIndex]="idx"
+                              [controlName]="'roleId'"
+                              [validationErrorList]="['required']"
+                            ></lib-form-validation-error> -->
+                            </div>
+                            <div class="md:col-2 sm:col-2 field">
+                              <label for="maxRequestCount">{{
+                                messageTranslationPrefix + 'PERM-MAX-REQUEST-COUNT'
+                                  | translate
+                              }}</label>
+                              <p-inputNumber
+                                inputId="maxRequestCount"
+                                [useGrouping]="false"
+                                [min]="0"
+                                [max]="1000"
+                                [maxlength]="9999"
+                                formControlName="maxNoOfTkts"
+                              ></p-inputNumber>
+                              <!-- <lib-form-validation-error
+                              [formInstance]="formInstance"
+                              [formArrayInstance]="'wfStagesRolesEntities'"
+                              [formControlIndex]="idx"
+                              [controlName]="'maxNoOfTkts'"
+                              [validationErrorList]="['required']"
+                            ></lib-form-validation-error> -->
+                            </div>
+
+                            <div class="md:col-3 sm:col-4 field">
+                              <label for="maxIdelReqMinute">{{
+                                messageTranslationPrefix + 'PERM-MAX-IDLE-REQUEST-MINUTE'
+                                  | translate
+                              }}</label>
+                              <p-inputNumber
+                                inputId="maxIdelReqMinute"
+                                [useGrouping]="false"
+                                [min]="0"
+                                [max]="2000"
+                                [maxlength]="2000"
+                                formControlName="maxTimePinding"
+                              ></p-inputNumber>
+                              <!-- <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'wfStagesRolesEntities'"
+                        [formControlIndex]="idx"
+                        [controlName]="'maxTimePinding'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error> -->
+                            </div>
+
+                            <div class="md:col-3 sm:col-3 field">
+                              <label for="rejokeScopeId">{{
+                                messageTranslationPrefix + 'PERM-WITHDRAW-SCOPE'
+                                  | translate
+                              }}</label>
+                              <p-dropdown
+                                inputId="rejokeScopeId"
+                                [options]="requestQithdrawScopeList"
+                                placeholder="{{
+                                  messageTranslationPrefix + 'PERM-WITHDRAW-SCOPE'
+                                    | translate
+                                }}"
+                                [optionLabel]="
+                                  currentLanguage === 'ar' ? 'nameAr' : 'nameEn'
+                                "
+                                optionValue="codeId"
+                                [showClear]="false"
+                                [filter]="true"
+                                appendTo="body"
+                                formControlName="reviewRegion"
+                              ></p-dropdown>
+                              <!-- <lib-form-validation-error
+                        [formInstance]="formInstance"
+                        [formArrayInstance]="'wfStagesRolesEntities'"
+                        [formControlIndex]="idx"
+                        [controlName]="'reviewRegion'"
+                        [validationErrorList]="['required']"
+                      ></lib-form-validation-error> -->
+                            </div>
+                            <div
+                              class="col-1 flex flex-row justify-content-center align-items-center"
+                            >
+                              <button
+                                pButton
+                                pRipple
+                                type="button"
+                                type="button"
+                                icon="pi pi-times"
+                                class="p-button-rounded p-button-danger p-button-text mt-3"
+                                (click)="removeRoleItem(idx)"
+                                *ngIf="getPermissionArray.length > 1"
+                              ></button>
+                            </div>
+                          </div>
+                        </div>
+                      </ng-container>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </div>
+      <div class="col-12 flex flex-row justify-content-center align-items-center">
+        <button
+          pButton
+          type="button"
+          class="p-button w-3"
+          [label]="commonMessages + 'SAVE-TEXT' | translate"
+          [disabled]="getPermissionArray.invalid"
+          (click)="savePermission()"
+        ></button>
+      </div>
+    </div>
+  </section>
+</form>

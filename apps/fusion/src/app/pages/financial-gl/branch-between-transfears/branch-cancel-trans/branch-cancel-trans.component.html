@@ -1,0 +1,142 @@
+<section class="branch-exchange-safe-main-wrapper p-fluid grid">
+  <div class="branch-exchange-safe-header"></div>
+  <div class="branch-exchange-safe-content col-11 mx-auto">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-items-center p-3"
+        >
+          <div class="header-side flex-1 mx-1">
+            <span
+              class="p-input-icon-left"
+              [ngClass]="{
+                'p-input-icon-right': currentLanguage === 'en',
+                'p-input-icon-left': currentLanguage === 'ar'
+              }"
+            >
+              <i class="pi pi-search"></i>
+              <input
+                type="text"
+                pInputText
+                placeholder="{{ commonMessages + 'SEARCH-TEXT' | translate }}"
+                class="p-input-text-custom"
+              />
+            </span>
+          </div>
+          <div
+            class="action-side my-2 p-fluid flex flex-row justify-content-between align-items-center"
+          >
+            <button
+              pButton
+              pRipple
+              type="button"
+              icon="pi pi-filter-fill              "
+              class="p-button-rounded p-button-text mx-2"
+              (click)="toggleMenuItem($event)"
+            ></button>
+            <p-menu
+              #tableMenuItem
+              [popup]="true"
+              [model]="tableMenuItemActions"
+              styleClass="shadow-2"
+              appendTo="body"
+            ></p-menu>
+            <p-splitButton
+              appRtl
+              [model]="headerItems"
+              class="p-splitbutton-custom"
+            ></p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div class="main-content p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            [paginator]="true"
+            responsiveLayout="scroll"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            [showCurrentPageReport]="false"
+            (onHeaderCheckboxToggle)="onCheckboxAllChange($event)"
+            (onRowSelect)="onRowSelect($event)"
+            (onRowUnselect)="onRowUnselect($event)"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th style="width: 4rem">
+                  <p-tableHeaderCheckbox
+                    pTooltip="{{ commonMessages + 'TABLE-SELECT-TEXT' | translate }}"
+                    tooltipPosition="top"
+                  ></p-tableHeaderCheckbox>
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TRANS-DATE-ITEM' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TRANS-BRANCH-FROM' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TRANS-BRANCH-TO' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TRANS-AMOUNT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TRANS-TYPE' | translate }}
+                </th>
+
+                <th></th>
+                <th></th>
+              </tr>
+              <tr></tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td
+                  pTooltip="{{ commonMessages + 'TABLE-SELECT-ITEM-TEXT' | translate }}"
+                  tooltipPosition="top"
+                >
+                  <p-tableCheckbox name="group" [value]="data"> </p-tableCheckbox>
+                </td>
+                <td>
+                  {{ data.transferAppDate }}
+                </td>
+                <td>
+                  {{ data.transferBrcodeName }}
+                </td>
+                <td>
+                  {{ data.receivedBrcodeName }}
+                </td>
+                <td>
+                  {{ data.amount }}
+                  <span class="mx-1">{{
+                    commonMessages + 'CURRENCY.EGP' | translate
+                  }}</span>
+                </td>
+                <td>
+                  {{ data.pageName }}
+                </td>
+
+                <td></td>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="emptymessage">
+              <tr>
+                <td colspan="100%" class="text-center">
+                  <ng-container *ngIf="tableData && tableData.length <= 0">
+                    <app-table-not-data-found></app-table-not-data-found>
+                  </ng-container>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>

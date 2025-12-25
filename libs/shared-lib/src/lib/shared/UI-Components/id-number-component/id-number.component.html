@@ -1,0 +1,24 @@
+<ng-container *ngIf="formInstance" [formGroup]="formGroup">
+  <p-inputNumber
+    [inputId]="controlName"
+    type="number"
+    [min]="min"
+    [maxlength]="maxlength"
+    [useGrouping]="useGrouping"
+    [placeholder]="placeholder | translate"
+    appRtl
+    class="p-input-number-custom"
+    [value]="value"
+    [formControlName]="controlName"
+    autocomplete="on"
+    (onInput)="limitLength($event)"
+    (ngModelChange)="onInputChange($event)"
+    [step]="step"
+    [disabled]="disabled"
+  ></p-inputNumber>
+  <lib-form-validation-error
+    [formInstance]="formInstance"
+    [controlName]="controlName"
+    [validationErrorList]="validationErrorList"
+  ></lib-form-validation-error>
+</ng-container>

@@ -1,0 +1,155 @@
+<section class="village-page-wrapper">
+  <div class="village-page-header"></div>
+  <div class="village-page-content my-1">
+    <p-card styleClass="shadow-2">
+      <p-header>
+        <div
+          class="table-content-wrapper my-2 p-fluid flex flex-row justify-content-between align-content-center p-3"
+        >
+          <div class="header-side">
+            <p class="m-0 text-xl font-bold">
+              {{ messageTranslationPrefix + 'VILLAGE-PAGE-TITLE' | translate }}
+            </p>
+          </div>
+          <div class="action-side">
+            <p-splitButton
+              appRtl
+              [label]="commonMessages + 'ADD-TEXT' | translate"
+              [model]="headerItems"
+              class="p-splitbutton-custom"
+              (onClick)="addVillage()"
+            >
+              <ng-template pTemplate="content">
+                <span
+                  class="ml-2 flex align-items-center font-bold"
+                  *ngxPermissionsOnly="['ADD']"
+                >
+                  <i class="pi pi-plus mx-1"></i>
+                </span>
+              </ng-template>
+            </p-splitButton>
+          </div>
+        </div>
+      </p-header>
+      <div
+        class="filter-section-wrapper my-2 shadow-2 p-fluid grid p-1"
+        style="border-radius: '5px'"
+      >
+        <div class="sm:col-12 p-col-custom md:col-3">
+          <p-dropdown
+            [options]="regionList"
+            placeholder="Select Region"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="regionId"
+            [showClear]="false"
+            [filter]="true"
+            styleClass="p-dropdown-custom"
+            [formControl]="regionControl"
+            (onChange)="onRegionChange($event)"
+            appRtl
+          ></p-dropdown>
+        </div>
+        <div class="sm:col-12 p-col-custom md:col-3">
+          <p-dropdown
+            [options]="countryList"
+            placeholder="Select Country"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="countryId"
+            [showClear]="false"
+            [filter]="true"
+            styleClass="p-dropdown-custom"
+            [formControl]="countryControl"
+            (onChange)="onCountryChange($event)"
+            appRtl
+          ></p-dropdown>
+        </div>
+        <div class="sm:col-12 p-col-custom md:col-3">
+          <p-dropdown
+            [options]="stateList"
+            placeholder="Select state"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="stateId"
+            [showClear]="false"
+            [filter]="true"
+            styleClass="p-dropdown-custom"
+            [formControl]="stateControl"
+            (onChange)="onStateChange($event)"
+            appRtl
+          ></p-dropdown>
+        </div>
+        <div class="sm:col-12 p-col-custom md:col-3">
+          <p-dropdown
+            [options]="cityList"
+            placeholder="Select city"
+            [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+            optionValue="cityId"
+            [showClear]="false"
+            [filter]="true"
+            styleClass="p-dropdown-custom"
+            [formControl]="cityControl"
+            (onChange)="onCityChange($event)"
+            appRtl
+          ></p-dropdown>
+        </div>
+      </div>
+      <div class="table-content-wrapper my-2 p-fluid grid">
+        <div class="col-12">
+          <p-table
+            [value]="tableData"
+            [rows]="pageSize"
+            class="p-datatable-striped p-datatable-custom"
+            responsiveLayout="scroll"
+            [paginator]="true"
+            [totalRecords]="rowTotalCount"
+            [rowsPerPageOptions]="rowsPerPage"
+            appRtl
+          >
+            <!-- <ng-template pTemplate="caption"> your caption template </ng-template> -->
+            <ng-template pTemplate="header">
+              <tr>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-ID-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ messageTranslationPrefix + 'TABLE-NAME-TEXT' | translate }}
+                </th>
+                <th>
+                  {{ '' }}
+                </th>
+              </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-data>
+              <tr>
+                <td>
+                  {{ data.villageId }}
+                </td>
+                <td>
+                  {{ currentLanguage === 'ar' ? data.nameAr : data.nameEn }}
+                </td>
+                <td>
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-ellipsis-h"
+                    class="p-button-rounded p-button-text"
+                    (click)="toggleMenu($event, data)"
+                  ></button>
+                  <p-menu
+                    #tableMenu
+                    [popup]="true"
+                    [model]="tableMenuActions"
+                    styleClass="shadow-2"
+                    appendTo="body"
+                  ></p-menu>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </p-card>
+  </div>
+</section>
+
+<p-confirmDialog></p-confirmDialog>

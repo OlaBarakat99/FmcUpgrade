@@ -1,0 +1,121 @@
+<div class="add-slide-modal-wrapper p-fluid grid relative mt-0">
+  <div class="col-12 flex flex-row justify-content-end align-items-center mb-2">
+    <button
+      pButton
+      pRipple
+      type="button"
+      icon="pi pi-times"
+      class="p-button-rounded p-button-danger p-button-text"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+  <div class="slide-modal-content col-12 grid p-fluid">
+    <div class="col-12 main-content p-fluid grid">
+      <div class="col-12">
+        <p-table
+          #dt
+          [value]="tableData"
+          [rows]="pageSize"
+          class="p-datatable-striped p-datatable-custom"
+          responsiveLayout="scroll"
+          [totalRecords]="rowTotalCount"
+          [rowsPerPageOptions]="rowsPerPage"
+          [paginator]="true"
+          appRtl
+          dataKey="serviceId"
+          [(selection)]="selectedFindService"
+        >
+          <ng-template pTemplate="header">
+            <tr>
+              <th></th>
+              <th>
+                {{ messageTranslationPrefix + 'TABLE-PROD-NAME-TEXT' | translate }}
+              </th>
+              <th>
+                {{ messageTranslationPrefix + 'FUND-NUMBER' | translate }}
+              </th>
+              <th>
+                {{ messageTranslationPrefix + 'COMM-ID-NO-TEXT' | translate }}
+              </th>
+              <th>
+                {{ messageTranslationPrefix + 'CUSTOMER-NAME-ITEM' | translate }}
+              </th>
+              <th>
+                {{ messageTranslationPrefix + 'QUERY-CURRENT-AMT' | translate }}
+              </th>
+              <th>
+                {{
+                  messageTranslationPrefix + 'TABLE-VALUE-INSTALLMENT-ITEM' | translate
+                }}
+              </th>
+              <th>
+                {{ messageTranslationPrefix + 'NUMBER-OF-REM-INSTALLMENT' | translate }}
+              </th>
+              <th>
+                {{ messageTranslationPrefix + 'NUMBER-OF-INSTALLMENT' | translate }}
+              </th>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="body" let-data>
+            <tr>
+              <td>
+                <p-tableCheckbox [value]="data"></p-tableCheckbox>
+              </td>
+              <td>
+                {{ data.loanName }}
+              </td>
+              <td>
+                {{ data.serviceId }}
+              </td>
+              <td>
+                {{ data.custId }}
+              </td>
+              <td>
+                {{ data.custName }}
+              </td>
+              <td>
+                {{ data.balValue }}
+              </td>
+              <td>
+                {{ data.kstAmt }}
+              </td>
+              <td>
+                {{ data.remNoOfKst }}
+              </td>
+              <td>
+                {{ data.noOfKsts }}
+              </td>
+            </tr>
+          </ng-template>
+          <ng-template pTemplate="emptymessage">
+            <tr>
+              <td [colSpan]="11" class="text-center">
+                <ng-container *ngIf="tableData && tableData.length <= 0">
+                  <app-table-not-data-found></app-table-not-data-found>
+                </ng-container>
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+  </div>
+  <div
+    class="slide-modal-footer col-12 flex flex-row justify-content-center align-items-center"
+  >
+    <button
+      pButton
+      type="button"
+      class="p-button p-button-primary w-2"
+      [label]="commonMessages + 'SAVE-TEXT' | translate"
+      (click)="addSlide()"
+    ></button>
+    <button
+      pButton
+      type="button"
+      [label]="commonMessages + 'CANCEL-TEXT' | translate"
+      class="p-button p-button-outlined mx-2 w-2 p-button-raised-custom"
+      (click)="closeDialog()"
+    ></button>
+  </div>
+</div>

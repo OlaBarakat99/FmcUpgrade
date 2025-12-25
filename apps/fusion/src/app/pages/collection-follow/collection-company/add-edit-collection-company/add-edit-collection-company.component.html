@@ -1,0 +1,369 @@
+<section class="collection-company-add-edit-wrapper">
+  <form [formGroup]="collectionCompanyForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'COLLECTION-COMPANY-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="companyCode">{{
+              messageTranslationPrefix + 'COMPANY-CODE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="companyCode"
+              type="number"
+              placeholder="{{
+                messageTranslationPrefix + 'COMPANY-CODE-ITEM' | translate
+              }}"
+              formControlName="companyCode"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'companyCode'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="nameAr">{{
+              messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameAr"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+              }}"
+              formControlName="nameAr"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'nameAr'"
+              [validationErrorList]="['required', 'notArabic']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="nameEn">{{
+              messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="nameEn"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+              }}"
+              formControlName="nameEn"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'nameEn'"
+              [validationErrorList]="['required', 'notEnglish']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="activeFlag"
+              >{{ messageTranslationPrefix + 'ACTIVE-FLAG-ITEM' | translate }}
+            </label>
+            <p-dropdown
+              id="activeFlag"
+              [options]="activeFlagList"
+              formControlName="activeFlag"
+              placeholder="{{
+                messageTranslationPrefix + 'ACTIVE-FLAG-ITEM' | translate
+              }}"
+              [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+              optionValue="codeId"
+              [showClear]="false"
+              [filter]="true"
+              appendTo="body"
+              styleClass="p-dropdown-custom"
+              appRtl
+            ></p-dropdown>
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'activeFlag'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            >
+            </lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'CONTACT-DATA-TAB' | translate"
+        [selected]="true"
+      >
+        <div class="p-fluid grid">
+          <div class="sm:col-12 md:col-4 field">
+            <label for="phone1">{{
+              messageTranslationPrefix + 'PHONE-ONE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="text"
+              [maxlength]="11"
+              inputId="phoneno1"
+              formControlName="phone1"
+              placeholder="{{ messageTranslationPrefix + 'PHONE-ONE-ITEM' | translate }}"
+            />
+
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'phone1'"
+              [validationErrorList]="['required', 'invalidPhoneNumberFormat']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="phone2">{{
+              messageTranslationPrefix + 'PHONE-TWO-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="text"
+              [maxlength]="11"
+              inputId="phoneno1"
+              formControlName="phone2"
+              placeholder="{{ messageTranslationPrefix + 'PHONE-TWO-ITEM' | translate }}"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'phone2'"
+              [validationErrorList]="['required', 'invalidPhoneNumberFormat']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="email">{{
+              messageTranslationPrefix + 'MAIL-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="email"
+              type="email"
+              placeholder="{{ messageTranslationPrefix + 'MAIL-ITEM' | translate }}"
+              formControlName="email"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'email'"
+              [validationErrorList]="['required', 'notEmail', 'notEnglish']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactName">{{
+              messageTranslationPrefix + 'CONTACT-NAME-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="contactName"
+              type="text"
+              placeholder="{{
+                messageTranslationPrefix + 'CONTACT-NAME-ITEM' | translate
+              }}"
+              formControlName="contactName"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'contactName'"
+              [validationErrorList]="['required', 'startWithSpace']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactPhone">{{
+              messageTranslationPrefix + 'CONTACT-PHONE-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              type="text"
+              [maxlength]="11"
+              inputId="contactPhone"
+              formControlName="contactPhone"
+              placeholder="{{
+                messageTranslationPrefix + 'CONTACT-PHONE-ITEM' | translate
+              }}"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'contactPhone'"
+              [validationErrorList]="['required', 'invalidPhoneNumberFormat']"
+            ></lib-form-validation-error>
+          </div>
+          <div class="sm:col-12 md:col-4 field">
+            <label for="contactEmail">{{
+              messageTranslationPrefix + 'CONTACT-MAIL-ITEM' | translate
+            }}</label>
+            <input
+              pInputText
+              id="contactEmail"
+              type="email"
+              placeholder="{{
+                messageTranslationPrefix + 'CONTACT-MAIL-ITEM' | translate
+              }}"
+              formControlName="contactEmail"
+            />
+            <lib-form-validation-error
+              [formInstance]="collectionCompanyForm"
+              [controlName]="'contactEmail'"
+              [validationErrorList]="['required', 'notEmail']"
+            ></lib-form-validation-error>
+          </div>
+        </div>
+      </p-accordionTab>
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'LAYERS-TAB' | translate"
+        [selected]="true"
+      >
+        <ng-container formArrayName="layers">
+          <ng-container *ngFor="let item of getLayersArray().controls; let i = index">
+            <ng-container [formGroupName]="i">
+              <div class="p-fluid grid">
+                <div class="sm:col-12 md:col-4 field">
+                  <label for="lateSer"
+                    >{{ messageTranslationPrefix + 'LATE-SERIAL-ITEM' | translate }}
+                  </label>
+                  <p-dropdown
+                    id="lateSer"
+                    [options]="daysLateList"
+                    formControlName="lateSer"
+                    placeholder="{{
+                      messageTranslationPrefix + 'LATE-SERIAL-ITEM' | translate
+                    }}"
+                    [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                    optionValue="codeId"
+                    [showClear]="false"
+                    [filter]="true"
+                    appendTo="body"
+                    styleClass="p-dropdown-custom"
+                    appRtl
+                  ></p-dropdown>
+                  <lib-form-validation-error
+                    [formInstance]="collectionCompanyForm"
+                    [controlName]="'lateSer'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  >
+                  </lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="rate">{{
+                    messageTranslationPrefix + 'RATE-ITEM' | translate
+                  }}</label>
+                  <div class="p-inputgroup" appRtl>
+                    <p-inputNumber
+                      [useGrouping]="true"
+                      mode="decimal"
+                      inputId="rate"
+                      [min]="0"
+                      [max]="100"
+                      [minFractionDigits]="2"
+                      [maxFractionDigits]="2"
+                      formControlName="rate"
+                      placeholder="{{
+                        messageTranslationPrefix + 'RATE-ITEM' | translate
+                      }}"
+                      (onBlur)="changeRateAmount($event.target.id, i)"
+                    ></p-inputNumber>
+                    <span class="p-inputgroup-addon"
+                      ><i class="pi pi-percentage"></i
+                    ></span>
+                  </div>
+                  <lib-form-validation-error
+                    [formInstance]="collectionCompanyForm"
+                    [controlName]="'rate'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-12 md:col-3 field">
+                  <label for="amount">{{
+                    messageTranslationPrefix + 'AMOUNT-ITEM' | translate
+                  }}</label>
+                  <div class="p-inputgroup" appRtl>
+                    <p-inputNumber
+                      [useGrouping]="true"
+                      mode="decimal"
+                      inputId="amount"
+                      [min]="0"
+                      [max]="9999999999"
+                      [minFractionDigits]="2"
+                      [maxFractionDigits]="2"
+                      formControlName="amount"
+                      placeholder="{{
+                        messageTranslationPrefix + 'AMOUNT-ITEM' | translate
+                      }}"
+                      (onBlur)="changeRateAmount($event.target.id, i)"
+                    ></p-inputNumber>
+                  </div>
+                  <lib-form-validation-error
+                    [formInstance]="collectionCompanyForm"
+                    [controlName]="'amount'"
+                    [validationErrorList]="['required', 'startWithSpace']"
+                  ></lib-form-validation-error>
+                </div>
+                <div class="sm:col-3 md:col-2 align-self-center">
+                  <button
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-plus"
+                    class="p-button-rounded mx-1 p-button-info p-button-sm"
+                    (click)="addLayersArrayItem()"
+                  ></button>
+                  <button
+                    *ngIf="getLayersArray().length > 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="removeLayersArrayItem(i)"
+                  ></button>
+                  <button
+                    *ngIf="getLayersArray() && getLayersArray().length <= 1"
+                    pButton
+                    pRipple
+                    type="button"
+                    icon="pi pi-minus"
+                    class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                    (click)="clearLayersArrayItem()"
+                  ></button>
+                </div>
+              </div>
+            </ng-container>
+          </ng-container>
+        </ng-container>
+      </p-accordionTab>
+    </p-accordion>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <ng-container *ngIf="isEditMode !== 'VIEW'">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+          (click)="isEditMode === 'INSERT' ? save() : update()"
+        ></button>
+      </ng-container>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

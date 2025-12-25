@@ -1,0 +1,230 @@
+<form [formGroup]="formInstance">
+  <div class="late-fine-wrapper grid p-fluid mt-0 relative" formGroupName="penaltyGroup">
+    <!-- add new item -->
+    <div class="card bg-gray-100 col-12 grid">
+      <div class="sm:col-12 md:col-4 field">
+        <label for="lateOnMeId" appIsRequired>{{
+          messageTranslationPrefix + 'LATE-CALC-ME' | translate
+        }}</label>
+        <p-dropdown
+          inputId="lateOnMeId"
+          [options]="penaltyCalcMethodList"
+          placeholder="{{ messageTranslationPrefix + 'LATE-CALC-ME' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="calcMethod"
+        ></p-dropdown>
+
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'penaltyGroup.calcMethod'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+      <div class="sm:col-12 md:col-4 field">
+        <label for="lateDelayDaysId" appIsRequired>{{
+          messageTranslationPrefix + 'LATE-DELAY-DAYS' | translate
+        }}</label>
+        <p-dropdown
+          inputId="lateDelayDaysId"
+          [options]="penaltyCalcDaysList"
+          placeholder="{{ messageTranslationPrefix + 'LATE-DELAY-DAYS' | translate }}"
+          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+          optionValue="codeId"
+          [showClear]="false"
+          [filter]="true"
+          appendTo="body"
+          class="p-dropdown-custom"
+          appRtl
+          formControlName="calcPeriod"
+        ></p-dropdown>
+        <lib-form-validation-error
+          [formInstance]="formInstance"
+          [controlName]="'penaltyGroup.calcPeriod'"
+          [validationErrorList]="['required']"
+        ></lib-form-validation-error>
+      </div>
+    </div>
+    <div class="col-12 flex flex-row justify-content-end align-items-center">
+      <button
+        pButton
+        type="button"
+        icon="pi pi-plus"
+        class="p-button p-button-raised"
+        (click)="addLateFineItem()"
+      ></button>
+    </div>
+
+    <div class="col-12 my-2">
+      <ng-container formArrayName="details">
+        <ng-container *ngFor="let item of getLateFinesArray.controls; let idx = index"
+          ><ng-container [formGroupName]="idx">
+            <div class="card bg-gray-100 grid p-fluid mt-1">
+              <div class="col-12 flex flex-row justify-content-end align-items-center">
+                <button
+                  pButton
+                  type="button"
+                  icon="pi pi-times"
+                  class="p-button-rounded p-button-outlined p-button-danger"
+                  (click)="removeLateFineItem(idx)"
+                  *ngIf="getLateFinesArray.length > 1"
+                ></button>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="legalConvertAfterId" appIsRequired>{{
+                  messageTranslationPrefix + 'FROM-DAY' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="legalConvertAfterId"
+                  [useGrouping]="false"
+                  class="p-input-number-custom"
+                  [min]="0"
+                  [max]="9999"
+                  [maxlength]="4"
+                  formControlName="fromDay"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [formControlIndex]="idx"
+                  [formArrayInstance]="'penaltyGroup.details'"
+                  [controlName]="'fromDay'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="legalConvertAfterId" appIsRequired>{{
+                  messageTranslationPrefix + 'TO-DAY' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="legalConvertAfterId"
+                  [useGrouping]="false"
+                  class="p-input-number-custom"
+                  [min]="0"
+                  [max]="999999999"
+                  [maxlength]="4"
+                  formControlName="toDay"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [formControlIndex]="idx"
+                  [formArrayInstance]="'penaltyGroup.details'"
+                  [controlName]="'toDay'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+
+              <div class="sm:col-12 md:col-4 field">
+                <label for="legalConvertAfterId" appIsRequired>{{
+                  messageTranslationPrefix + 'FROM-INSTALLMENT-VALUE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="legalConvertAfterId"
+                  [useGrouping]="true"
+                  class="p-input-number-custom"
+                  [min]="0"
+                  [max]="999999"
+                  [maxlength]="10"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="fromKstAmt"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [formControlIndex]="idx"
+                  [formArrayInstance]="'penaltyGroup.details'"
+                  [controlName]="'fromKstAmt'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="legalConvertAfterId" appIsRequired>{{
+                  messageTranslationPrefix + 'TO-INSTALLMENT-VALUE' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="legalConvertAfterId"
+                  [useGrouping]="false"
+                  class="p-input-number-custom"
+                  [min]="0"
+                  [max]="999999"
+                  [maxlength]="10"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  formControlName="toKstAmt"
+                ></p-inputNumber>
+                <lib-form-validation-error
+                  [formInstance]="formInstance"
+                  [formControlIndex]="idx"
+                  [formArrayInstance]="'penaltyGroup.details'"
+                  [controlName]="'toKstAmt'"
+                  [validationErrorList]="['required']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="legalConvertAfterId">{{
+                  messageTranslationPrefix + 'FINE-PERCENT-FROMT-INSTALLMENT' | translate
+                }}</label>
+                <div class="p-inputgroup p-inputgroup-custom" appRtl>
+                  <p-inputNumber
+                    inputId="legalConvertAfterId"
+                    [useGrouping]="false"
+                    class="p-input-number-custom"
+                    [min]="0"
+                    [max]="100"
+                    [maxlength]="5"
+                    [minFractionDigits]="2"
+                    [maxFractionDigits]="2"
+                    formControlName="penaltyRate"
+                    (onBlur)="onPenaltyRateChange($event, idx)"
+                  ></p-inputNumber>
+                  <span class="p-inputgroup-addon"><i class="pi pi-percentage"></i></span>
+                </div>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="legalConvertAfterId">{{
+                  messageTranslationPrefix + 'FINE-AMOUNT-CALC' | translate
+                }}</label>
+                <p-inputNumber
+                  inputId="legalConvertAfterId"
+                  [useGrouping]="false"
+                  class="p-input-number-custom"
+                  [min]="0"
+                  [max]="99999999"
+                  [minFractionDigits]="2"
+                  [maxFractionDigits]="2"
+                  [maxlength]="9"
+                  formControlName="penaltyAmt"
+                  (onBlur)="onPenaltyAmtChange($event, idx)"
+                ></p-inputNumber>
+              </div>
+            </div> </ng-container
+        ></ng-container>
+      </ng-container>
+    </div>
+
+    <div
+      class="late-fines-footer-wrapper col-12 mx-auto flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="saveLateFine()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        [routerLink]="['/financial-policies/products']"
+      ></button>
+    </div>
+  </div>
+</form>

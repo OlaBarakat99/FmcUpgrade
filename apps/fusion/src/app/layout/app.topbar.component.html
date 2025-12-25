@@ -1,0 +1,125 @@
+<div class="layout-topbar" appRtl>
+  <div class="logo-menu-items flex flex-row justify-content-between align-items-center">
+    <button
+      *ngIf="(isLoggedin$ | async) === true"
+      class="p-link layout-menu-button layout-topbar-button p-trigger mx-1"
+      (click)="layoutService.onMenuToggle()"
+    >
+      <i class="pi pi-bars text-orange-500 text-xl font-semibold"></i>
+    </button>
+    <a class="layout-topbar-logo">
+      <img
+        src="assets/images/{{
+          layoutService.config.colorScheme === 'light' ? 'fmc-logo-blue' : 'fmc-logo-blue'
+        }}.svg"
+        alt="logo"
+      />
+    </a>
+
+    <button
+      class="p-link layout-topbar-menu-button layout-topbar-button p-trigger"
+      (click)="layoutService.showProfileSidebar()"
+    >
+      <i class="pi pi-ellipsis-v"></i>
+    </button>
+  </div>
+  <div
+    class="layout-topbar-menu flex flex-row justify-content-end align-items-center"
+    [ngClass]="{
+      'layout-topbar-menu-mobile-active': layoutService.state.profileSidebarVisible,
+      'layout-topbar-menu': currentLanguage === 'en',
+      'layout-topbar-menu-ar': currentLanguage === 'ar'
+    }"
+  >
+    <div class="mx-2 p-link layout-topbar-button" appRtl>
+      <p-chip
+        label="EN"
+        *ngIf="currentLanguage === 'ar'"
+        (click)="changeLanguage('en')"
+        class="pi"
+      ></p-chip>
+      <p-chip
+        label="عربي"
+        *ngIf="currentLanguage === 'en'"
+        (click)="changeLanguage('ar')"
+        class="pi"
+      ></p-chip>
+    </div>
+
+    <div class="mx-2 flex flex-row justify-content-center align-items-center">
+      <p-dropdown
+        [options]="availableRolesList"
+        [(ngModel)]="selectedRole"
+        placeholder="placeholder"
+        [optionLabel]="currentLanguage === 'ar' ? 'roleNameAr' : 'roleNameEn'"
+        optionValue="roleId"
+        [showClear]="false"
+        [filter]="false"
+        styleClass="p-dropdown-custom w-full"
+        (onChange)="onRoleChange($event)"
+      ></p-dropdown>
+    </div>
+    <div
+      class="today-work mx-1 flex flex-column justify-content-center align-items-center"
+    >
+      <p class="m-0 text-sm mb-1 text-primary font-semibold">
+        {{ messageTranslationPrefix + 'HEADER-DAILY-DATE' | translate }}
+      </p>
+      <p class="m-0 text-xs font-medium text-primary">
+        {{ currentSession?.appDate }}
+      </p>
+    </div>
+    <div class="notification-btn-wrapper relative">
+      <button
+        *ngIf="(isLoggedin$ | async) === true"
+        class="p-link layout-topbar-button bill-btn-custom"
+        (click)="showHideHeaderNotificataion()"
+      >
+        <i
+          class="pi pi-bell mr-4 p-text-secondary text-2xl"
+          pBadge
+          [value]="notificationCount"
+        ></i>
+      </button>
+      <button
+        *ngIf="(isLoggedin$ | async) === true"
+        class="p-link layout-topbar-button bill-btn-custom mx-1"
+        (click)="showHideHeaderWidget()"
+      >
+        <i class="pi pi-home mr-4 p-text-secondary text-2xl"></i>
+      </button>
+      <micro-finance-header-notification
+        *ngIf="showHeaderNotification"
+        [@fadeInOnEnter]
+        [@fadeOutUpOnLeave]
+      ></micro-finance-header-notification>
+      <micro-finance-header-widget
+        *ngIf="showHeaderWidget"
+        [@fadeInOnEnter]
+        [@fadeOutUpOnLeave]
+      ></micro-finance-header-widget>
+    </div>
+    <p-avatar
+      image="assets/images/av.jpg"
+      styleClass="mr-2"
+      size="small"
+      shape="circle"
+      (click)="menu.toggle($event)"
+      *ngIf="(isLoggedin$ | async) === true"
+    ></p-avatar>
+
+    <div
+      class="mx-1 flex flex-column justify-content-center align-items-center"
+      *ngIf="(isLoggedin$ | async) === true"
+    >
+      <p class="m-0 text-sm font-semibold text-primary">
+        {{ currentLanguage === 'ar' ? currentSession?.nameAr : currentSession?.nameEn }}
+      </p>
+      <p class="m-0 text-sm font-normal text-primary">
+        {{ currentSession?.brName }}
+      </p>
+    </div>
+
+    <p-menu #menu [popup]="true" [model]="ProfileItems" [appendTo]="'body'"></p-menu>
+  </div>
+</div>

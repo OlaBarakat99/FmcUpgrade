@@ -1,0 +1,235 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="provisionLayersForm" class="mt-3">
+    <p-accordion
+      styleClass="p-accordion-custom"
+      expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+      collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+      [activeIndex]="0"
+      appRtl
+    >
+      <p-accordionTab
+        [header]="messageTranslationPrefix + 'PAGE-TITLE' | translate"
+        [selected]="true"
+      >
+        <p-card styleClass="shadow-2">
+          <div class="p-fluid grid">
+            <div class="sm:col-12 md:col-6 field">
+              <label for="calcPeriod">{{
+                messageTranslationPrefix + 'CALC-PERIOD-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="calcPeriod"
+                [options]="calcPeriodList"
+                formControlName="calcPeriod"
+                placeholder="{{
+                  messageTranslationPrefix + 'CALC-PERIOD-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="provisionLayersForm"
+                [controlName]="'calcPeriod'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+
+            <div class="sm:col-12 md:col-6 field">
+              <label for="calcMethod">{{
+                messageTranslationPrefix + 'CALC-METHOD-ITEM' | translate
+              }}</label>
+              <p-dropdown
+                id="calcMethod"
+                [options]="calcMethodList"
+                formControlName="calcMethod"
+                placeholder="{{
+                  messageTranslationPrefix + 'CALC-METHOD-ITEM' | translate
+                }}"
+                [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                optionValue="codeId"
+                [showClear]="false"
+                [filter]="true"
+                appendTo="body"
+                styleClass="p-dropdown-custom"
+                appRtl
+              ></p-dropdown>
+              <lib-form-validation-error
+                [formInstance]="provisionLayersForm"
+                [controlName]="'calcMethod'"
+                [validationErrorList]="['required']"
+              ></lib-form-validation-error>
+            </div>
+          </div>
+        </p-card>
+        <p-card styleClass="shadow-2 mt-2">
+          <ng-container formArrayName="data">
+            <ng-container
+              *ngFor="let paramItem of getDataArray().controls; let i = index"
+            >
+              <ng-container [formGroupName]="i">
+                <div class="p-fluid grid">
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="descrption">{{
+                      messageTranslationPrefix + 'DESCRIPTION-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="descrption"
+                      type="text"
+                      placeholder="{{
+                        messageTranslationPrefix + 'DESCRIPTION-ITEM' | translate
+                      }}"
+                      formControlName="descrption"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="provisionLayersForm"
+                      [formArrayInstance]="'data'"
+                      [formControlIndex]="i"
+                      [controlName]="'descrption'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="fromDay">{{
+                      messageTranslationPrefix + 'FROM-DAY-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="fromDay"
+                      type="number"
+                      placeholder="{{
+                        messageTranslationPrefix + 'FROM-DAY-ITEM' | translate
+                      }}"
+                      formControlName="fromDay"
+                      (ngModelChange)="dayValueChange(i)"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="provisionLayersForm"
+                      [formArrayInstance]="'data'"
+                      [formControlIndex]="i"
+                      [controlName]="'fromDay'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="toDay">{{
+                      messageTranslationPrefix + 'TO-DAY-ITEM' | translate
+                    }}</label>
+                    <input
+                      pInputText
+                      id="toDay"
+                      type="number"
+                      placeholder="{{
+                        messageTranslationPrefix + 'TO-DAY-ITEM' | translate
+                      }}"
+                      formControlName="toDay"
+                      (ngModelChange)="dayValueChange(i)"
+                    />
+                    <lib-form-validation-error
+                      [formInstance]="provisionLayersForm"
+                      [formArrayInstance]="'data'"
+                      [formControlIndex]="i"
+                      [controlName]="'toDay'"
+                      [validationErrorList]="[
+                        'required',
+                        'startWithSpace',
+                        'fromGreaterThanTo'
+                      ]"
+                    ></lib-form-validation-error>
+                  </div>
+                  <div class="sm:col-12 md:col-4 field">
+                    <label for="calcRate">{{
+                      messageTranslationPrefix + 'CALCULATION-RATE-ITEM' | translate
+                    }}</label>
+                    <p-inputNumber
+                      appRtl
+                      [useGrouping]="true"
+                      mode="decimal"
+                      inputId="calcRate"
+                      [min]="0"
+                      [max]="100"
+                      [maxlength]="3"
+                      [minFractionDigits]="0"
+                      [maxFractionDigits]="2"
+                      placeholder="{{
+                        messageTranslationPrefix + 'CALCULATION-RATE-ITEM' | translate
+                      }}"
+                      formControlName="calcRate"
+                    ></p-inputNumber>
+                    <lib-form-validation-error
+                      [formInstance]="provisionLayersForm"
+                      [formArrayInstance]="'data'"
+                      [formControlIndex]="i"
+                      [controlName]="'calcRate'"
+                      [validationErrorList]="['required', 'startWithSpace']"
+                    ></lib-form-validation-error>
+                  </div>
+
+                  <div
+                    class="sm:col-3 md:col-2 align-self-center"
+                    *ngIf="isEditMode != 'VIEW'"
+                  >
+                    <button
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-plus"
+                      class="p-button-rounded mx-1 p-button-info p-button-sm"
+                      (click)="addDataArrayItem()"
+                    ></button>
+                    <button
+                      *ngIf="getDataArray().length > 1"
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-minus"
+                      class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                      (click)="removeDataArrayItem(i)"
+                    ></button>
+                    <button
+                      *ngIf="getDataArray() && getDataArray().length <= 1"
+                      pButton
+                      pRipple
+                      type="button"
+                      icon="pi pi-minus"
+                      class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                      (click)="clearDataArrayItem()"
+                    ></button>
+                  </div>
+                </div>
+              </ng-container>
+            </ng-container>
+          </ng-container>
+        </p-card>
+      </p-accordionTab>
+    </p-accordion>
+
+    <div
+      class="customer-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'EDIT-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="update()"
+        [disabled]="this.provisionLayersForm.invalid"
+        *ngIf="isEditMode != 'VIEW'"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="isModal ? closeModal() : closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

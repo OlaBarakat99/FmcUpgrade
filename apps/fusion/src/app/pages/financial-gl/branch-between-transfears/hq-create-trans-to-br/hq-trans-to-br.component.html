@@ -1,0 +1,189 @@
+<section class="branch-create-trans-wrapper p-fluid grid">
+  <div class="main-container-wrapper col-11 mx-auto">
+    <div class="branch-close-safe-header"></div>
+    <form [formGroup]="form">
+      <div class="branch-open-safe-content">
+        <p-accordion
+          styleClass="p-accordion-custom"
+          [multiple]="false"
+          [activeIndex]="activeIndex"
+          expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+        >
+          <p-accordionTab
+            header="{{
+              messageTranslationPrefix + 'HQ-TRANS-CREATE-TO-BR-HEADER' | translate
+            }}"
+            [selected]="true"
+          >
+            <div class="grid p-fluid">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="glNo">{{
+                  messageTranslationPrefix + 'GL-NO-TEXT' | translate
+                }}</label>
+                <p-dropdown
+                  id="glNo"
+                  [options]="glList"
+                  formControlName="glNo"
+                  placeholder="{{ messageTranslationPrefix + 'GL-NO-TEXT' | translate }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="glNo"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="form"
+                  [controlName]="'glNo'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="curCode">{{
+                  messageTranslationPrefix + 'TRANS-CASH-CURRENCY-TEXT' | translate
+                }}</label>
+                <p-dropdown
+                  id="curCode"
+                  [options]="currencyList"
+                  formControlName="curCode"
+                  placeholder="{{
+                    messageTranslationPrefix + 'TRANS-CASH-CURRENCY-TEXT' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="curcode"
+                  [showClear]="false"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+                <lib-form-validation-error
+                  [formInstance]="form"
+                  [controlName]="'curCode'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="refDate">{{
+                  messageTranslationPrefix + 'REF-DATE-TEXT' | translate
+                }}</label>
+                <p-calendar
+                  placeholder="{{
+                    messageTranslationPrefix + 'REF-DATE-TEXT' | translate
+                  }}"
+                  [showIcon]="true"
+                  dateFormat="dd/mm/yy"
+                  class="p-input-calendar-custom"
+                  formControlName="refDate"
+                  appRtl
+                ></p-calendar>
+                <lib-form-validation-error
+                  [formInstance]="form"
+                  [controlName]="'refDate'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="refNo">{{
+                  messageTranslationPrefix + 'REF-NUMBER-TEXT' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="role"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'REF-NUMBER-TEXT' | translate
+                  }}"
+                  formControlName="refNo"
+                />
+                <lib-form-validation-error
+                  [formInstance]="form"
+                  [controlName]="'refNo'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="notes">{{
+                  messageTranslationPrefix + 'NOTES-TEXT' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="role"
+                  type="text"
+                  placeholder="{{ messageTranslationPrefix + 'NOTES-TEXT' | translate }}"
+                  formControlName="notes"
+                />
+                <lib-form-validation-error
+                  [formInstance]="form"
+                  [controlName]="'notes'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="totalamt">{{
+                  messageTranslationPrefix + 'TRANSFEAR-AMOUNT-TEXT' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="role"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'TRANSFEAR-AMOUNT-TEXT' | translate
+                  }}"
+                  formControlName="totalamt"
+                />
+                <lib-form-validation-error
+                  [formInstance]="form"
+                  [controlName]="'totalamt'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 field">
+                <label for="data">{{
+                  messageTranslationPrefix + 'UPLOAD-FILE-TEXT' | translate
+                }}</label>
+                <p-fileUpload
+                  mode="advanced"
+                  chooseLabel="Choose"
+                  chooseIcon="pi pi-upload"
+                  name="demo[]"
+                  (onSelect)="onUploadFile($event)"
+                  accept=".xlsx"
+                  #uploadFileItem
+                  [showCancelButton]="true"
+                  [showUploadButton]="false"
+                  (onClear)="clearFiles()"
+                  (onRemove)="clearFiles()"
+                ></p-fileUpload>
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </div>
+      <div
+        class="branch-open-safe-footer p-2 flex flex-row justify-content-end align-items-center"
+      >
+        <button
+          pButton
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2"
+          (click)="save()"
+        ></button>
+        <button
+          pButton
+          type="button"
+          [label]="commonMessages + 'CANCEL-TEXT' | translate"
+          class="p-button p-button-outlined mx-1 w-2"
+          [routerLink]="['/dashboard']"
+        ></button>
+      </div>
+    </form>
+  </div>
+</section>

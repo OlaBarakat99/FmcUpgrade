@@ -1,0 +1,542 @@
+<section class="banks-add-edit-wrapper">
+  <form [formGroup]="banksForm" class="mt-3">
+    <p-tabView
+      [activeIndex]="activeIndex"
+      (activeIndexChange)="onActiveIndexChange($event)"
+      [scrollable]="false"
+      [dir]="currentLanguage === 'ar' ? 'rtl' : 'ltr'"
+      class="p-tab-custom p-tab-custom-center justify-content-center"
+      styleClass="justify-content-center"
+      appRtl
+    >
+      <p-tabPanel
+        [header]="messageTranslationPrefix + 'BASIC-DATA-TAB-TEXT' | translate"
+        [selected]="true"
+      >
+        <p-accordion
+          styleClass="p-accordion-custom"
+          expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+          [activeIndex]="0"
+          appRtl
+        >
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'BANK-INFO-TAB' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid grid" formGroupName="domainsUserData">
+              <div class="sm:col-12 md:col-4 field">
+                <label for="nameAr">{{
+                  messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="nameAr"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'ARABIC-NAME-ITEM' | translate
+                  }}"
+                  formControlName="nameAr"
+                />
+                <lib-form-validation-error
+                  [formInstance]="getDomainsUserDataFormGroup()"
+                  [controlName]="'nameAr'"
+                  [validationErrorList]="['required', 'startWithSpace', 'notArabic']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="nameEn">{{
+                  messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="nameEn"
+                  type="text"
+                  placeholder="{{
+                    messageTranslationPrefix + 'ENGLISH-NAME-ITEM' | translate
+                  }}"
+                  formControlName="nameEn"
+                />
+                <lib-form-validation-error
+                  [formInstance]="getDomainsUserDataFormGroup()"
+                  [controlName]="'nameEn'"
+                  [validationErrorList]="['required', 'startWithSpace', 'notEnglish']"
+                ></lib-form-validation-error>
+              </div>
+              <div class="sm:col-12 md:col-4 field">
+                <label for="codeId">{{
+                  messageTranslationPrefix + 'BANK-CODE-ITEM' | translate
+                }}</label>
+                <input
+                  pInputText
+                  id="codeId"
+                  type="number"
+                  placeholder="{{
+                    messageTranslationPrefix + 'BANK-CODE-ITEM' | translate
+                  }}"
+                  formControlName="codeId"
+                />
+                <lib-form-validation-error
+                  [formInstance]="getDomainsUserDataFormGroup()"
+                  [controlName]="'codeId'"
+                  [validationErrorList]="['required', 'startWithSpace']"
+                ></lib-form-validation-error>
+              </div>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'BANK-CONTACT-TAB' | translate"
+            [selected]="true"
+          >
+            <div class="p-fluid flex justify-content-end">
+              <button
+                pButton
+                pRipple
+                type="button"
+                [disabled]="isEditMode == 'VIEW'"
+                icon="pi pi-plus"
+                class="p-button-raised p-button mx-5 p-button-raised-custom"
+                (click)="addBankContactDataArrayItem()"
+              ></button>
+            </div>
+            <div class="p-fluid grid">
+              <ng-container formArrayName="glBankContactsEntityList">
+                <ng-container
+                  *ngFor="let paramItem of getContactsArray().controls; let i = index"
+                >
+                  <ng-container [formGroupName]="i">
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="seq"
+                        >{{ messageTranslationPrefix + 'SEQUENCE-ITEM' | translate }}
+                      </label>
+                      <input
+                        pInputText
+                        id="seq"
+                        type="number"
+                        placeholder="{{
+                          messageTranslationPrefix + 'SEQUENCE-ITEM' | translate
+                        }}"
+                        formControlName="seq"
+                      />
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="name">{{
+                        messageTranslationPrefix + 'NAME-ITEM' | translate
+                      }}</label>
+                      <input
+                        pInputText
+                        id="name"
+                        type="text"
+                        placeholder="{{
+                          messageTranslationPrefix + 'NAME-ITEM' | translate
+                        }}"
+                        formControlName="name"
+                      />
+                      <lib-form-validation-error
+                        [formInstance]="banksForm"
+                        [formArrayInstance]="'glBankContactsEntityList'"
+                        [formControlIndex]="i"
+                        [controlName]="'name'"
+                        [validationErrorList]="['required', 'notEnglishArabicAlpha']"
+                      >
+                      </lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="mobile">{{
+                        messageTranslationPrefix + 'MOBILE-ITEM' | translate
+                      }}</label>
+                      <input
+                        pInputText
+                        id="mobile"
+                        type="text"
+                        [maxlength]="11"
+                        placeholder="{{
+                          messageTranslationPrefix + 'MOBILE-ITEM' | translate
+                        }}"
+                        formControlName="mobile"
+                      />
+                      <lib-form-validation-error
+                        [formInstance]="banksForm"
+                        [formArrayInstance]="'glBankContactsEntityList'"
+                        [formControlIndex]="i"
+                        [controlName]="'mobile'"
+                        [validationErrorList]="['required','notNumber', 'invalidPhoneNumberFormat']"
+                      >
+                      </lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="tele">{{
+                        messageTranslationPrefix + 'TELE-ITEM' | translate
+                      }}</label>
+                      <input
+                        pInputText
+                        id="tele"
+                        type="number"
+                        placeholder="{{
+                          messageTranslationPrefix + 'TELE-ITEM' | translate
+                        }}"
+                        formControlName="tele"
+                      />
+                      <lib-form-validation-error
+                        [formInstance]="banksForm"
+                        [formArrayInstance]="'glBankContactsEntityList'"
+                        [formControlIndex]="i"
+                        [controlName]="'tele'"
+                        [validationErrorList]="['required']"
+                      >
+                      </lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="email">{{
+                        messageTranslationPrefix + 'EMAIL-ITEM' | translate
+                      }}</label>
+                      <input
+                        pInputText
+                        id="email"
+                        type="email"
+                        placeholder="{{
+                          messageTranslationPrefix + 'EMAIL-ITEM' | translate
+                        }}"
+                        formControlName="email"
+                      />
+                      <lib-form-validation-error
+                        [formInstance]="banksForm"
+                        [formArrayInstance]="'glBankContactsEntityList'"
+                        [formControlIndex]="i"
+                        [controlName]="'email'"
+                        [validationErrorList]="['required', 'notEmail']"
+                      >
+                      </lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="ext">{{
+                        messageTranslationPrefix + 'INTERNAL-PHONE-ITEM' | translate
+                      }}</label>
+                      <p-inputNumber
+                        id="ext"
+                        type="number"
+                        placeholder="{{
+                          messageTranslationPrefix + 'INTERNAL-PHONE-ITEM' | translate
+                        }}"
+                        formControlName="ext"
+                        [max]="999999"
+                        [min]="0"
+                        [useGrouping]="false"
+                      ></p-inputNumber>
+                      <lib-form-validation-error
+                        [formInstance]="banksForm"
+                        [formArrayInstance]="'glBankContactsEntityList'"
+                        [formControlIndex]="i"
+                        [controlName]="'ext'"
+                        [validationErrorList]="['required']"
+                      >
+                      </lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-3 field">
+                      <label for="notes">{{
+                        messageTranslationPrefix + 'NOTES-ITEM' | translate
+                      }}</label>
+                      <input
+                        pInputText
+                        id="notes"
+                        type="text"
+                        placeholder="{{
+                          messageTranslationPrefix + 'NOTES-ITEM' | translate
+                        }}"
+                        formControlName="notes"
+                      />
+                      <lib-form-validation-error
+                        [formInstance]="banksForm"
+                        [formArrayInstance]="'glBankContactsEntityList'"
+                        [formControlIndex]="i"
+                        [controlName]="'notes'"
+                        [validationErrorList]="['required']"
+                      >
+                      </lib-form-validation-error>
+                    </div>
+                    <div class="sm:col-12 md:col-2 align-self-center">
+                      <button
+                        *ngIf="getContactsArray().length > 1"
+                        pButton
+                        pRipple
+                        type="button"
+                        [disabled]="isEditMode == 'VIEW'"
+                        icon="pi pi-minus"
+                        class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                        (click)="removeContactDataArrayItem(i)"
+                      ></button>
+                    </div>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+          </p-accordionTab>
+          <p-accordionTab
+            [header]="
+              messageTranslationPrefix + 'SECURITIZATION-ACCOUNTS-TITLE' | translate
+            "
+            [selected]="true"
+          >
+            <div class="p-fluid grid" formGroupName="glBankParameters">
+              <div class="sm:col-12 md:col-4 field p-col-custom">
+                <label for="outstadingGlno">{{
+                  messageTranslationPrefix + 'OUTSTANDING-GLNO-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  id="outstadingGlno"
+                  [options]="lookuparraylist['glKinds']"
+                  formControlName="outstadingGlno"
+                  placeholder="{{
+                    messageTranslationPrefix + 'OUTSTANDING-GLNO-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="glNo"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+              </div>
+              <div class="sm:col-12 md:col-4 field p-col-custom">
+                <label for="duesGlno">{{
+                  messageTranslationPrefix + 'DUES-GLNO-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  id="duesGlno"
+                  [options]="lookuparraylist['glKinds']"
+                  formControlName="duesGlno"
+                  placeholder="{{
+                    messageTranslationPrefix + 'DUES-GLNO-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="glNo"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+              </div>
+              <div class="sm:col-12 md:col-4 field p-col-custom">
+                <label for="outstadingGlno">{{
+                  messageTranslationPrefix + 'INTDUES-GLNO-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  id="intDuesGlno"
+                  [options]="lookuparraylist['glKinds']"
+                  formControlName="intDuesGlno"
+                  placeholder="{{
+                    messageTranslationPrefix + 'INTDUES-GLNO-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="glNo"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+              </div>
+              <div class="sm:col-12 md:col-4 field p-col-custom">
+                <label for="revGlno">{{
+                  messageTranslationPrefix + 'REV-GLNO-ITEM' | translate
+                }}</label>
+                <p-dropdown
+                  id="revGlno"
+                  [options]="lookuparraylist['glKindsRev']"
+                  formControlName="revGlno"
+                  placeholder="{{
+                    messageTranslationPrefix + 'REV-GLNO-ITEM' | translate
+                  }}"
+                  [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                  optionValue="glNo"
+                  [filter]="true"
+                  appendTo="body"
+                  styleClass="p-dropdown-custom"
+                  appRtl
+                ></p-dropdown>
+              </div>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </p-tabPanel>
+      <p-tabPanel
+        [header]="messageTranslationPrefix + 'ACCOUNTS-TAB-TEXT' | translate"
+        [disabled]="isEditMode == 'INSERT'"
+      >
+        <p-accordion
+          styleClass="p-accordion-custom"
+          expandIcon="fa fa-chevron-circle-down text-2xl text-primary"
+          collapseIcon="fa fa-chevron-circle-up text-2xl text-primary"
+          [activeIndex]="0"
+          appRtl
+        >
+          <p-accordionTab
+            [header]="messageTranslationPrefix + 'BANK-ACCOUNTS-TAB' | translate"
+            [selected]="true"
+          >
+            <!--  -->
+            <div class="p-fluid flex justify-content-end">
+              <button
+                pButton
+                pRipple
+                type="button"
+                [disabled]="isEditMode == 'VIEW'"
+                icon="pi pi-plus"
+                class="p-button-raised p-button mx-5 p-button-raised-custom"
+                (click)="addSubEntityArrayItem()"
+              ></button>
+            </div>
+            <div class="p-fluid grid">
+              <ng-container [formGroup]="getSubEntityFormGroup()">
+                <ng-container formArrayName="accounts">
+                  <ng-container
+                    *ngFor="let paramItem of getSubEntityArray().controls; let i = index"
+                  >
+                    <ng-container [formGroupName]="i">
+                      <div class="sm:col-12 md:col-3 field">
+                        <label for="brCode"
+                          >{{ messageTranslationPrefix + 'BRANCH-ITEM' | translate }}
+                        </label>
+                        <p-dropdown
+                          id="brCode"
+                          [options]="branchesList"
+                          formControlName="brCode"
+                          [disabled]="isEditMode == 'VIEW'"
+                          placeholder="{{
+                            messageTranslationPrefix + 'BRANCH-ITEM' | translate
+                          }}"
+                          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                          optionValue="brcode"
+                          [showClear]="false"
+                          [filter]="true"
+                          appendTo="body"
+                          styleClass="p-dropdown-custom"
+                          appRtl
+                        ></p-dropdown>
+                        <lib-form-validation-error
+                          [formInstance]="getSubEntityFormGroup()"
+                          [formArrayInstance]="'accounts'"
+                          [formControlIndex]="i"
+                          [controlName]="'brCode'"
+                          [validationErrorList]="['required']"
+                        >
+                        </lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-3 field">
+                        <label for="glNo">{{
+                          messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+                        }}</label>
+                        <p-dropdown
+                          id="glNo"
+                          [options]="glNumberList"
+                          formControlName="glNo"
+                          placeholder="{{
+                            messageTranslationPrefix + 'GL-NUMBER-ITEM' | translate
+                          }}"
+                          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                          optionValue="glNo"
+                          [showClear]="false"
+                          [filter]="true"
+                          appendTo="body"
+                          styleClass="p-dropdown-custom"
+                          appRtl
+                        ></p-dropdown>
+                        <lib-form-validation-error
+                          [formInstance]="getSubEntityFormGroup()"
+                          [formArrayInstance]="'accounts'"
+                          [formControlIndex]="i"
+                          [controlName]="'glNo'"
+                          [validationErrorList]="['required']"
+                        >
+                        </lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-2 field">
+                        <label for="curCode"
+                          >{{ messageTranslationPrefix + 'CURRENCY-ITEM' | translate }}
+                        </label>
+                        <p-dropdown
+                          id="curCode"
+                          [options]="currenciesList"
+                          formControlName="curCode"
+                          placeholder="{{
+                            messageTranslationPrefix + 'CURRENCY-ITEM' | translate
+                          }}"
+                          [optionLabel]="currentLanguage === 'ar' ? 'nameAr' : 'nameEn'"
+                          optionValue="curcode"
+                          [showClear]="false"
+                          [filter]="true"
+                          appendTo="body"
+                          styleClass="p-dropdown-custom"
+                          appRtl
+                        ></p-dropdown>
+                        <lib-form-validation-error
+                          [formInstance]="getSubEntityFormGroup()"
+                          [formArrayInstance]="'accounts'"
+                          [formControlIndex]="i"
+                          [controlName]="'brCode'"
+                          [validationErrorList]="['required']"
+                        >
+                        </lib-form-validation-error>
+                      </div>
+                      <div class="sm:col-12 md:col-3 field">
+                        <label for="bal"
+                          >{{ messageTranslationPrefix + 'BALANCE-ITEM' | translate }}
+                        </label>
+                        <input
+                          pInputText
+                          id="bal"
+                          type="text"
+                          placeholder="{{
+                            messageTranslationPrefix + 'BALANCE-ITEM' | translate
+                          }}"
+                          formControlName="bal"
+                        />
+                      </div>
+                      <div class="sm:col-12 md:col-1 align-self-center">
+                        <button
+                          *ngIf="getSubEntityArray().length > 1"
+                          pButton
+                          pRipple
+                          type="button"
+                          [disabled]="isEditMode == 'VIEW'"
+                          icon="pi pi-minus"
+                          class="p-button-rounded p-button-info p-button-outlined mx-1 p-button-sm"
+                          (click)="removeSubEntityArrayItem(i)"
+                        ></button>
+                      </div>
+                    </ng-container>
+                  </ng-container>
+                </ng-container>
+              </ng-container>
+            </div>
+          </p-accordionTab>
+        </p-accordion>
+      </p-tabPanel>
+    </p-tabView>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <ng-container *ngIf="isEditMode !== 'VIEW'">
+        <button
+          pButton
+          pRipple
+          type="button"
+          [label]="
+            isEditMode === 'INSERT'
+              ? (commonMessages + 'SAVE-TEXT' | translate)
+              : (commonMessages + 'EDIT-TEXT' | translate)
+          "
+          class="p-button-raised p-button mx-1 w-2 p-button-raised-custom"
+          (click)="isEditMode === 'INSERT' ? save() : update()"
+        ></button>
+      </ng-container>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2 p-button-raised-custom"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>

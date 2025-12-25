@@ -1,0 +1,70 @@
+<section class="insurance-companies-add-edit-wrapper p-fluid grid">
+  <form [formGroup]="auditorProductsForm" class="w-100">
+    <div class="sm:col-12 md:col-12 lg:col-12">
+      <p-card styleClass="shadow-2 mt-2">
+        <div class="sm:col-12 md:col-10">
+          <label for="roleId">{{
+            messageTranslationPrefix + 'PERMISSIONS-TEXT' | translate
+          }}</label>
+          <p-dropdown
+            id="roleId"
+            [options]="roles"
+            optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+            optionValue="roleId"
+            placeholder="{{ messageTranslationPrefix + 'PERMISSIONS-TEXT' | translate }}"
+            appendTo="body"
+            appRtl
+            formControlName="roleId"
+            (onChange)="getRoleId($event)"
+          ></p-dropdown>
+          <lib-form-validation-error
+            [formInstance]="auditorProductsForm"
+            [controlName]="'roleId'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+        <div class="sm:col-12 md:col-10">
+          <label for="users">{{
+            messageTranslationPrefix + 'USERS-PER-ROLE-TEXT' | translate
+          }}</label>
+          <p-multiSelect
+            id="users"
+            [options]="lovUsers"
+            optionLabel="{{ currentLanguage === 'ar' ? 'nameAr' : 'nameEn' }}"
+            optionValue="usrno"
+            placeholder="{{ messageTranslationPrefix + 'USERS-PER-ROLE-TEXT' | translate }}"
+            appendTo="body"
+            appRtl
+            formControlName="users"
+            display="chip"
+          ></p-multiSelect>
+          <lib-form-validation-error
+            [formInstance]="auditorProductsForm"
+            [controlName]="'users'"
+            [validationErrorList]="['required']"
+          ></lib-form-validation-error>
+        </div>
+      </p-card>
+    </div>
+    <div
+      class="role-add-edit-footer p-2 flex flex-row justify-content-end align-items-center"
+    >
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'SAVE-TEXT' | translate"
+        class="p-button-raised p-button mx-1 w-2"
+        (click)="save()"
+      ></button>
+      <button
+        pButton
+        pRipple
+        type="button"
+        [label]="commonMessages + 'CANCEL-TEXT' | translate"
+        class="p-button p-button-outlined mx-1 w-2"
+        (click)="closeDialog()"
+      ></button>
+    </div>
+  </form>
+</section>
